@@ -132,17 +132,18 @@ def text_digest(path: Path) -> str:
 
 def pdf_readers(k1_config: dict) -> dict[str, str]:
     rules = k1_config.get("table_rules", {})
-    enabled = {"ruled_panels", "well_completion", "scan_fields", "daily_log"} & rules.keys()
+    enabled = {"ruled_panels", "well_completion", "scan_fields", "daily_log", "casing"} & rules.keys()
+    continuity = k1_config.get("table_join", {}).get("continuity", {})
     if not (enabled or k1_config.get("evidence_routing") or k1_config.get("repair_numeric_cells") or
             k1_config.get("repair_native_column_alignment") or
             k1_config.get("repair_scan_table_ink") or k1_config.get("recover_source_grids") or k1_config.get("recover_scan_grids") or
-            k1_config.get("table_join", {}).get("continuity", {}).get("split_activity_rows")):
+            continuity.get("split_activity_rows") or continuity.get("merge_split_rows")):
         return {}
     try:
         import pymupdf
-    except ImportError as error:
-        raise ValueError("This K1 profile requires PyMuPDF. Install the pinned qa extra.") from error
-    return {"pymupdf": pymupdf.VersionBind, "pdfium": version("pypdfium2")}
+        return {"pymupdf": pymupdf.VersionBind, "pdfium": version("pypdfium2")}
+    except ImportError:
+        return {"pdfium": version("pypdfium2")}
 
 
 def package_identity(corpus_fingerprint: str, k1_config: dict) -> str:

@@ -60,7 +60,7 @@ def repair_document(pdf, pages, chunks, tables, get_native, max_chars, *, stacke
     upright = {p["page"] for p in pages if p.get("mode") == "text" and p.get("rotation", 0) == 0
                and not (p.get("orientation") or {}).get("normalized") and p["page"] not in stacked_pages}
     candidates = [(i, t) for i, t in enumerate(tables) if t["source_ref"].startswith("#/tables/")
-                  and "native_trimmed_rows" not in t and len(t["regions"]) == 1
+                  and "native_trimmed_rows" not in t and "_native_trimmed_rows" not in t and len(t["regions"]) == 1
                   and t["regions"][0]["page"] in upright and t["header_rows"] == 1
                   and t["num_rows"] >= 3 and t["num_cols"] >= 3]
     if not candidates:
@@ -76,7 +76,11 @@ def repair_document(pdf, pages, chunks, tables, get_native, max_chars, *, stacke
             eligible.append((i, table, grid))
     if not eligible:
         return chunks, tables, []
-    import pymupdf
+    try:
+        import pymupdf
+    except ImportError:
+        return chunks, tables, [{"page": eligible[0][1]["regions"][0]["page"], "rule": RULE,
+                                 "reason": "secondary_pdf_reader_unavailable"}]
 
     replacements, findings = {}, []
     with pymupdf.open(pdf) as source:

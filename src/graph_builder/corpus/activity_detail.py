@@ -257,7 +257,10 @@ def repair_document(pdf, pages, chunks, tables, doc_id, max_chars, contexts, sta
 
 
 def verified_group(pdf, eligible, contexts, start):
-    import pymupdf
+    try:
+        import pymupdf
+    except ImportError:
+        return None
 
     group = []
     with pymupdf.open(pdf) as source:

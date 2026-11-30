@@ -367,7 +367,9 @@ def repair_document(pdf, pages, chunks, tables, doc_id, max_chars, kinds, *, sta
             logical_id = f"{doc_id}#{kind}-p{number}-{index}"
             table = grid_table_record(logical_id, doc_id, ref, number, panel["bbox"], panel["grid"])
             where = next((i for i, chunk in enumerate(chunks) if min(chunk["pages"]) > number), len(chunks))
-            template = dict(chunk_template(chunks[max(0, where - 1)]), section=None, section_path=[], ocr=False, quality="ok")
-            chunks[where:where] = table_chunks(table, template, max_chars, panel["caption"])
+            anchor = chunks[max(0, where - 1)]
+            template = dict(chunk_template(anchor), section=anchor.get("section"),
+                            section_path=list(anchor.get("section_path", [])), ocr=False, quality="ok")
+            chunks[where:where] = [dict(c, _k1_added=True) for c in table_chunks(table, template, max_chars, panel["caption"])]
             tables.append(table)
     return chunks, tables, findings

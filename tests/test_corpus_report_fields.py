@@ -3,7 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 
 from graph_builder.corpus.k1_config import load_k1_config
 STANDARD_24NOV = __import__('pathlib').Path(__file__).resolve().parents[1] / "configs/corpus/candidates/k1_standard_24nov.json"  # the profile main shipped on 24 November (D2/D4 decisions made the default smaller)

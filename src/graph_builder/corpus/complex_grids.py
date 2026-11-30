@@ -117,6 +117,46 @@ def borderless_panels(page, directions, rotation, geometry_gate):
                 yield None, dict(panel, rule=RULE, rotation=(angle, rotation), structure="aligned_numeric_columns")
 
 
+def has_grid_drawings(drawings) -> bool:
+    """Fast lower-bound check matching PyMuPDF TableFinder's line/rect/quad edge rules."""
+    if not drawings:
+        return False
+    h = v = 0
+    for path in drawings:
+        items = path.get("items", ())
+        if not items:
+            continue
+        for item in items:
+            op = item[0]
+            if op in ("re", "qu"):
+                h += 2
+                v += 2
+                if h >= 2 and v >= 2:
+                    return True
+            elif op == "l":
+                p1, p2 = item[1], item[2]
+                dx, dy = abs(p2.x - p1.x), abs(p2.y - p1.y)
+                if dx == 0 and dy == 0:
+                    continue
+                if dx >= dy:
+                    h += 1
+                else:
+                    v += 1
+                if h >= 2 and v >= 2:
+                    return True
+        if path.get("closePath") and items[0][0] == "l" and items[-1][0] == "l":
+            p1, p2 = items[-1][2], items[0][1]
+            dx, dy = abs(p2.x - p1.x), abs(p2.y - p1.y)
+            if dx > 0 or dy > 0:
+                if dx >= dy:
+                    h += 1
+                else:
+                    v += 1
+                if h >= 2 and v >= 2:
+                    return True
+    return h >= 2 and v >= 2
+
+
 def panels(pdf, page, allow_complex, geometry_gate=None, *, allow_borderless=False):
     """Yield ordinary Table objects and independently read complex tables in the displayed source frame."""
     rotation = page.rotation
@@ -126,7 +166,8 @@ def panels(pdf, page, allow_complex, geometry_gate=None, *, allow_borderless=Fal
         page.set_rotation(0)
     try:
         drawings = page.get_drawings()
-        tables = page.find_tables(strategy="lines_strict" if rotation else "lines", paths=drawings).tables if drawings else ()
+        tables = (page.find_tables(strategy="lines_strict" if rotation else "lines", paths=drawings).tables
+                  if has_grid_drawings(drawings) else ())
         directions = line_directions(page) if allow_complex and (tables or allow_borderless) else ()
         angled = any(angle != 0 for _, angle, _ in directions)
         strict_tables = tables if rotation else None

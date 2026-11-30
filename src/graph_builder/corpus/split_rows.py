@@ -93,8 +93,49 @@ def prove_pair(first, second, a, b, context, get_layer, options):
     return None
 
 
+def read_panel_pdfium(layer: dict, number: int, box: list[float]) -> PageGrid | None:
+    """Fallback ruled-grid reader using PDFium rulings and glyphs when PyMuPDF is unavailable."""
+    from .numeric_cells import read_words
+    from .ruled_geometry import cell_slots, materialize_panel
+
+    if layer.get("rotation"):
+        return None
+    x0, y0, x1, y1 = box
+    rulings = [r for r in layer.get("rulings", ()) if x0 - 4 <= r[0] and r[2] <= x1 + 4 and y0 - 4 <= r[1] and r[3] <= y1 + 4]
+    xs = sorted({round(v, 1) for r in rulings if r[3] - r[1] > 6 for v in ((r[0], r[2]) if r[2] - r[0] > 10 else ((r[0] + r[2]) / 2,))})
+    ys = sorted({round(v, 1) for r in rulings if r[2] - r[0] > 10 for v in ((r[1], r[3]) if r[3] - r[1] > 6 else ((r[1] + r[3]) / 2,))})
+    merged_x: list[float] = []
+    for x in xs:
+        if not merged_x or x - merged_x[-1] > 2.0:
+            merged_x.append(x)
+    merged_y: list[float] = []
+    for y in ys:
+        if not merged_y or y - merged_y[-1] > 2.0:
+            merged_y.append(y)
+    if len(merged_x) < 3 or len(merged_y) < 4:
+        return None
+    panel_box = [merged_x[0], merged_y[0], merged_x[-1], merged_y[-1]]
+    if any(abs(a - b) > 3 for a, b in zip(panel_box, box, strict=True)):
+        return None
+    rects = [(merged_x[c], merged_y[r], merged_x[c + 1], merged_y[r + 1])
+             for r in range(len(merged_y) - 1) for c in range(len(merged_x) - 1)]
+    shape = cell_slots(rects)
+    if shape is None:
+        return None
+    words = [(w["text"], w["bbox"]) for w in layer["words"]]
+    panel = materialize_panel(shape, panel_box, lambda cell_box: read_words(words, cell_box))
+    if not panel or panel["header_rows"] != 1 or any(c["row_span"] != 1 or c["col_span"] != 1 for c in panel["cells"]):
+        return None
+    grid = panel["grid"]
+    edges = [*[cell_box[0] for cell_box in panel["cell_boxes"][0]], panel["bbox"][2]]
+    return PageGrid(number, (0, 0), grid[0], grid[1:], panel["cell_boxes"], edges, panel["bbox"], {})
+
+
 def repair_document(pdf, pages, chunks, tables, max_chars, context, options, *, stacked_pages=(), source_texts=None):
-    import pymupdf
+    try:
+        import pymupdf
+    except ImportError:
+        pymupdf = None
 
     eligible = {p["page"]: p for p in pages if p.get("mode") == "text" and not p.get("rotation")
                 and not (p.get("orientation") or {}).get("normalized") and p["page"] not in stacked_pages}
@@ -108,22 +149,26 @@ def repair_document(pdf, pages, chunks, tables, max_chars, context, options, *, 
     children = defaultdict(list)
     for chunk in chunks:
         children[chunk["table_id"]].append(chunk)
-    with pymupdf.open(pdf) as source:
-        @cache
-        def get_layer(number):
-            return source_page(pdf, number, displayed_origin=True)
 
+    @cache
+    def get_layer(number):
+        return source_page(pdf, number, displayed_origin=True)
+
+    def apply_candidates(read_pair):
+        nonlocal chunks, tables
         for first, second in candidates:
             if {first["table_id"], second["table_id"]} & used:
                 continue
             left, right = (table["regions"][0] for table in (first, second))
-            page_a, page_b = (source[region["page"] - 1] for region in (left, right))
-            if left["bbox"][3] < page_a.rect.height * .78 or right["bbox"][1] > page_b.rect.height * .24:
-                continue
             try:
-                a, b = [read_panel(pdf, page, region["bbox"]) for page, region in ((page_a, left), (page_b, right))]
+                pair_panels = read_pair(left, right)
+                if pair_panels is None:
+                    continue
+                a, b = pair_panels
                 column = prove_pair(first, second, a, b, context, get_layer, options)
-            except (OSError, RuntimeError, ValueError):
+            except (OSError, RuntimeError, ValueError) as error:
+                findings.append({"page": left["page"], "rule": RULE, "reason": "split_row_unreadable",
+                                 "detail": f"{type(error).__name__}: {error}"})
                 continue
             if column is None or native_matches(tables, [a, b]) != {first["table_id"], second["table_id"]}:
                 continue
@@ -143,4 +188,21 @@ def repair_document(pdf, pages, chunks, tables, max_chars, context, options, *, 
             used.update(both)
             findings.append({"page": a.page, "rule": RULE, "action": "joined_fragment",
                              "continuation_page": b.page, "column": column})
+
+    if pymupdf is not None:
+        with pymupdf.open(pdf) as source:
+            def read_with_pymupdf(left, right):
+                page_a, page_b = (source[region["page"] - 1] for region in (left, right))
+                if left["bbox"][3] < page_a.rect.height * .78 or right["bbox"][1] > page_b.rect.height * .24:
+                    return None
+                return [read_panel(pdf, page, region["bbox"]) for page, region in ((page_a, left), (page_b, right))]
+            apply_candidates(read_with_pymupdf)
+    else:
+        def read_with_pdfium(left, right):
+            layer_a, layer_b = get_layer(left["page"]), get_layer(right["page"])
+            if left["bbox"][3] < layer_a["height"] * .78 or right["bbox"][1] > layer_b["height"] * .24:
+                return None
+            return [read_panel_pdfium(layer_a, left["page"], left["bbox"]),
+                    read_panel_pdfium(layer_b, right["page"], right["bbox"])]
+        apply_candidates(read_with_pdfium)
     return chunks, tables, findings

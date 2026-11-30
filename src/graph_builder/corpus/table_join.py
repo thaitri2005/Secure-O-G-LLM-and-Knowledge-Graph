@@ -183,13 +183,123 @@ def number_of(text: Any) -> float | None:
     return float(cleaned) if re.fullmatch(r"-?\d+(\.\d+)?", cleaned) else None
 
 
-def leading_header_rows(a: dict, b: dict) -> int:
-    """Only drop a declared header with identical content and column order, leaving at least one data row."""
+def column_labels(grid: list[list[Any]], rows: int, num_cols: int) -> tuple[str, ...]:
+    return tuple(norm_text(" ".join(str(row[c]) for row in grid[:rows] if c < len(row) and str(row[c]).strip()))
+                 for c in range(num_cols))
+
+
+def leading_header_rows(a: dict, b: dict, *, pdf_repeated: bool = False) -> int:
+    """Drop a repeated header at the top of ``b``, leaving at least one data row."""
     n = a["header_rows"]
     if 0 < n == b["header_rows"] < len(b["grid"]):
         if [norm_row(row) for row in a["grid"][:n]] == [norm_row(row) for row in b["grid"][:n]]:
             return n
+        if n > 1 and any(column_labels(a["grid"], n, a["num_cols"])) and (
+                column_labels(a["grid"], n, a["num_cols"]) == column_labels(b["grid"], n, b["num_cols"])):
+            return n
+    if pdf_repeated:
+        limit = min(max(n, 1), len(a["grid"]), len(b["grid"]) - 1)
+        for k in range(limit, 0, -1):
+            if all(header_like(row) for row in b["grid"][:k]) and (
+                    [norm_row(row) for row in a["grid"][:k]] == [norm_row(row) for row in b["grid"][:k]]):
+                return k
     return 0
+
+
+def polluted_header_repeated(a: dict, b: dict, words_a: list[dict], words_b: list[dict], options: dict) -> bool:
+    """True when ``b`` prints a clean 1-row header and ``a`` has the same column labels plus converter block spill."""
+    if not (a["header_rows"] == 1 == b["header_rows"] and a["num_cols"] >= 4 and len(b["grid"]) > 1
+            and header_like(b["grid"][0]) and all(norm_text(cell) for cell in b["grid"][0])):
+        return False
+    cols_a, cols_b = norm_row(a["grid"][0]), norm_row(b["grid"][0])
+    exact = sum(left == right for left, right in zip(cols_a, cols_b))
+    if exact < max(3, a["num_cols"] // 3) or not all(
+            left == right or left.startswith(right + " ") for left, right in zip(cols_a, cols_b)):
+        return False
+    clean_tokens = Counter(token for cell in cols_b for token in cell.split())
+    tokens_a = Counter(token for w in words_a for token in norm_text(w["text"]).split())
+    tokens_b = Counter(token for w in words_b for token in norm_text(w["text"]).split())
+    return len(clean_tokens) >= options["continuity"]["header_min_words"] and clean_tokens <= tokens_a and clean_tokens <= tokens_b
+
+
+def ruled_vertical_edges(layer: dict | None, box: list[float], slack: float = 4.0) -> list[float]:
+    """Clustered x-coordinates of vertical vector rules (continuous or per-row segments) spanning a table region."""
+    rulings = (layer or {}).get("rulings")
+    if not rulings:
+        return []
+    x0, y0, x1, y1 = box
+    height = max(y1 - y0, 1.0)
+    min_span = min(height * 0.6, max(8.0, 0.25 * height))
+    segments: list[tuple[float, float, float]] = []
+    for l, t, r, b in rulings:
+        seg_t, seg_b = max(t, y0 - slack), min(b, y1 + slack)
+        if seg_b - seg_t < 6.0:
+            continue
+        if r - l <= 2.5 and x0 - slack <= (l + r) / 2 <= x1 + slack:
+            segments.append(((l + r) / 2, seg_t, seg_b))
+        elif r - l > 15.0 and x0 - slack <= l and r <= x1 + slack:
+            segments.append((l, seg_t, seg_b))
+            segments.append((r, seg_t, seg_b))
+    clusters: list[list[tuple[float, float, float]]] = []
+    for seg in sorted(segments):
+        if not clusters or seg[0] - clusters[-1][-1][0] > 4.0:
+            clusters.append([seg])
+        else:
+            clusters[-1].append(seg)
+    edges: list[float] = []
+    for group in clusters:
+        intervals = sorted((t, b) for _, t, b in group)
+        covered = 0.0
+        cur_t, cur_b = intervals[0]
+        for nxt_t, nxt_b in intervals[1:]:
+            if nxt_t <= cur_b + 1.5:
+                cur_b = max(cur_b, nxt_b)
+            else:
+                covered += cur_b - cur_t
+                cur_t, cur_b = nxt_t, nxt_b
+        covered += cur_b - cur_t
+        if covered >= min_span:
+            edges.append(sum(x for x, _, _ in group) / len(group))
+    return edges
+
+
+def ruled_grid_corroborated(layer_a: dict | None, box_a: list[float], layer_b: dict | None, box_b: list[float],
+                            num_cols: int, *, require_all_columns: bool = False) -> bool:
+    """True when both PDF pages carry physical table rulings with matching outer borders and column dividers."""
+    edges_a, edges_b = ruled_vertical_edges(layer_a, box_a), ruled_vertical_edges(layer_b, box_b)
+    minimum = num_cols + 1 if require_all_columns else 2
+    if len(edges_a) < minimum or len(edges_b) < minimum:
+        return False
+    if abs(edges_a[0] - edges_b[0]) > 5.0 or abs(edges_a[-1] - edges_b[-1]) > 5.0:
+        return False
+    shared = [left for left in edges_a if any(abs(left - right) <= 3.5 for right in edges_b)]
+    return len(shared) >= minimum
+
+
+def body_schema_continues(anchor: dict, a: dict, b: dict) -> bool:
+    """True when a headerless second part continues either a numeric-column data table or a disjoint key-value card."""
+    header_count = anchor["header_rows"] or (1 if anchor["grid"] and header_like(anchor["grid"][0]) else 0)
+    body_a = anchor["grid"][header_count:]
+    if header_count and body_a and b["grid"] and not header_like(b["grid"][0]):
+        num_cols_a = {c for c in range(anchor["num_cols"])
+                      if sum(number_of(row[c]) is not None for row in body_a if c < len(row)) * 2 >= len(body_a)}
+        num_cols_b = {c for c in range(b["num_cols"]) if c < len(b["grid"][0]) and number_of(b["grid"][0][c]) is not None}
+        if num_cols_a and num_cols_b and num_cols_b <= num_cols_a:
+            return True
+    if a["num_cols"] == 2 and len(a["grid"]) >= 2 and len(b["grid"]) >= 1:
+        def row_key(row: list[str]) -> str:
+            for cell in row:
+                cleaned = str(cell or "").strip()
+                if cleaned.endswith(":") and len(cleaned.split()) <= 6:
+                    return norm_text(cleaned.rstrip(":"))
+            return ""
+        keys_a = [k for row in a["grid"] if (k := row_key(row))]
+        keys_b = [k for row in b["grid"] if (k := row_key(row))]
+        if (len(keys_a) >= max(2, (len(a["grid"]) + 1) // 2)
+                and len(keys_b) >= max(1, (len(b["grid"]) + 1) // 2)
+                and set(keys_a).isdisjoint(keys_b)):
+            return True
+    return False
 
 
 def series_check(a: dict, b: dict, dropped: int, options: dict) -> dict:
@@ -264,13 +374,17 @@ def source_of(table: dict) -> str:
 
 # ---------------------------------------------------------------- decision for one pair
 
-def assess_pair(a: dict, b: dict, layer_a: dict | None, layer_b: dict | None, limits: dict[int, tuple[float, float]], options: dict) -> dict:
+def assess_pair(a: dict, b: dict, layer_a: dict | None, layer_b: dict | None, limits: dict[int, tuple[float, float]], options: dict, *,
+                anchor: dict | None = None, anchor_layer: dict | None = None) -> dict:
     """Decide for table ``a`` (last of page p) and table ``b`` (first of page p+1). Returns {decision, reasons, evidence, dropped_header_rows}."""
+    header_table = anchor if anchor is not None and anchor["num_cols"] == a["num_cols"] and anchor["header_rows"] else a
+    header_layer = anchor_layer if header_table is not a and anchor_layer is not None else layer_a
     evidence: dict[str, Any] = {"pages": [a["regions"][-1]["page"], b["regions"][0]["page"]], "num_cols": [a["num_cols"], b["num_cols"]],
                                 "rows": [a["num_rows"], b["num_rows"]], "header_rows": [a["header_rows"], b["header_rows"]]}
     blocking: list[str] = []
     inside_a: list[dict] = []
     inside_b: list[dict] = []
+    inside_header: list[dict] = []
     if len(a["regions"]) > 1 or len(b["regions"]) > 1:
         blocking.append("already_multipage")
     if a["num_rows"] == 0 or b["num_rows"] == 0 or not a["grid"] or not b["grid"]:
@@ -297,6 +411,8 @@ def assess_pair(a: dict, b: dict, layer_a: dict | None, layer_b: dict | None, li
         minimum = options["structure"]["min_region_words"]
         inside_a = words_inside(box_a, layer_a["words"], options["boundary"]["word_slack_pt"])
         inside_b = words_inside(box_b, layer_b["words"], options["boundary"]["word_slack_pt"])
+        inside_header = (words_inside(header_table["regions"][0]["bbox"], header_layer["words"], options["boundary"]["word_slack_pt"])
+                         if header_table is not a and header_layer is not None else inside_a)
         evidence["words_in_region"] = [len(inside_a), len(inside_b)]
         if len(inside_a) < minimum or len(inside_b) < minimum:
             blocking.append("no_text_layer")
@@ -319,13 +435,23 @@ def assess_pair(a: dict, b: dict, layer_a: dict | None, layer_b: dict | None, li
             blocking.append("x_extent_differs")
     dropped = 0
     prefix = None
+    polluted_header = False
     if not any(reason in blocking for reason in ("already_multipage", "empty_table", "column_count_differs", "pdf_unreadable")):
-        expected = Counter(token for cell in a["cells"] if cell["r"] < a["header_rows"]
+        expected = Counter(token for cell in header_table["cells"] if cell["r"] < header_table["header_rows"]
                            for token in norm_text(cell["text"]).split())
-        width = a["regions"][-1]["bbox"][2] - a["regions"][-1]["bbox"][0]
-        prefix = header_prefix(inside_a, inside_b, width, options, expected)
-        dropped = leading_header_rows(a, b) if prefix["repeated"] else 0
-        evidence["header_text_layer"] = {"rows": prefix["rows"], "words": prefix["words"], "repeated": prefix["repeated"], "grid_rows_dropped": dropped}
+        width = header_table["regions"][-1]["bbox"][2] - header_table["regions"][-1]["bbox"][0]
+        prefix = header_prefix(inside_header, inside_b, width, options, expected)
+        if not prefix["repeated"] and header_table["header_rows"] > 1 and header_like(header_table["grid"][0]) and not header_like(header_table["grid"][1]):
+            expected_first = Counter(token for cell in header_table["grid"][0] for token in norm_text(cell).split())
+            first_prefix = header_prefix(inside_header, inside_b, width, options, expected_first)
+            if first_prefix["repeated"] and len(b["grid"]) > 1 and norm_row(header_table["grid"][0]) == norm_row(b["grid"][0]):
+                prefix = first_prefix
+        dropped = leading_header_rows(header_table, b, pdf_repeated=prefix["repeated"]) if prefix["repeated"] else 0
+        if not prefix["repeated"] and polluted_header_repeated(header_table, b, inside_header, inside_b, options):
+            polluted_header = True
+            dropped = 1
+        evidence["header_text_layer"] = {"rows": prefix["rows"], "words": prefix["words"],
+                                         "repeated": prefix["repeated"] or polluted_header, "grid_rows_dropped": dropped}
         series = series_check(a, b, dropped, options)
         evidence["series"] = series
         if series["restarts"]:
@@ -335,7 +461,7 @@ def assess_pair(a: dict, b: dict, layer_a: dict | None, layer_b: dict | None, li
     if blocking:
         return {"decision": "separate", "reasons": sorted(set(blocking), key=REASONS_SEPARATE.index), "evidence": evidence, "dropped_header_rows": 0}
     signals, conflicts = [], []
-    if prefix and prefix["repeated"]:
+    if (prefix and prefix["repeated"]) or polluted_header:
         if dropped:
             signals.append("header_repeated")
         else:
@@ -417,8 +543,12 @@ def plan_joins(tables: list[dict], read_page: Callable[[int], dict], page_count:
             result = {"decision": "separate", "reasons": ["report_context_differs"], "dropped_header_rows": 0,
                       "evidence": {"pages": [first, second], "different_fields": changed}}
         else:
-            result = assess_pair(a, b, layers.get(first), layers.get(second), limits, options)
+            anchor = anchors.get(a["table_id"], a)
+            anchor_page = anchor["regions"][0]["page"] if anchor["regions"] else first
+            result = assess_pair(a, b, layers.get(first), layers.get(second), limits, options,
+                                 anchor=anchor, anchor_layer=layers.get(anchor_page))
             same_report = bool(context_a.get("well") and context_a.get("report_date") and context_a == context_b)
+            same_well = bool(context_a.get("well") and context_a == context_b)
             if source_identity is not None and result["decision"] != "separate":
                 for number in (first, second):
                     if number not in identities:
@@ -429,27 +559,51 @@ def plan_joins(tables: list[dict], read_page: Callable[[int], dict], page_count:
                     result.update(decision="separate", reasons=["source_report_identity_differs"], dropped_header_rows=0)
                     result["evidence"]["source_report_identities"] = [left, right]
                     result["evidence"]["different_fields"] = fields
-                shared = {key for key in left.keys() & right.keys() if len(left[key]) == 1 and left[key] == right[key]}
-                same_report = same_report or "well" in shared and bool(
-                    shared & {"printed_report_date", "report_for", "period", "report_number", "report_reference_date"})
-            anchor = anchors.get(a["table_id"], a)
-            rendered_body_header = (b["header_rows"] == 1 and bool(b["grid"]) and bool(b["grid"][0])
-                                    and all(number_of(value) is not None for value in b["grid"][0]))
+                else:
+                    shared = {key for key in left.keys() & right.keys() if len(left[key]) == 1 and left[key] == right[key]}
+                    same_report = same_report or "well" in shared and bool(
+                        shared & {"printed_report_date", "report_for", "period", "report_number", "report_reference_date"})
+                    same_well = same_well or "well" in shared
+            rendered_body_header = (
+                b["header_rows"] == 1 and bool(b["grid"]) and bool(b["grid"][0])
+                and (all(number_of(value) is not None for value in b["grid"][0])
+                     or (not header_like(b["grid"][0]) and body_schema_continues(anchor, a, b))
+                     or (a["num_cols"] == 2 and body_schema_continues(anchor, a, b)))
+            )
             if options["continuity"].get("require_source_proof") and result["decision"] != "separate":
                 proof = result["evidence"]
-                repeated = "header_repeated" in result["reasons"]
+                box_a, box_b = a["regions"][-1]["bbox"], b["regions"][0]["bbox"]
+                repeated = "header_repeated" in result["reasons"] or "orphan_header" in result["reasons"]
                 headerless = not b["header_rows"] or rendered_body_header
-                marker = proof.get("continuation_caption") and (repeated or headerless and same_report)
+                marker = proof.get("continuation_caption") and (repeated or headerless and (same_report or same_well))
                 sequential = same_report and (repeated or headerless) and regular_seam(
                     a, b, anchor, result["dropped_header_rows"], options)
-                if (marker or sequential) and (result["decision"] == "joined" or "no_continuation_signal" in result["reasons"]):
-                    result.update(decision="joined", reasons=["printed_continuation" if marker else "regular_sequence_within_report"])
+                ruled_repeated = repeated and (
+                    ruled_grid_corroborated(layers.get(first), box_a, layers.get(second), box_b, a["num_cols"])
+                    or same_well
+                )
+                ruled_headerless = (
+                    not repeated and headerless and result["reasons"][0] == "no_continuation_signal"
+                    and ruled_grid_corroborated(layers.get(first), box_a, layers.get(second), box_b, a["num_cols"],
+                                                require_all_columns=True)
+                    and body_schema_continues(anchor, a, b)
+                )
+                if marker or sequential:
+                    if result["decision"] == "joined" or "no_continuation_signal" in result["reasons"]:
+                        result.update(decision="joined", reasons=["printed_continuation" if marker else "regular_sequence_within_report"])
+                        if rendered_body_header and not result["dropped_header_rows"]:
+                            proof["rendered_body_header_rows"] = 1
+                elif ruled_repeated and result["decision"] == "joined":
+                    if "ruled_header_continuation" not in result["reasons"]:
+                        result["reasons"] = [*result["reasons"], "ruled_header_continuation"]
+                elif ruled_headerless:
+                    result.update(decision="joined", reasons=["ruled_body_continuation"], dropped_header_rows=0)
                     if rendered_body_header:
                         proof["rendered_body_header_rows"] = 1
                 elif result["decision"] == "joined":
                     result.update(decision="uncertain", reasons=["no_independent_continuation_proof"], dropped_header_rows=0)
             elif (result["decision"] == "uncertain" and result["reasons"][0] == "no_continuation_signal"
-                    and same_report and (not b["header_rows"] or rendered_body_header)
+                    and (same_report or same_well) and (not b["header_rows"] or rendered_body_header)
                     and sequential_columns(anchor).intersection(result["evidence"]["series"]["continues"])):
                 result.update(decision="joined", reasons=["headerless_monotonic_series_within_report"], dropped_header_rows=0)
                 if rendered_body_header:
@@ -548,7 +702,7 @@ def apply_groups(tables: list[dict], plan: dict[str, Any], options: dict) -> tup
         replaced[first["table_id"]] = joined
         absorbed.update(moved)
     owner_of = {entry["table_id"]: entry["owner"] for entry in absorbed.values()}
-    marks = {} if options["continuity"].get("require_source_proof") else uncertain_marks(plan["decisions"], owner_of)
+    marks = uncertain_marks(plan["decisions"], owner_of)
     result = []
     for table in tables:
         if table["table_id"] in owner_of:

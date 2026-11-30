@@ -3,7 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 
 from graph_builder.corpus.mud_properties import read_page
 from graph_builder.corpus.text_layer import source_page

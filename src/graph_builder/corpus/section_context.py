@@ -116,15 +116,17 @@ def band_boxes(width: float, height: float, rotation: int, fraction_top: float, 
     return {"header": (width * (1 - fraction_top), 0, width, height), "footer": (0, 0, width * fraction_bottom, height)}
 
 
-def band_lines(pdf_path: Path, pages: Iterable[int], furniture: dict[str, Any]) -> dict[int, list[str]]:
+def band_lines(pdf_path: Path, pages: Iterable[int], furniture: dict[str, Any], *,
+               unreadable: dict[int, str] | None = None) -> dict[int, list[str]]:
     """Normalised text lines of the header and footer bands of each 1-based page, in reading order.
 
     Unreadable pages and pages whose display is rotated are skipped: the line order of rotated text in the text
-    layer is not reliable, so such pages never provide banner evidence.
+    layer is not reliable, so such pages never provide banner evidence. Unreadable pages are recorded in ``unreadable``
+    when provided.
     """
-    import pypdfium2 as pdfium
+    from .text_layer import open_pdfium
     lines: dict[int, list[str]] = {}
-    with pdfium.PdfDocument(pdf_path) as pdf:
+    with open_pdfium(pdf_path) as pdf:
         for number in pages:
             try:
                 page = pdf[number - 1]
@@ -149,7 +151,9 @@ def band_lines(pdf_path: Path, pages: Iterable[int], furniture: dict[str, Any]) 
                         textpage.close()
                 finally:
                     page.close()
-            except Exception:
+            except Exception as error:
+                if unreadable is not None:
+                    unreadable[number] = f"{type(error).__name__}: {error}"
                 continue  # one unreadable page must not stop the document
     return lines
 
@@ -203,10 +207,11 @@ def classify_sections(sections: Iterable[str], banner: set[tuple[str, ...]], pat
             result[section] = kind
     return result
 
-def non_section_values(pdf_path: Path, pages: list[int], sections: Iterable[str], config: dict[str, Any]) -> dict[str, str]:
+def non_section_values(pdf_path: Path, pages: list[int], sections: Iterable[str], config: dict[str, Any], *,
+                       unreadable: dict[int, str] | None = None) -> dict[str, str]:
     """Return {section heading: kind} for the headings of one document that carry no section information."""
     furniture = config["furniture"]
-    banner = furniture_values(band_lines(pdf_path, pages, furniture), furniture)
+    banner = furniture_values(band_lines(pdf_path, pages, furniture, unreadable=unreadable), furniture)
     return classify_sections(sections, banner, config["value_patterns"])
 
 def clean_path(path: list[str], dropped: dict[str, str]) -> list[str]:

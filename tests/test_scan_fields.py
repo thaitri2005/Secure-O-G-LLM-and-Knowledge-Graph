@@ -3,7 +3,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 
 from graph_builder.corpus import scan_fields
 

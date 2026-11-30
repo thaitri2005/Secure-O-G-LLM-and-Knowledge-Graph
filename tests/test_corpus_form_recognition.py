@@ -365,7 +365,8 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(child["text"].encode()).hexdigest(), child["sha256"])
 
     def test_builder_integrates_masks_context_isolation_and_sidecar(self):
-        config = dict(load_k1_config(), form_recognition=options(), evidence_routing=False)
+        base = {k: v for k, v in load_k1_config().items() if k != "form_blocks"}
+        config = dict(base, form_recognition=options(), evidence_routing=False)
         sources = {1: sample(), 2: form_layer()}
         record = {"pages": [{"page": 1}, {"page": 2}], "statistics": {}}
         corpus = SimpleNamespace(config={"chunking": {"max_chars": 1500}, "table_mode": "fast"}, blob=lambda _: Path("synthetic.pdf"))
@@ -550,8 +551,9 @@ class NonHeaderRegionsTests(unittest.TestCase):
 
     def test_builder_without_non_header_regions_creates_no_new_form(self):
         results = {}
+        base = {k: v for k, v in load_k1_config().items() if k != "form_blocks"}
         for name, recognition in (("combined", options()), ("header_only", header_only())):
-            config = dict(load_k1_config(), form_recognition=recognition, evidence_routing=False)
+            config = dict(base, form_recognition=recognition, evidence_routing=False)
             sources = {1: sample(), 2: form_layer()}
             record = {"pages": [{"page": 1}, {"page": 2}], "statistics": {}}
             corpus = SimpleNamespace(config={"chunking": {"max_chars": 1500}, "table_mode": "fast"}, blob=lambda _: Path("synthetic.pdf"))

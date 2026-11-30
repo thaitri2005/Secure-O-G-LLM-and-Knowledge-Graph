@@ -93,12 +93,16 @@ def table_markdown(table, doc, mode: str = "docling", *, original: str | None = 
     if any(grid[c.start_row_offset_idx][c.start_col_offset_idx] is not c for c in inside):
         return original  # overlapping cells: a covered position holds another cell
     headers = _count_header_rows(table)
+    stacked_headers = headers
+    if stacked_headers <= 1:
+        _, _, _, declared_headers = table_views(table)
+        stacked_headers = max(headers, declared_headers)
     keyed = mode == "span_once_keyed"
 
     def text_of(row: int, column: int, once: bool) -> str:
         cell = grid[row][column]
         origin = (cell.start_row_offset_idx, cell.start_col_offset_idx) == (row, column)
-        keep = origin or not once or (row < headers and headers > 1 and cell.start_row_offset_idx == row)
+        keep = origin or not once or (row < stacked_headers and stacked_headers > 1 and cell.start_row_offset_idx == row)
         if keyed and not keep and row >= headers and column == cell.start_col_offset_idx and cell.row_span > 1:
             keep = cell.start_col_offset_idx == 0 or bool(cell.row_header)  # row key of a row-spanning cell
         return (cell.text or "").replace("\n", " ").replace("|", "&#124;") if keep else ""

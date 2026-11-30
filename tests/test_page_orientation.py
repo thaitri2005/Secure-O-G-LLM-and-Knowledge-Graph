@@ -9,7 +9,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest import mock
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 
 from graph_builder.corpus import orientation as ori
 from graph_builder.corpus.analysis import DEFAULT_ANALYSIS, analysis_config
@@ -24,6 +27,7 @@ TEXT = ["Casing joint number 12 length 40.5 ft", "Cement job volume 25 bbl densi
 
 
 class ClassifyTests(unittest.TestCase):
+    @unittest.skipIf(pymupdf is None, "PyMuPDF not available")
     def test_verified_rotation_rolls_back_only_the_page_that_loses_a_numeric_value(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -55,6 +59,7 @@ class ClassifyTests(unittest.TestCase):
             self.assertEqual(comparison["decision"], "source_coverage_decreased")
             self.assertEqual(hashlib.sha256(source.read_bytes()).digest(), digest)
 
+    @unittest.skipIf(pymupdf is None, "PyMuPDF not available")
     def test_verified_rotation_keeps_table_rows_in_their_columns(self):
         content = "Measured interval 130 ft, upstream pressure 25 psi, residual pressure 12 psi."
         row = ((0, "130 ft"), (1, "25 psi"))
@@ -124,6 +129,7 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(ori.quarter(358, 10), 0)
         self.assertIsNone(ori.quarter(45, 10))
 
+    @unittest.skipIf(pymupdf is None, "PyMuPDF not available")
     def test_crop_and_quarter_turn_geometry_matches_the_working_pdf(self) -> None:
         with TemporaryDirectory() as directory:
             source = Path(directory) / "original.pdf"

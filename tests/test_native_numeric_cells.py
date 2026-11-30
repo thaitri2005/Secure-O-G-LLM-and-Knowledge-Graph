@@ -6,7 +6,10 @@ from unittest.mock import patch
 
 from docling_core.types.doc import BoundingBox, CoordOrigin, DoclingDocument, Size, TableCell, TableData
 from docling_core.types.doc.document import ProvenanceItem
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 
 from graph_builder.corpus import numeric_cells
 from graph_builder.corpus.qa.cell_evidence import CellEvidence

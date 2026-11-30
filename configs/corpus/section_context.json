@@ -6,7 +6,8 @@
     "min_page_share": 0.3
   },
   "value_patterns": [
-    {"kind": "report_date", "pattern": "^(?:[A-Za-z]+ ){0,2}(?:\\d{1,2}[-/ ][A-Za-z]{3,9}[-/ ]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})$"},
+    {"kind": "report_date", "pattern": "^(?:[A-Za-z]+:? ){0,2}(?:\\d{1,2}[-/ ][A-Za-z]{3,9}[-/ ]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})$"},
+    {"kind": "page_stamp", "pattern": "^(?i:(?:final\\s+|draft\\s+)?(?:page|pg\\.?|p\\.)\\s*\\d+(?:\\s*(?:of|/)\\s*\\d+)?)$"},
     {"kind": "email", "pattern": "^\\S+@\\S+\\.\\S+$"}
   ],
   "numbered_hierarchy": [

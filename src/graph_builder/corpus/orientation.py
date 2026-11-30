@@ -87,18 +87,27 @@ def measure_steps(textpage: Any, settings: dict[str, Any]) -> dict[int | None, i
     distance is about one glyph (up to ``3 x`` the larger box side) are used; line jumps and spaces are ignored."""
     from pypdfium2 import raw
     count = textpage.count_chars()
+    if count < 2:
+        return {}
     stride = max(1, count // settings["max_steps"])
     steps: dict[int | None, int] = {}
     x, y = ctypes.c_double(), ctypes.c_double()
+    raw_text = textpage.get_text_range()
+    fast_text = raw_text if len(raw_text) == count else None
 
     def glyph(index: int):
-        if not textpage.get_text_range(index, 1).strip() or not raw.FPDFText_GetCharOrigin(textpage.raw, index, x, y):
+        ch = fast_text[index] if fast_text is not None else textpage.get_text_range(index, 1)
+        if not ch.strip() or not raw.FPDFText_GetCharOrigin(textpage.raw, index, x, y):
             return None
         left, bottom, right, top = textpage.get_charbox(index, loose=True)
         return (x.value, y.value), max(right - left, top - bottom, 1.0)
 
+    cached_prev = glyph(0) if stride == 1 else None
     for index in range(0, count - 1, stride):
-        first, second = glyph(index), glyph(index + 1)
+        first = cached_prev if stride == 1 else glyph(index)
+        second = glyph(index + 1)
+        if stride == 1:
+            cached_prev = second
         if first is None or second is None:
             continue
         dx, dy = second[0][0] - first[0][0], second[0][1] - first[0][1]

@@ -209,9 +209,9 @@ class RealDailyReportTests(unittest.TestCase):
 
 
 class ConfigTests(unittest.TestCase):
-    def test_shipped_block_configuration_is_valid_and_not_part_of_the_default_k1_configuration(self) -> None:
+    def test_shipped_block_configuration_is_valid_and_enabled_in_default_k1_configuration(self) -> None:
         validate_form_blocks(copy.deepcopy(BLOCKS))
-        self.assertNotIn("form_blocks", load_k1_config())
+        self.assertEqual(load_k1_config()["form_blocks"], BLOCKS)
 
     def test_invalid_configurations_are_refused(self) -> None:
         for mutate in (lambda c: c.pop("geometry"), lambda c: c["labels"].update({"X:": {"multiline": "yes"}}), lambda c: c["labels"].clear(),
@@ -223,14 +223,15 @@ class ConfigTests(unittest.TestCase):
                 validate_form_blocks(config)
 
     def test_option_enters_the_package_identity_and_k1_config_validation(self) -> None:
-        base = load_k1_config()
-        on = copy.deepcopy(base)
-        on["form_blocks"] = copy.deepcopy(BLOCKS)
-        validate_k1_config(on)
+        on = load_k1_config()
+        self.assertEqual(on["form_blocks"], BLOCKS)
+        base = {key: value for key, value in on.items() if key != "form_blocks"}
+        validate_k1_config(base)
         self.assertNotEqual(package_identity("f" * 64, base), package_identity("f" * 64, on))
-        on["form_blocks"]["min_block_labels"] = 0
+        broken = copy.deepcopy(on)
+        broken["form_blocks"]["min_block_labels"] = 0
         with self.assertRaises(ValueError):
-            validate_k1_config(on)
+            validate_k1_config(broken)
 
 
 if __name__ == "__main__":

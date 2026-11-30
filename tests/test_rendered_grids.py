@@ -6,7 +6,10 @@ import unittest
 from unittest.mock import patch
 
 from PIL import Image, ImageDraw
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 
 from graph_builder.corpus.complex_grids import independent_words
 from graph_builder.corpus.source_grids import repair_document

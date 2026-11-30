@@ -1,12 +1,18 @@
 {
-  "chunking": {"max_chars": 1500, "strategy": "paragraph"},
+  "chunking": {
+    "max_chars": 1500,
+    "strategy": "paragraph",
+    "table_markdown": "span_once_keyed"
+  },
   "filters": {
     "margin_band": 0.08,
     "frequency": 0.5,
     "running_block_max_gap_lines": 1.0,
     "running_block_alignment_lines": 0.5,
     "running_line_fragment_gap_lines": 3.0,
-    "running_line_min_pages": 3
+    "running_line_position_tolerance": 0.01,
+    "running_line_min_pages": 3,
+    "toc_leader_min_dots": 5
   },
   "table_mode": "fast",
   "ocr": {"engine": "rapidocr", "languages": ["en"], "model_size": "small", "scale": 2.5,

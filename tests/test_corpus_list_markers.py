@@ -4,7 +4,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 from docling.datamodel.base_models import ConversionStatus
 from docling.models.postprocessing.list_marker_processor import ListItemMarkerProcessor
 

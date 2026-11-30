@@ -281,8 +281,9 @@ def map_children(fid: str, doc_id: str, dtype: str, chunks: list[dict], tables: 
     numbered: dict = {}
     for original in separate_contexts(chunks, contexts):
         chunk = copy.deepcopy(original)
+        added_table = bool(chunk.pop("_k1_added", False))
         context = chunk.pop("_report_context", contexts.get(chunk["page"], {}))
-        if previous_path != chunk["section_path"] or not section:
+        if not added_table and (previous_path != chunk["section_path"] or not section):
             section += 1
             previous_path = chunk["section_path"]
         if dropped_sections:
@@ -416,6 +417,14 @@ def build_document(corpus: Corpus, doc: dict, fingerprint: str, k1_config: dict,
     ``text``, and the report-context findings ``form_conflicts`` and ``pages_without_context``. ``table_repairs``
     lists, for each table the ``table_rules`` looked at, whether it was rebuilt or why Docling's table was kept.
     """
+    from .text_layer import source_document_cache
+
+    with source_document_cache(corpus.blob(doc["sha256"])):
+        return _build_document_uncached(corpus, doc, fingerprint, k1_config, models=models)
+
+
+def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_config: dict, *,
+                             models: Path | None = None) -> dict[str, Any]:
     from docling_core.types.doc import DoclingDocument
     directory = output_directory(corpus, doc["doc_id"], fingerprint)
 
@@ -654,8 +663,12 @@ def build_document(corpus: Corpus, doc: dict, fingerprint: str, k1_config: dict,
     if options:
         section_findings = {"dropped": {}, "error": None}
         try:
-            dropped = non_section_values(pdf, numbers, {heading for chunk in chunks for heading in chunk["section_path"]}, options)
+            unreadable: dict[int, str] = {}
+            dropped = non_section_values(pdf, numbers, {heading for chunk in chunks for heading in chunk["section_path"]},
+                                         options, unreadable=unreadable)
             section_findings["dropped"] = dropped
+            if unreadable:
+                section_findings["unreadable_pages"] = unreadable
             numbering = compile_numbering(options["numbered_hierarchy"]) if "numbered_hierarchy" in options else None
         except Exception as error:  # the text layer could not be read: keep every section, say why
             section_findings["error"] = f"{type(error).__name__}: {error}"

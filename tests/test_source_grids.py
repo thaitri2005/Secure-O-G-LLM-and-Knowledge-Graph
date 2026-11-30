@@ -3,13 +3,18 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 
 from graph_builder.corpus.source_grids import lossless_repair, repair_document
 
 
 class SourceGridTests(unittest.TestCase):
     def setUp(self):
+        if pymupdf is None:
+            self.skipTest("PyMuPDF not available")
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.pdf = Path(directory.name) / "arbitrary.pdf"

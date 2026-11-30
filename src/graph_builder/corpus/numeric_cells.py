@@ -292,7 +292,7 @@ def repair_document(path, pages, tables, chunks, native_tables, *, stacked_pages
 
             for table in page_tables:
                 item = items.get(table["parts"][0]["source_ref"])
-                if item is None or len(item.prov) != 1 or item.prov[0].page_no != n:
+                if item is None or len(item.prov) != 1 or item.prov[0].page_no != n or table["num_rows"] != item.data.num_rows:
                     continue
                 source_chunks = children[table["logical_id"]]
                 if not source_chunks or any(chunk["pages"] != [n] for chunk in source_chunks):

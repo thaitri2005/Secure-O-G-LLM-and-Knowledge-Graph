@@ -102,23 +102,54 @@ class MapChildrenTests(unittest.TestCase):
         self.assertTrue(all(joined[c["char_start"]:c["char_end"]] == c["text"] for c in children))
 
 
-def make_pdf(path: Path, pages: int = 2, width: int = 600) -> Path:
-    writer = PdfWriter()
-    for _ in range(pages):
-        writer.add_blank_page(width=width, height=1000)
-    writer.write(path)
-    return path
+def make_pdf(path: Path, pages: int = 2, width: int = 600, heading: str | None = None) -> Path:
+    if heading is None:
+        writer = PdfWriter()
+        for _ in range(pages):
+            writer.add_blank_page(width=width, height=1000)
+        writer.write(path)
+        return path
+    try:
+        import pymupdf
+
+        writer = PdfWriter()
+        for _ in range(pages):
+            writer.add_blank_page(width=width, height=1000)
+        writer.write(path)
+        with pymupdf.open(path) as source:
+            source[0].insert_text((35, 40), heading)
+            source.saveIncr()
+        return path
+    except ImportError:
+        objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"", b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+        kids = []
+        for page_index in range(pages):
+            lines = heading.splitlines() if page_index == 0 else []
+            stream_body = "".join(
+                f"BT /F1 12 Tf 35 {960 - 16 * row} Td ({line.replace('(', '\\(').replace(')', '\\)')}) Tj ET\n"
+                for row, line in enumerate(lines)
+            ).encode("latin-1")
+            objects.append(b"<< /Length %d >>\nstream\n" % len(stream_body) + stream_body + b"endstream")
+            content_id = len(objects)
+            objects.append((f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width} 1000] "
+                            f"/Resources << /Font << /F1 3 0 R >> >> /Contents {content_id} 0 R >>").encode("latin-1"))
+            kids.append(f"{len(objects)} 0 R")
+        objects[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>".encode("latin-1")
+        out, offsets = bytearray(b"%PDF-1.4\n"), []
+        for index, body in enumerate(objects, 1):
+            offsets.append(len(out))
+            out += f"{index} 0 obj\n".encode() + body + b"\nendobj\n"
+        xref = len(out)
+        out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+        out += b"".join(f"{offset:010d} 00000 n \n".encode() for offset in offsets)
+        out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+        path.write_bytes(bytes(out))
+        return path
 
 
 def add_sample(corpus: Corpus, root: Path, doc_id: str, fingerprint: str, process: bool = True, width: int = 600,
                heading: str | None = None) -> dict:
-    pdf = make_pdf(root / f"{doc_id}.pdf", width=width)
-    if heading:
-        import pymupdf
-
-        with pymupdf.open(pdf) as source:
-            source[0].insert_text((35, 40), heading)
-            source.saveIncr()
+    pdf = make_pdf(root / f"{doc_id}.pdf", width=width, heading=heading)
     status, added = corpus.add_file(pdf, doc_id=doc_id, license_id="CC-BY-4.0", license_url="https://creativecommons.org/licenses/by/4.0/")
     assert status == "added", added
     if not process:

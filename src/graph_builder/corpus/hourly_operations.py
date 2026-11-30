@@ -213,10 +213,15 @@ def repair_document(pdf, pages, chunks, tables, doc_id, file_id, max_chars, rule
                             chunks[positions[0]:positions[0]] = residual_chunks
                             split.append(f"{file_id}:t{old_index + 1}")
                 start = next((i for i, c in enumerate(chunks) if min(c["pages"]) > page), len(chunks))
-                template = dict(chunk_template(chunks[max(0, start - 1)]), section=None, section_path=[], ocr=False, quality="ok")
+                anchor = chunks[max(0, start - 1)]
+                template = dict(chunk_template(anchor), section=anchor.get("section"),
+                                section_path=list(anchor.get("section_path", [])), ocr=False, quality="ok")
             source_ref = f"textlayer:{RULE}:p{page}:{len(findings) + 1}"
             table = grid_table_record(logical_id, doc_id, source_ref, page, box, grid)
-            chunks[start:start] = table_chunks(table, template, max_chars, caption)
+            rendered = table_chunks(table, template, max_chars, caption)
+            if action == "added":
+                rendered = [dict(c, _k1_added=True) for c in rendered]
+            chunks[start:start] = rendered
             tables[index:index + 1] = [table]
             competing = {t["table_id"]: f"{file_id}:t{i + 1}" for i, t in overlaps if i != index}
             chunks = [dict(chunk, quality="review") if chunk["table_id"] in competing else chunk for chunk in chunks]

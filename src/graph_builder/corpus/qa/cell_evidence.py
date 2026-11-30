@@ -215,7 +215,15 @@ class CellEvidence:
             page_parts = remaining
             if not page_parts:
                 continue
-            if (pdf_page is None or modes.get((file["file_id"], page)) != "text"
+            is_rotated_casing = (
+                pdf_page is not None
+                and modes.get((file["file_id"], page)) in ("text", "hybrid")
+                and not transition
+                and not (page_record.get("orientation") or {}).get("normalized")
+                and bool(pdf_page.rotation)
+                and any(part["source_ref"].startswith("textlayer:casing:") for _, part, _ in page_parts)
+            )
+            if not is_rotated_casing and (pdf_page is None or modes.get((file["file_id"], page)) != "text"
                     or (transition and transition[0] != pdf_page.rotation)
                     or (not transition and (pdf_page.rotation or (page_record.get("orientation") or {}).get("normalized")))):
                 for table, part, cells in page_parts:
@@ -224,8 +232,8 @@ class CellEvidence:
                 continue
 
             @cache
-            def drawings():
-                return source_page(path, page, displayed_origin=True)
+            def drawings(upright=False):
+                return source_page(path, page, upright=upright, displayed_origin=True)
 
             @cache
             def read_panels(kind):
@@ -253,7 +261,7 @@ class CellEvidence:
                     if rule == "hourly_operations":
                         candidates = [result for _, _, result in hourly_operations.read_page(drawings(), self.templates)]
                     elif rule == "casing":
-                        candidates = [result for _, result in casing_tables.read_page(drawings())]
+                        candidates = [result for _, result in casing_tables.read_page(drawings(upright=True), allow_rotated=True)]
                     elif rule == mud_properties.RULE:
                         candidates = [mud_properties.read_page(drawings())]
                     elif rule == column_alignment.RULE:
@@ -308,6 +316,8 @@ class CellEvidence:
                     continue
                 elif part["source_ref"].startswith("textlayer:"):
                     reason = "reconstruction_unmatched_or_unsupported"
+                elif is_rotated_casing:
+                    reason = "page_not_upright_text"
                 elif not native_text or part["source_ref"] not in items:
                     reason = "native_geometry_unavailable"
                 elif not frame_matches:

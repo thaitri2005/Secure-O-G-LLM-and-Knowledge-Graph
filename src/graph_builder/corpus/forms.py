@@ -49,6 +49,7 @@ def extract_auto(path: Path, number: int, template: dict, minimum_share: float =
         return finish(_block_page(layer, share, minimum_share, blocks, number, findings) if blocks else None)
     result = extract(path, number, "template" if matching else "generic", template)
     result.update(method="rimbase_template" if matching else "generic", verified=matching, template_label_share=share, template_minimum_share=minimum_share)
+    had_header_fields = bool(result["fields"])
     if blocks and matching:
         from .form_blocks import extract_block_fields
         boundary = next((row for row in sorted({w["row"] for w in layer["words"]})
@@ -59,6 +60,8 @@ def extract_auto(path: Path, number: int, template: dict, minimum_share: float =
             added, found = [], {"ambiguous": [], "error": f"{type(error).__name__}: {error}"}
         result["fields"] = result["fields"] + added
         _record(findings, number, found)
+        if not had_header_fields and added and findings is not None:
+            findings.append({"page": number, "block_only": True})
     result = result if result["fields"] else None
     if recognition is not None:
         from .form_recognition import append_candidate

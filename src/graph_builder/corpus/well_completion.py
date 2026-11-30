@@ -137,8 +137,10 @@ def repair_document(pdf, pages, chunks, tables, doc_id, max_chars, *, stacked_pa
                     table["verified_parts"] = [dict(source_ref=ref, page=number, bbox=bbox, row_start=0,
                                                     row_end=len(grid), header=grid[:1], cell_sources=sources)]
                     offset = next((j for j, chunk in enumerate(chunks) if min(chunk["pages"]) > number), len(chunks))
-                    template = dict(chunk_template(chunks[max(0, offset - 1)]), section=None, section_path=[], ocr=False, quality="ok")
-                    chunks[offset:offset] = table_chunks(table, template, max_chars)
+                    anchor = chunks[max(0, offset - 1)]
+                    template = dict(chunk_template(anchor), section=anchor.get("section"),
+                                    section_path=list(anchor.get("section_path", [])), ocr=False, quality="ok")
+                    chunks[offset:offset] = [dict(c, _k1_added=True) for c in table_chunks(table, template, max_chars)]
                     tables.append(table)
     except (ImportError, OSError, RuntimeError, ValueError):
         if numbers:

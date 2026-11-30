@@ -5,7 +5,10 @@ import unittest
 
 from docling_core.types.doc import BoundingBox, CoordOrigin, DoclingDocument, TableCell, TableData
 from docling_core.types.doc.document import ProvenanceItem
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    raise unittest.SkipTest("PyMuPDF not available")
 
 from graph_builder.corpus.casing_tables import printed_tokens, read_page, repair_document, trim_compound
 from graph_builder.corpus.daily_header import header_fields

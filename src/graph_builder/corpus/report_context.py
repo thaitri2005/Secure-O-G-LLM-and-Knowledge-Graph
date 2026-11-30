@@ -53,16 +53,31 @@ def page_conflicts(form: dict | None, page_text: str, config: dict[str, Any]) ->
 def pdf_page_texts(pdf_path: Path, pages: Iterable[int], *, source_texts: dict[int, str] | None = None) -> dict[int, str]:
     if source_texts is not None:
         return {number: source_texts[number] for number in pages}
-    import pypdfium2 as pdfium
+    from .text_layer import cached_raw_text, open_pdfium, record_raw_text
+    pages_list = list(pages)
     texts = {}
-    with pdfium.PdfDocument(pdf_path) as pdf:
-        for number in pages:
-            page = pdf[number - 1]
-            textpage = page.get_textpage()
-            texts[number] = textpage.get_text_range()
-            textpage.close()
-            page.close()
-    return texts
+    missing = []
+    for number in pages_list:
+        cached = cached_raw_text(pdf_path, number)
+        if cached is not None:
+            texts[number] = cached
+        else:
+            missing.append(number)
+    if missing:
+        with open_pdfium(pdf_path) as pdf:
+            for number in missing:
+                page = pdf[number - 1]
+                try:
+                    textpage = page.get_textpage()
+                    try:
+                        text = textpage.get_text_range()
+                    finally:
+                        textpage.close()
+                finally:
+                    page.close()
+                texts[number] = text
+                record_raw_text(pdf_path, number, text)
+    return {number: texts[number] for number in pages_list}
 
 
 def document_well(page_texts: dict[int, str], config: dict[str, Any]) -> tuple[str, list[str]]:
@@ -193,10 +208,11 @@ def report_context_fallback(pdf: Path, pages: list[dict], missing: list[int], st
             continue
         rotation = normalized_rotation(entry)
         try:
-            layer = source_page(pdf, number, displayed_origin=True, rotation_override=rotation[1] if rotation else None)
+            layer = (source_page(pdf, number, displayed_origin=True, rotation_override=rotation[1])
+                     if rotation else source_page(pdf, number, upright=True, displayed_origin=True))
         except (OSError, ValueError, RuntimeError):
             continue
-        if not layer["rotation"] or rotation:
+        if not layer["rotation"] or rotation or layer.get("upright_for_pairing"):
             fields[number] = physical_context_fields(layer)
     orders: dict[str, set[str]] = {}
     for values in fields.values():

@@ -3,7 +3,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 
 from graph_builder.corpus.ruled_geometry import cell_slots, conservative_replacement
 from graph_builder.corpus.source_grids import table_panels
@@ -38,6 +41,7 @@ class ComplexGridTests(unittest.TestCase):
         old["cells"][0]["col_span"] = 1
         self.assertIsNone(conservative_replacement(panel, old, chunks, 1, ocr=True))
 
+    @unittest.skipIf(pymupdf is None, "PyMuPDF not available")
     def test_rotated_table_reads_its_printed_spans_and_keeps_the_displayed_bbox(self):
         with TemporaryDirectory() as folder, pymupdf.open() as original:
             page = original.new_page(width=400, height=300)
