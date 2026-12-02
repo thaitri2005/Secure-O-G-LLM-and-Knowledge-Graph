@@ -1,0 +1,27 @@
+{
+  "schema_version": "track_a_eval/1",
+  "number_locale": "en",
+  "currency_symbols": ["US$", "$", "VND", "đ"],
+  "unit_aliases": {
+    "ft": ["ft", "feet"],
+    "m": ["m"],
+    "in": ["in", "ins", "\""],
+    "ppg": ["ppg"],
+    "%": ["%"],
+    "bbl": ["bbl", "bbls"],
+    "hr": ["hr", "hrs"],
+    "psi": ["psi"],
+    "deg": ["deg", "°"],
+    "degF": ["°F", "degF"],
+    "degC": ["°C", "degC"]
+  },
+  "mask_values": ["^-{2,}$", "(?i)^n/?a$", "^\\*+$"],
+  "flag_severities": ["WARN"],
+  "min_page_words": 5,
+  "match_min_overlap": 0.5,
+  "band_tolerance_pt": 2.0,
+  "wilson_z": 1.96,
+  "max_listed_outcomes": 50,
+  "truncation_line_pattern": "(?i)^\\s*\\d+\\s+records?\\s+not\\s+printed\\s*$",
+  "phrase_item_types": ["text", "section_header", "list_item", "caption"]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "offline-nda/1",
+  "offline_nda_mode": false,
+  "env": {"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1", "DISABLE_MODEL_SOURCE_CHECK": "True"},
+  "block_sockets": true,
+  "allow_loopback": true,
+  "preflight": {
+    "ocr_models": true,
+    "docling_models": {
+      "hf_repos": ["docling-project/docling-layout-heron", "docling-project/docling-models@v2.3.0"],
+      "artifacts_path": null,
+      "docling_version": "2.141.0"
+    }
+  },
+  "unignored_path_action": "error"
+}

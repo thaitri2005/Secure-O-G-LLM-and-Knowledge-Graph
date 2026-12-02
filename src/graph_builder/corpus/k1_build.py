@@ -447,6 +447,36 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
     evidence_routing = k1_config.get("evidence_routing", False)
     rules = k1_config.get("table_rules", {})
     dtype, type_source = document_type_from_id(doc["doc_id"], k1_config)
+    id_typing = (dtype, type_source)
+    # Opt-in WS4 modes (absent from configs/corpus/k1.json): content typing and the enforced rimbase_ddr profile read the
+    # PDF before the existing rules; without them the classifier and profile only observe, at the end of the build.
+    profiles_option = k1_config.get("template_profiles")
+    enforce = bool(profiles_option and profiles_option["enforce"])
+    early_classification = None
+    spans = None
+    if enforce or k1_config.get("content_document_type"):
+        from .template_profiles import load_profiles
+
+        profiles_config = load_profiles((profiles_option or {}).get("config"))
+        early_template = load_template(template_path(k1_config))
+        if k1_config.get("content_document_type"):
+            early_classification = _classify_document(pdf, record["pages"], profiles_config, early_template,
+                                                      k1_config["forms"]["minimum_label_share"])
+            if type_source == "default" and early_classification["status"] == "SUPPORTED":
+                dtype, type_source = early_classification["document_type"], "content_header"
+        if enforce:
+            from .template_profiles import profile_spans
+
+            enforced = profile_spans(pdf, record["pages"], early_template, k1_config["forms"]["minimum_label_share"],
+                                     profiles_config["profiles"]["rimbase_ddr"], k1_config["report_context"])
+            spans = {"profiles": enforced[0], "spans": enforced[1],
+                     "governs": set(profiles_config["profiles"]["rimbase_ddr"]["governs"])}
+
+    def outside_profile(rule: str, page: int) -> bool:
+        """Enforce mode only: a governed rule does not run on a page outside every RIMBase report (match_basis none)."""
+        from .template_profiles import in_span
+        return spans is not None and rule in spans["governs"] and not in_span(spans["spans"], page)
+
     if evidence_routing:
         from .document_evidence import source_document_type
 
@@ -457,6 +487,7 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
         text_options = {"source_texts": pdf_page_texts(pdf, numbers)}
     else:
         text_options = {}
+    routing_typing = (dtype, type_source) if evidence_routing else None
 
     def table_rule(name):
         rule = rules.get(name)
@@ -473,12 +504,13 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
     for page_record in record["pages"]:
         number = page_record["page"]
         daily_header = {"daily_header": True} if read_daily_header and page_record["mode"] == "text" else {}
+        page_blocks = None if outside_profile("form_blocks.block_only", number) else blocks
         if recognition is None:
             form = extract_auto(pdf, number, template, settings["minimum_label_share"], settings["generic"],
-                                blocks, block_findings, **daily_header)
+                                page_blocks, block_findings, **daily_header)
         else:
             masks = [region["bbox"] for table in corpus_tables for region in table["regions"] if region["page"] == number]
-            form = extract_auto(pdf, number, template, settings["minimum_label_share"], settings["generic"], blocks, block_findings,
+            form = extract_auto(pdf, number, template, settings["minimum_label_share"], settings["generic"], page_blocks, block_findings,
                                 recognition, recognition_findings, masks, **daily_header)
         if form:
             forms.append(dict(form, page=number))
@@ -497,7 +529,8 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
     repairs = []
     join_options = k1_config.get("table_join", {})
     if rule := table_rule(RULE):
-        repaired = repair_document(pdf, numbers, chunks, corpus_tables, doc["doc_id"], fid, corpus.config["chunking"]["max_chars"],
+        ops_numbers = [n for n in numbers if not outside_profile("table_rules.operations_summary", n)]
+        repaired = repair_document(pdf, ops_numbers, chunks, corpus_tables, doc["doc_id"], fid, corpus.config["chunking"]["max_chars"],
                                    rule, **text_options)
         chunks, corpus_tables = repaired["chunks"], repaired["tables"]
         repairs = [dict(record, document_type=dtype, rule=RULE) for record in repaired["records"]]
@@ -505,7 +538,7 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
     if "report_boundaries" in k1_config:
         from .text_layer import source_page
         try:
-            layers = {number: source_page(pdf, number) for number in numbers}
+            layers = {number: source_page(pdf, number) for number in numbers if not outside_profile("report_boundaries", number)}
             native = converted_document()
             chunks, forms, boundary_report = partition_reports(
                 chunks, forms, native, layers, k1_config["report_boundaries"],
@@ -727,4 +760,90 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
                                 "block_only_pages": sorted(block_only)}
     if recognition is not None:
         built["form_recognition"] = {"version": recognition["version"], "decisions": recognition_findings}
+    # WS4 observer, last on purpose (design 1.4.3): it only reads the PDF after every existing reader has finished and its
+    # results go to two built keys that export_k1 copies to the stdout result, never into rows, text, ids or the manifest.
+    built["content_classification"], built["template_decisions"] = observe_templates(
+        pdf, record["pages"], k1_config, template, settings["minimum_label_share"], id_typing=id_typing,
+        routing_typing=routing_typing, classification=early_classification, spans=spans,
+        applied=type_source == "content_header", forms=forms, block_only_pages=sorted(block_only) if blocks else None,
+        ops_repairs=repairs if table_rule(RULE) else None, boundary_report=boundary_report)
     return built
+
+
+def _classify_document(pdf: Path, page_records: list[dict], profiles_config: dict, template: dict,
+                       minimum_share: float) -> dict:
+    """Content classification of one document; vendor ``rimbase`` when the first page matches the ``rimbase_ddr`` profile."""
+    from .template_profiles import classify_pdf, page_profile
+    from .text_layer import source_page
+
+    rimbase_page = None
+    first = page_records[0] if page_records else None
+    if first is not None and first.get("mode") in ("text", "hybrid"):
+        try:
+            rimbase_page = page_profile(source_page(pdf, first["page"], upright=True), template, minimum_share,
+                                        profiles_config["profiles"]["rimbase_ddr"])["match"]
+        except Exception:  # noqa: BLE001 - the vendor signature is then "not evaluated"; classify_pdf records reader errors
+            rimbase_page = None
+    return classify_pdf(pdf, page_records, profiles_config, rimbase_page=rimbase_page)
+
+
+def observe_templates(pdf: Path, page_records: list[dict], k1_config: dict, template: dict, minimum_share: float, *,
+                      id_typing: tuple[str, str], routing_typing: tuple[str, str] | None, classification: dict | None,
+                      spans: dict | None, applied: bool, forms: list[dict], block_only_pages: list[int] | None,
+                      ops_repairs: list[dict] | None, boundary_report: dict | None) -> tuple[dict, dict]:
+    """The content classification and the ``rimbase_ddr`` template decisions of one document (WS4, design 5.1).
+
+    Read-only and never raises: a failure becomes ``{"status": "PARSING_FAILURE", "reason": "classifier_error" |
+    "profile_error", "detail": ...}``. ``classification`` and ``spans`` are reused when an opt-in mode computed them
+    before the rules ran; otherwise they are computed here (observe mode).
+    """
+    from .template_profiles import SUPPORTED, decisions, load_profiles, profile_spans, skip_findings
+
+    id_dtype, id_source = id_typing
+    option = k1_config.get("template_profiles") or {}
+    try:
+        profiles_config = load_profiles(option.get("config"))
+        profile = profiles_config["profiles"]["rimbase_ddr"]
+    except Exception as error:  # noqa: BLE001
+        failure = {"status": "PARSING_FAILURE", "reason": "profile_error", "detail": f"{type(error).__name__}: {error}"}
+        return dict(failure, reason="classifier_error", applied=applied, would_apply=False,
+                    agrees_with_filename_rule=None), failure
+    try:
+        result = classification if classification is not None else _classify_document(
+            pdf, page_records, profiles_config, template, minimum_share)
+        supported = result["status"] == SUPPORTED
+        content = dict(result, applied=applied, would_apply=id_source == "default" and supported,
+                       agrees_with_filename_rule=None if id_source == "default"
+                       else supported and result["document_type"] == id_dtype,
+                       filename_rule={"document_type": id_dtype, "type_source": id_source},
+                       evidence_routing=None if routing_typing is None
+                       else {"document_type": routing_typing[0], "type_source": routing_typing[1]})
+    except Exception as error:  # noqa: BLE001
+        content = {"status": "PARSING_FAILURE", "reason": "classifier_error", "detail": f"{type(error).__name__}: {error}",
+                   "applied": applied, "would_apply": False, "agrees_with_filename_rule": None}
+    try:
+        if spans is not None:
+            profiles, by_page = spans["profiles"], spans["spans"]
+        else:
+            profiles, by_page = profile_spans(pdf, page_records, template, minimum_share, profile,
+                                              k1_config["report_context"])
+        fired: dict[str, dict[int, int]] = {"forms.template": Counter(
+            form["page"] for form in forms if form.get("method") == "rimbase_template")}
+        if block_only_pages is not None:
+            fired["form_blocks.block_only"] = Counter(block_only_pages)
+        if ops_repairs is not None:
+            fired["table_rules.operations_summary"] = Counter(
+                item["page"] for item in ops_repairs if item.get("action") in ("replaced", "added"))
+        if "report_boundaries" in k1_config:
+            fired["report_boundaries"] = Counter((boundary_report or {}).get("pages", ()))
+        governs = [rule for rule in profile["governs"]]
+        skipped = None
+        if spans is not None:  # enforce mode: the governed rules that ran were not shown pages outside every report
+            gated = [rule for rule in governs if rule != "forms.template" and rule in fired]
+            skipped = skip_findings(by_page, gated)
+        record = decisions(profiles, by_page, {rule: dict(counts) for rule, counts in fired.items()},
+                           mode="enforce" if spans is not None else "observe", profile_name="rimbase_ddr",
+                           governs=governs, skipped=skipped)
+    except Exception as error:  # noqa: BLE001
+        record = {"status": "PARSING_FAILURE", "reason": "profile_error", "detail": f"{type(error).__name__}: {error}"}
+    return content, record

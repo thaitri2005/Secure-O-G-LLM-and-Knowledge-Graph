@@ -14,6 +14,17 @@ def load_template(path: Path = TEMPLATE) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def template_match(layer: dict, template: dict, minimum_share: float) -> tuple[float, bool]:
+    """The RIMBase header-page gate of ``extract_auto`` (the ``rimbase_ddr`` profile): ``(label share, matching)``.
+
+    ``share`` is the fraction of the template's labels found on some upright row of ``layer``; the page matches when
+    the share reaches ``minimum_share`` and the raw page text contains "Operations Summary".
+    """
+    present = {label["key"] for row in sorted({w["row"] for w in layer["words"]}) for label in find_labels([w for w in layer["words"] if w["row"] == row], template["labels"])}
+    share = len(present) / len(template["labels"])
+    return share, share >= minimum_share and "Operations Summary" in layer["text"]
+
+
 def extract_auto(path: Path, number: int, template: dict, minimum_share: float = 0.4, generic: bool = False, blocks: dict | None = None,
                  findings: list | None = None, recognition: dict | None = None,
                  recognition_findings: list | None = None, excluded_boxes: list | None = None,
@@ -32,9 +43,7 @@ def extract_auto(path: Path, number: int, template: dict, minimum_share: float =
         if blocks is not None:
             raise ValueError("form_recognition and form_blocks cannot be combined")
     layer = source_page(path, number, upright=True)
-    present = {label["key"] for row in sorted({w["row"] for w in layer["words"]}) for label in find_labels([w for w in layer["words"] if w["row"] == row], template["labels"])}
-    share = len(present) / len(template["labels"])
-    matching = share >= minimum_share and "Operations Summary" in layer["text"]
+    share, matching = template_match(layer, template, minimum_share)
 
     def finish(form):
         if daily_header:

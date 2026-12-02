@@ -3,12 +3,14 @@ four daily-report attachments (appendices 27 to 30) and its non-productive-time 
 
     python scripts/build_k1_demo_release.py --raw <folder with the PDFs> --models <ocr_models folder> \
         [--reuse-corpus data/corpora/ak3_appendices] \
-        [--corpus data/interim/k1-demo-corpus] [--out data/interim/k1/demo-v2]
+        [--corpus data/interim/k1-demo-corpus] [--out data/interim/k1/demo-v2] [--qa-out data/interim/qa/demo-v2]
 
 Steps: ``init`` a corpus with the candidate's corpus settings (configs/corpus/candidates/demo_corpus.json: rapidocr
 for the end-of-well reports' hybrid pages, weather lines kept), ``add`` the eight PDFs (each end-of-well report under
 its bundle id, such as ``gdr882_ak3_eowr``, so the legacy chunk map can find it), optionally seed Docling segments
-from an earlier corpus, ``process``, ``k1`` with the legacy chunk map, and copy the published release to ``--out``.
+from an earlier corpus, ``process``, ``k1`` with the legacy chunk map, and copy the published release to ``--out``
+and its verified metadata sidecars (``data/interim/qa/<release dir>/``) to ``--qa-out``; missing or failing sidecars
+stop the script with exit 1.
 ``add`` runs every time and skips files already in the corpus, so a corpus built for an earlier version (``ak3-demo-v1``
 had only AK-3's report) gains the missing reports and keeps its conversions.
 
@@ -92,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="version 0 chunks of the three end-of-well reports, for legacy_chunk_ids.json")
     parser.add_argument("--name", default="demo-v2")
     parser.add_argument("--out", type=Path, default=ROOT / "data/interim/k1/demo-v2")
+    parser.add_argument("--qa-out", type=Path, default=None,
+                        help="folder for the copied metadata sidecars (default data/interim/qa/<--name>)")
     args = parser.parse_args(argv)
     corpus = str(args.corpus)
     if not (args.corpus / "catalog.sqlite").is_file():
@@ -110,7 +114,55 @@ def main(argv: list[str] | None = None) -> int:
         shutil.rmtree(args.out)
     shutil.copytree(release, args.out)
     print(f"release {release} copied to {args.out}")
+    qa_out = args.qa_out if args.qa_out is not None else ROOT / "data/interim/qa" / args.name
+    problem = copy_sidecars(ROOT / "data/interim/qa" / Path(release).name, args.out, qa_out)
+    if problem:
+        print(f"FAIL: sidecars not copied: {problem}", file=sys.stderr, flush=True)
+        return 1
+    print(f"sidecars {ROOT / 'data/interim/qa' / Path(release).name} copied to {qa_out}")
     return 0
+
+
+def copy_sidecars(source: Path, release_dir: Path, target: Path) -> str | None:
+    """Copy the verified sidecar set the ``k1`` command wrote for the published release next to the copied release.
+
+    The set must pass the consumer rule (``sidecars.verify_sidecars``) against ``release_dir`` before and after the
+    copy. Only the listed data files and ``sidecars-manifest.json`` are written in ``target`` (lock, old manifest
+    withdrawn, data files, manifest last), so other files there, such as ``qa-ledger.json``, stay untouched.
+    Returns None on success, else the reason.
+    """
+    import os
+
+    from filelock import FileLock
+    from graph_builder.corpus import sidecars
+
+    ok, reason, manifest = sidecars.verify_sidecars(release_dir, source)
+    if not ok:
+        return f"{source}: {reason}"
+    try:
+        sidecars.refuse_inside_release(target, release_dir)
+    except sidecars.SidecarError as error:
+        return str(error)
+    names = sorted(manifest["files"])
+    target.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(target / ".qa.lock")):
+        temp = target / f".sidecars-tmp-{os.getpid()}"
+        shutil.rmtree(temp, ignore_errors=True)
+        temp.mkdir()
+        try:
+            for name in names + [sidecars.MANIFEST_NAME]:
+                shutil.copyfile(source / name, temp / name)
+            for name in names:
+                if sidecars.sha256_file(temp / name) != manifest["files"][name]["sha256"]:
+                    return f"{name}: copied bytes differ from the manifest"
+            (target / sidecars.MANIFEST_NAME).unlink(missing_ok=True)  # withdraw the old set first
+            for name in names:
+                os.replace(temp / name, target / name)
+            os.replace(temp / sidecars.MANIFEST_NAME, target / sidecars.MANIFEST_NAME)  # manifest last
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+    ok, reason, _ = sidecars.verify_sidecars(release_dir, target)
+    return None if ok else f"{target}: {reason}"
 
 
 if __name__ == "__main__":

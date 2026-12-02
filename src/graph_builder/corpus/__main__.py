@@ -10,7 +10,13 @@
     python -m graph_builder.corpus k1 data/corpora/demo --name v1 [--only DOC_ID...] [--k1-config configs/corpus/k1.json]
                                                         [--legacy-chunks data/processed/gdr_chunks_full.jsonl]
     python -m graph_builder.corpus qa data/corpora/demo --release RELEASE_DIR [--out DIR]   # QA sidecar, read-only
+    python -m graph_builder.corpus sidecars [CORPUS] --release RELEASE_DIR [--out DIR]       # metadata sidecars, read-only
     python -m graph_builder.corpus models [--engine vietocr]          # download OCR models while online
+
+k1 also writes the metadata sidecars (security_metadata.jsonl, template_decisions.json, sidecars-manifest.json) to
+data/interim/qa/<release dir> unless --no-sidecars. --offline (or offline_nda_mode in configs/corpus/offline_nda.json)
+blocks network access in this process, refuses downloads, checks local model weights and refuses NDA paths that are
+not git-ignored; see docs/tracks/A-ingestion/VPI_NDA_ONBOARDING.md.
 """
 from __future__ import annotations
 
@@ -28,7 +34,8 @@ from .ocr_engines import DEFAULT_MODELS
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m graph_builder.corpus", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("init", "add", "analyze", "process", "status", "export", "k1", "retire", "models", "qa"))
+    parser.add_argument("command", choices=("init", "add", "analyze", "process", "status", "export", "k1", "retire", "models", "qa",
+                                            "sidecars"))
     parser.add_argument("corpus", nargs="?", type=Path)
     parser.add_argument("paths", nargs="*", type=Path)
     parser.add_argument("--config", type=Path, default=Path("configs/corpus/default.json"))
@@ -80,8 +87,31 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--table-max-tokens", type=int, help="qa: token budget for table chunks, including special tokens")
     parser.add_argument("--orientation", action="store_true", help="qa: add the optional C-03 page-orientation check (reads the orientation records of the work folder, not the PDFs; needs analysis.page_orientation)")
     parser.add_argument("--engine", default="vietocr")
+    parser.add_argument("--sidecars", action=argparse.BooleanOptionalAction, default=True,
+                        help="k1: write the metadata sidecars after publishing (default on)")
+    parser.add_argument("--sidecar-out", type=Path, help="k1: sidecar folder (default data/interim/qa/<release dir>)")
+    parser.add_argument("--sidecar-config", type=Path, help="k1/sidecars: sidecar config (default configs/corpus/sidecars.json)")
+    parser.add_argument("--offline", action="store_true",
+                        help="offline NDA mode: no network in this process, local weights only, git-ignored paths only")
+    parser.add_argument("--offline-config", type=Path, help="offline NDA settings (default configs/corpus/offline_nda.json)")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
+    from .offline_guard import apply_early
+    try:  # phase 1, before logging creates <corpus>/logs/ and before any Docling import
+        offline = apply_early(args)
+    except ValueError as error:
+        sys.stderr.write(f"FAIL: {error}\n")
+        return 1
+    try:
+        if offline.fatal:
+            sys.stderr.write(f"FAIL: {offline.fatal}\n")
+            return 1
+        return _run(args, offline)
+    finally:
+        offline.restore()
+
+
+def _run(args: argparse.Namespace, offline) -> int:
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     log_file = setup_logging(args)
     from .catalog import Corpus, iter_files
@@ -90,8 +120,36 @@ def main(argv: list[str] | None = None) -> int:
     def print(message: str = "", **_: object) -> None:  # noqa: A001 - every user-facing line also goes to the log
         log.info(message)
 
+    def with_offline(result: dict) -> dict:
+        if offline.active:
+            result["offline"] = offline.as_dict()
+        return result
+
+    def check_weights(corpus, fatal: bool) -> bool:
+        """Phase 2 of the offline guard; False when a missing weight must stop the command."""
+        if not offline.active:
+            return True
+        from .offline_guard import load_offline_config, missing_weights, preflight
+        offline.preflight = preflight(corpus.config, args.models, load_offline_config(args.offline_config))
+        missing = missing_weights(offline.preflight)
+        unknown = [entry["check"] for entry in offline.preflight if entry["status"] in ("UNKNOWN", "mismatch")]
+        if missing:
+            message = (f"offline mode: missing local weights: {', '.join(missing)}; run python -m graph_builder.corpus models "
+                       "on an online machine and copy the model folders")
+            if fatal:
+                log.error(f"FAIL: {message}")
+                return False
+            log.warning(f"WARNING {message}")
+        if unknown:
+            log.warning(f"WARNING offline mode: weights not confirmed: {', '.join(sorted(set(unknown)))}")
+        return True
+
     if log_file:
         print(f"log: {log_file}")
+    for message in offline.messages:
+        log.warning(message)
+    if offline.active:
+        log.info(f"offline mode active ({offline.source}): sockets {offline.sockets}, env {', '.join(sorted(offline.env))}")
     try:
         if args.command == "models":
             os.environ["HF_HUB_OFFLINE"] = "0"
@@ -117,8 +175,20 @@ def main(argv: list[str] | None = None) -> int:
                                     max_table_tokens=args.table_max_tokens, ruled_table_overlap=args.ruled_table_overlap,
                                     compact_table_spans=args.compact_table_spans, ruled_native_margin=args.ruled_native_margin,
                                     models=args.models, release_only=args.release_only)
-            print(json.dumps(result, sort_keys=True))
+            print(json.dumps(with_offline(result), sort_keys=True))
             return int(result["validator"] != "pass" or result.get("source_validation", {}).get("status") == "fail")
+        if args.command == "sidecars":  # read-only metadata sidecars of an existing release; CORPUS only supplies source PDFs
+            from .sidecars import SidecarError, write_sidecars
+            if args.release is None:
+                raise ValueError("sidecars requires --release")
+            source = Corpus(args.corpus) if args.corpus is not None else None  # Corpus() only reads (no write)
+            try:
+                result = write_sidecars(release=args.release, out=args.out, config=args.sidecar_config, corpus=source,
+                                        path="standalone")
+            except SidecarError as error:
+                result = {"status": "failed", "code": error.code, "detail": error.detail}
+            print(json.dumps(with_offline(result), sort_keys=True))
+            return 0 if result["status"] == "pass" else 1
         if args.corpus is None:
             raise ValueError("A corpus directory is required")
         corpus = Corpus(args.corpus)
@@ -152,11 +222,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{doc['doc_id']}: {len(pages)} pages, {ocr} OCR, {sum(p.mode == 'hybrid' for p in pages)} hybrid")
             print(json.dumps({"modes": modes, "reasons": reasons}))
             return 0
+        if args.command in ("k1", "export", "analyze", "status") and not check_weights(corpus, fatal=False):
+            return 1
         if args.command == "process":
+            if not check_weights(corpus, fatal=True):
+                print(json.dumps(with_offline({"status": "failed", "reason": "offline_weights_missing"})))
+                return 1
             from .process import run
             counts = run(corpus, args.models, workers=args.workers, retry_failed=args.retry_failed, only=args.only,
                          report=print)
-            print(json.dumps(counts))
+            print(json.dumps(with_offline(counts)))
             return 1 if counts["failed"] or counts["not_started"] else 0
         if args.command == "status":
             from .config import fingerprint
@@ -205,9 +280,20 @@ def main(argv: list[str] | None = None) -> int:
                 rules.pop("mud_properties", None)
             if args.no_ruled_panels:
                 rules.pop("ruled_panels", None)
-            print(json.dumps(export_k1(corpus, args.name, args.models, config, only=args.only,
-                                       legacy_chunks=args.legacy_chunks)))
-            return 0
+            result = export_k1(corpus, args.name, args.models, config, only=args.only, legacy_chunks=args.legacy_chunks)
+            code = 0
+            if args.sidecars:  # after publication: a sidecar failure keeps the (valid, immutable) release and exits 1
+                from .sidecars import SidecarError, default_out, write_sidecars
+                release = Path(result["export"])
+                try:
+                    result["sidecars"] = write_sidecars(
+                        release=release, out=args.sidecar_out if args.sidecar_out is not None else default_out(release),
+                        config=args.sidecar_config, corpus=corpus, export_findings=result, path="k1")
+                except SidecarError as error:
+                    result["sidecars"] = {"status": "failed", "code": error.code, "detail": error.detail}
+                    code = 1
+            print(json.dumps(with_offline(result)))
+            return code
         if args.command == "retire":
             for doc_id in args.only or []:
                 corpus.retire(doc_id)
@@ -236,7 +322,7 @@ def setup_logging(args: argparse.Namespace) -> Path | None:
     console.corpus_cli = True
     root.addHandler(console)
     logging.getLogger("graph_builder").setLevel(logging.DEBUG if args.verbose else logging.INFO)
-    if args.corpus is None or args.command in ("init", "models", "status", "qa"):
+    if args.corpus is None or args.command in ("init", "models", "status", "qa", "sidecars"):
         return None
     directory = args.corpus / "logs"
     directory.mkdir(parents=True, exist_ok=True)

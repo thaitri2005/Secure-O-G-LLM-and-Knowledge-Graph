@@ -1,0 +1,6 @@
+{
+  "schema_version": "sidecars-config/1",
+  "emitters_dir": "configs/corpus/sidecar_emitters",
+  "required_emitters": ["security_metadata"],
+  "manifest_schema": "configs/corpus/sidecar_schemas/sidecars_manifest.schema.json"
+}

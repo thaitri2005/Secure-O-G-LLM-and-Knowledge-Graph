@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "track_a_gates.schema.json",
+  "title": "Track A acceptance gate thresholds read by evaluate_track_a_ingestion.py --gates (track_a_gates/1)",
+  "type": "object",
+  "required": ["schema_version", "gates"],
+  "properties": {
+    "schema_version": {"const": "track_a_gates/1"},
+    "status": {"type": "string"},
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "metric", "threshold", "comparator", "blocking", "basis"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$"},
+          "metric": {"type": "string", "minLength": 1, "description": "key of report.json gate_metrics"},
+          "threshold": {"type": "number"},
+          "comparator": {"enum": [">=", "<=", "==", ">", "<"]},
+          "blocking": {"type": "boolean"},
+          "basis": {"type": "string", "minLength": 1},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

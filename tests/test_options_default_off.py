@@ -13,7 +13,7 @@ CORPUS_OPTIONS = (("chunking", "table_markdown"), ("filters", "running_line_posi
                   ("filters", "running_line_min_pages"), ("filters", "toc_leader_min_dots"), ("analysis", "page_orientation"),
                   ("chunking", "label_value"), ("chunking", "quarantine"), ("chunking", "preserve_list_markers"))
 # section_context and form_blocks are on in the shared default (no existing ids shift); the others stay opt-in
-K1_OPTIONS = ("report_boundaries", "form_recognition", "document_context")
+K1_OPTIONS = ("report_boundaries", "form_recognition", "document_context", "template_profiles", "content_document_type")
 
 
 def read(name: str) -> dict:

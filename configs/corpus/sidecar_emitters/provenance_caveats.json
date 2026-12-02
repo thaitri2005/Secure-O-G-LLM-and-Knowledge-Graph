@@ -1,0 +1,12 @@
+{
+  "schema_version": "sidecar-emitter/1",
+  "name": "provenance_caveats",
+  "file": "provenance_caveats.jsonl",
+  "format": "jsonl",
+  "row_schema_version": "k1-provenance-caveats/1",
+  "schema": "configs/corpus/sidecar_schemas/provenance_caveats.schema.json",
+  "callable": "graph_builder.corpus.provenance_caveats:sidecar_emitter",
+  "config": "configs/corpus/provenance_caveats.json",
+  "paths": ["k1", "standalone"],
+  "order": 30
+}

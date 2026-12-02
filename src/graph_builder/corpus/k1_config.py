@@ -16,7 +16,9 @@ KEYS = {"forms", "document_types", "report_context"}
 OPTIONAL_KEYS = {"table_rules", "section_context", "form_blocks", "table_join", "report_boundaries", "form_recognition",
                  "document_context", "repair_numeric_cells", "numeric_cell_focus", "repair_native_column_alignment", "repair_scan_table_ink",
                  "recover_source_grids", "evidence_routing", "recover_complex_grids", "recover_scan_grids",
-                 "recover_borderless_grids", "recover_broken_scan_grids", "recover_sparse_scan_rows"}
+                 "recover_borderless_grids", "recover_broken_scan_grids", "recover_sparse_scan_rows",
+                 "template_profiles", "content_document_type"}
+TEMPLATE_PROFILE_KEYS = {"enforce", "config"}
 TABLE_RULES = {"operations_summary", "casing", "hourly_operations", "mud_properties", "ruled_panels", "daily_log",
                "well_completion", "scan_fields"}
 OPERATIONS_RULE_KEYS = {"document_types", "schema", "recognition", "tolerances"}
@@ -67,6 +69,7 @@ def validate_k1_config(config: Any) -> dict[str, Any]:
                 "recover_sparse_scan_rows"):
         if type(config.get(key, False)) is not bool:
             raise ValueError(f"{key} must be a boolean")
+    validate_template_options(config)
     forms = config["forms"]
     if (not isinstance(forms, dict) or set(forms) - {"daily_header", "missing_report_fields"} != FORM_KEYS
             or type(forms.get("daily_header", False)) is not bool
@@ -142,6 +145,32 @@ def validate_k1_config(config: Any) -> dict[str, Any]:
                     or len(set(panels)) != len(panels)):
                 raise ValueError(f"ruled_panels needs a non-empty list of distinct panel kinds from {sorted(TITLES)}")
     return config
+
+
+def validate_template_options(config: dict[str, Any]) -> None:
+    """The two opt-in WS4 keys: ``template_profiles`` ({enforce, config}) and ``content_document_type`` (boolean).
+
+    Absent keys keep today's code path (the content classifier and the ``rimbase_ddr`` profile then only observe).
+    """
+    if type(config.get("content_document_type", False)) is not bool:
+        raise ValueError("content_document_type must be a boolean")
+    if config.get("content_document_type") and config.get("evidence_routing"):
+        raise ValueError("content_document_type and evidence_routing cannot be combined")
+    profiles_path = None
+    if "template_profiles" in config:
+        option = config["template_profiles"]
+        if not isinstance(option, dict) or set(option) != TEMPLATE_PROFILE_KEYS:
+            raise ValueError(f"template_profiles must contain exactly {sorted(TEMPLATE_PROFILE_KEYS)}")
+        if type(option["enforce"]) is not bool:
+            raise ValueError("template_profiles enforce must be a boolean")
+        if not isinstance(option["config"], str) or not option["config"]:
+            raise ValueError("template_profiles config must be a repository-relative path")
+        profiles_path = option["config"]
+    if "template_profiles" in config or config.get("content_document_type"):
+        from .template_profiles import load_profiles
+        profiles = load_profiles(profiles_path)
+        if "rimbase_ddr" not in profiles["profiles"]:
+            raise ValueError("template_profiles config must define the rimbase_ddr profile")
 
 
 def validate_hourly_operations(templates: Any) -> None:

@@ -1,0 +1,12 @@
+{
+  "schema_version": "sidecar-emitter/1",
+  "name": "security_metadata",
+  "file": "security_metadata.jsonl",
+  "format": "jsonl",
+  "row_schema_version": "k1-security/1",
+  "schema": "configs/corpus/sidecar_schemas/security_metadata.schema.json",
+  "callable": "graph_builder.corpus.access_control:sidecar_emitter",
+  "config": "configs/corpus/access_control.json",
+  "paths": ["k1", "standalone"],
+  "order": 10
+}

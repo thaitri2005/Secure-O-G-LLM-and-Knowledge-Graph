@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "k1-provenance-caveats/1",
+  "title": "One row of provenance_caveats.jsonl (design 7.1, addendum R3-12/R3-13): the caveats of one K1 table, form or chunk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "release_identity", "record_type", "record_id", "file_id", "page", "chunk_id", "table_id",
+               "form_id", "caveats"],
+  "$defs": {
+    "id": {"type": ["string", "null"], "minLength": 1},
+    "page": {"type": "integer", "minimum": 1},
+    "maybe_page": {"type": ["integer", "null"], "minimum": 1},
+    "turn": {"enum": [0, 90, 180, 270, null]},
+    "evidence_truncated_source_print": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "kind", "count", "page", "match", "match_reason", "gap_pt"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1}, "kind": {"type": "string"},
+        "count": {"type": ["integer", "null"], "minimum": 0}, "page": {"$ref": "#/$defs/maybe_page"},
+        "match": {"enum": ["geometric_below_same_page", "none"]},
+        "match_reason": {"enum": [null, "note_region_ambiguous", "note_not_last_line", "no_table_below_within_gap", "tie"]},
+        "table_id": {"$ref": "#/$defs/id"}, "note_chunk_id": {"type": "string", "minLength": 1},
+        "gap_pt": {"type": ["number", "null"]}
+      }
+    },
+    "evidence_ocr_unverified": {
+      "type": "object", "additionalProperties": false, "required": ["page", "mode", "chunk_ocr"],
+      "properties": {"page": {"$ref": "#/$defs/page"}, "mode": {"type": ["string", "null"]},
+                     "chunk_ocr": {"type": ["boolean", "null"]}}
+    },
+    "evidence_quality_review": {
+      "type": "object", "additionalProperties": false, "required": ["quality", "review_chunks", "chunks"],
+      "properties": {"quality": {"type": "string"}, "review_chunks": {"type": ["integer", "null"], "minimum": 1},
+                     "chunks": {"type": ["integer", "null"], "minimum": 1}}
+    },
+    "evidence_multipage_stitch": {
+      "type": "object", "additionalProperties": false, "required": ["page_span", "parts", "join_reasons"],
+      "properties": {
+        "page_span": {"type": ["array", "null"], "items": {"$ref": "#/$defs/page"}, "minItems": 2, "maxItems": 2},
+        "parts": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+                                              "required": ["page", "row_start", "row_end"],
+                                              "properties": {"page": {"$ref": "#/$defs/page"},
+                                                             "row_start": {"type": ["integer", "null"]},
+                                                             "row_end": {"type": ["integer", "null"]}}}},
+        "join_reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence_header_carried": {
+      "type": "object", "additionalProperties": false, "required": ["header_from_page", "part_page"],
+      "properties": {"header_from_page": {"$ref": "#/$defs/page"}, "part_page": {"$ref": "#/$defs/page"}}
+    },
+    "evidence_join_uncertain": {
+      "type": "object", "additionalProperties": false, "required": ["join_reasons"],
+      "properties": {"join_reasons": {"type": "array", "items": {"type": "string"}}}
+    },
+    "evidence_rotated_source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["page", "origins", "pdf_rotate", "upright_turn", "frame", "to_upright", "record_rotation"],
+      "properties": {
+        "page": {"$ref": "#/$defs/page"},
+        "origins": {"type": "array", "minItems": 1, "uniqueItems": true,
+                    "items": {"enum": ["form", "page_normalized", "pdf", "table_rule"]}},
+        "pdf_rotate": {"$ref": "#/$defs/turn"}, "upright_turn": {"$ref": "#/$defs/turn"},
+        "frame": {"const": "displayed"},
+        "to_upright": {"oneOf": [{"type": "null"}, {
+          "type": "object", "additionalProperties": false,
+          "required": ["function", "angle", "displayed_width", "displayed_height"],
+          "properties": {"function": {"type": "string"}, "angle": {"enum": [90, 180, 270]},
+                         "displayed_width": {"type": ["number", "null"]}, "displayed_height": {"type": ["number", "null"]}}}]},
+        "record_rotation": {"oneOf": [{"type": "null"}, {"enum": [90, 180, 270]},
+                                      {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}]}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "k1-provenance-caveats/1"},
+    "release_identity": {"type": "string", "minLength": 1},
+    "record_type": {"enum": ["table", "form", "chunk"]},
+    "record_id": {"type": "string", "minLength": 1},
+    "file_id": {"type": "string", "minLength": 1},
+    "page": {"$ref": "#/$defs/maybe_page"},
+    "chunk_id": {"$ref": "#/$defs/id"},
+    "table_id": {"$ref": "#/$defs/id"},
+    "form_id": {"$ref": "#/$defs/id"},
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "code", "scope", "evidence"],
+        "properties": {
+          "tag": {"enum": ["truncated_source_print", "ocr_unverified", "quality_review", "multipage_stitch", "header_carried",
+                           "join_uncertain", "rotated_source"]},
+          "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "scope": {"enum": ["record", "partial"]},
+          "evidence": {"type": "object"}
+        },
+        "allOf": [
+          {"if": {"properties": {"tag": {"const": "truncated_source_print"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_truncated_source_print"}}}},
+          {"if": {"properties": {"tag": {"const": "ocr_unverified"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_ocr_unverified"}}}},
+          {"if": {"properties": {"tag": {"const": "quality_review"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_quality_review"}}}},
+          {"if": {"properties": {"tag": {"const": "multipage_stitch"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_multipage_stitch"}}}},
+          {"if": {"properties": {"tag": {"const": "header_carried"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_header_carried"}}}},
+          {"if": {"properties": {"tag": {"const": "join_uncertain"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_join_uncertain"}}}},
+          {"if": {"properties": {"tag": {"const": "rotated_source"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_rotated_source"}}}}
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"record_type": {"const": "chunk"}}},
+     "then": {"properties": {"chunk_id": {"type": "string"}, "page": {"type": "null"}}}},
+    {"if": {"properties": {"record_type": {"const": "table"}}},
+     "then": {"properties": {"table_id": {"type": "string"}, "chunk_id": {"type": "null"}, "form_id": {"type": "null"}, "page": {"type": "null"}}}},
+    {"if": {"properties": {"record_type": {"const": "form"}}},
+     "then": {"properties": {"form_id": {"type": "string"}, "chunk_id": {"type": "null"}, "table_id": {"type": "null"}, "page": {"type": "integer"}}}}
+  ]
+}

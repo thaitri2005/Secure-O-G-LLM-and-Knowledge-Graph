@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "track_a_judge.schema.json",
+  "title": "Offline judge verdicts for the Track A gold manifest (track_a_judge/1)",
+  "type": "object",
+  "required": ["schema_version", "judge", "gold", "verdicts"],
+  "properties": {
+    "schema_version": {"const": "track_a_judge/1"},
+    "judge": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+        "kind": {"enum": ["model", "human"]},
+        "model": {"type": "string"},
+        "params_b": {"type": "number", "minimum": 0},
+        "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "run_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "gold": {
+      "type": "object",
+      "required": ["name", "sha256"],
+      "properties": {"name": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+      "additionalProperties": false
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "verdict"],
+        "properties": {
+          "case_id": {"type": "string"},
+          "verdict": {"enum": ["defective", "ok", "abstain"]},
+          "rationale": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

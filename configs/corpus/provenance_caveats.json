@@ -1,0 +1,37 @@
+{
+  "schema_version": "provenance-caveat-rules/1",
+  "description": "Rules of the provenance_caveats.jsonl sidecar (design 7.1 with addendum R3-12/R3-13). Every caveat needs a pipeline signal found in the release itself or in the source PDF; a record without a row has no known signal, which never means verified.",
+  "codes": {
+    "truncated_source_print": "ANNOTATION_RECORDS_NOT_PRINTED",
+    "ocr_unverified": "OCR_PAGE_NO_REFERENCE",
+    "quality_review": "QUALITY_REVIEW",
+    "multipage_stitch": "TABLE_MULTIPAGE_JOINED",
+    "header_carried": "TABLE_HEADER_CARRIED",
+    "join_uncertain": "TABLE_JOIN_UNCERTAIN",
+    "rotated_source": "SOURCE_ROTATED"
+  },
+  "annotations": {
+    "manifest_pointer": ["config", "k1", "table_rules", "operations_summary", "schema", "annotation_kinds"],
+    "fallback_config": "configs/qa/annotations.json",
+    "match": "fullmatch of each stripped non-empty chunk line, case-insensitive",
+    "note_table_max_gap_pt": 40.0,
+    "note_table_slack_pt": 3.0,
+    "note_table_source": "geometry.table_max_gap_pt and geometry.table_slack_pt of configs/qa/annotations.json"
+  },
+  "ocr": {
+    "page_modes": ["ocr", "hybrid"],
+    "text_layer_source_ref_prefix": "textlayer:"
+  },
+  "quality": {
+    "review_values": ["review"]
+  },
+  "tables": {
+    "joined_status": "joined",
+    "uncertain_status": "uncertain"
+  },
+  "rotation": {
+    "angles": [90, 180, 270],
+    "table_finding_min_overlap": 0.9,
+    "transform_function": "graph_builder.corpus.orientation.rotate_bbox"
+  }
+}

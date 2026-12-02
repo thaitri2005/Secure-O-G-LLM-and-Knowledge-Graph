@@ -1,0 +1,31 @@
+{
+  "schema_version": "access-rules/1",
+  "description": "Record-level sensitivity rules for the security_metadata.jsonl sidecar (design 4.2, addendum R3-1). Signals come only from printed content; document_type sets the baseline only.",
+  "tiers": [
+    {"tier": "technical_standard", "rank": 0, "allowed_roles": ["drilling_engineer", "well_site_geologist", "operations_manager", "executive"]},
+    {"tier": "operational_internal", "rank": 1, "allowed_roles": ["drilling_engineer", "well_site_geologist", "operations_manager", "executive"]},
+    {"tier": "confidential_financial", "rank": 2, "allowed_roles": ["operations_manager", "finance_controller", "executive"]}
+  ],
+  "document_type_baseline": {"daily_report": "operational_internal", "other": "operational_internal", "default": "technical_standard"},
+  "mask_values": ["^-{2,}$", "^[\u2013\u2014]+$", "^(?i:n/?a)$", "^\\*+$"],
+  "money_value": "^(?:[<>~\u2248][ \\t]?)?(?:US\\$|\\$)?[ \\t]?[-+]?(?:\\d{1,3}(?:[,.]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:[ \\t]?[KkMm])?(?:[ \\t]?(?i:usd|vnd))?(?:[ \\t]*/[ \\t]*(?:US\\$|\\$)?[ \\t]?[-+]?(?:\\d{1,3}(?:[,.]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:[ \\t]?[KkMm])?)?$",
+  "reference_value": "^[A-Za-z0-9#./-]{1,30}$",
+  "currency_amount": "(?:[<>~\u2248][ \\t]?)?(?:US\\$|\\$|VND[ \\t]|\u20ab[ \\t]?)[ \\t]?(?:\\d{1,3}(?:[,.]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:[ \\t]?[KkMm])?(?![A-Za-z0-9])",
+  "value_token": "^[ \\t]*(?P<v>[<>~\u2248]?\\S+(?:[ \\t]*/[ \\t]*\\S+)?)",
+  "signals": [
+    {"rule_id": "fin_cost_label", "tier": "confidential_financial", "kind": "label_value",
+     "label": "(?i)\\b(?:(?:daily|cum(?:ulative|\\.)?|well|total|mud|bit|rig|job)[ \\t]+cost|cost[ \\t]*/[ \\t]*mud|cost(?=[ \\t]*\\((?:\\$|us\\$|usd|vnd)\\))|afe[ \\t]+amount|budget|chi[ \\t]+ph\u00ed(?:[ \\t]+(?:ng\u00e0y|t\u00edch[ \\t]+l\u0169y|l\u0169y[ \\t]+k\u1ebf))?|ng\u00e2n[ \\t]+s\u00e1ch|d\u1ef1[ \\t]+to\u00e1n)\\b(?:[ \\t]*\\((?:\\$|us\\$|usd|vnd)\\))?(?:[ \\t]*/[ \\t]*mud(?:[ \\t]*\\((?:\\$|usd|vnd)\\))?)?$",
+     "value": "money_value"},
+    {"rule_id": "fin_currency_label", "tier": "confidential_financial", "kind": "label_value",
+     "label": "(?i)(?:\\((?:\\$|us\\$|usd|vnd)\\)|(?:^|[ \\t])\\$)$", "value": "money_value"},
+    {"rule_id": "fin_afe_reference", "tier": "confidential_financial", "kind": "label_value",
+     "label": "(?i)^afe[ \\t]*(?:no\\.?|#|number)$", "value": "reference_value"},
+    {"rule_id": "fin_table_column", "tier": "confidential_financial", "kind": "table_column",
+     "header": "(?i)(?:afe[ \\t]+amount|(?:daily|well)[ \\t]+total|(?:(?:daily|cum(?:ulative)?|well|total|mud|bit|rig)[ \\t]+)?cost(?:[ \\t]*\\((?:\\$|us\\$|usd|vnd)\\))?|[^:]{1,30}\\((?:\\$|us\\$|usd|vnd)\\))",
+     "value": "money_value", "min_values": 1},
+    {"rule_id": "fin_currency_amount", "tier": "confidential_financial", "kind": "text", "pattern": "currency_amount"},
+    {"rule_id": "ops_personnel", "tier": "operational_internal", "kind": "label_value",
+     "label": "(?i)^(?:(?:wellsite[ \\t]+)?supervisors?|toolpusher|contractor|personnel|pob|vendor|service[ \\t]+company)$",
+     "value": "^.+$"}
+  ]
+}

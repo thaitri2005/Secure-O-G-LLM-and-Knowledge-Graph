@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "k1-sidecars/1",
+  "title": "sidecars-manifest.json: binds a sidecar folder to one K1 release (design 1.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "release", "generator", "path", "configs", "inputs", "files", "counts"],
+  "properties": {
+    "schema_version": {"const": "k1-sidecars/1"},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["release_dir_name", "sha256sums_sha256", "manifest_identity", "corpus_fingerprint", "manifest_schema_version"],
+      "properties": {
+        "release_dir_name": {"type": "string", "minLength": 1},
+        "sha256sums_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "manifest_identity": {"type": "string", "minLength": 1},
+        "corpus_fingerprint": {"type": ["string", "null"]},
+        "manifest_schema_version": {"type": ["integer", "string", "null"]}
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module", "version"],
+      "properties": {"module": {"const": "graph_builder.corpus.sidecars"}, "version": {"type": "integer", "minimum": 1}}
+    },
+    "path": {"enum": ["k1", "standalone"]},
+    "configs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["export_findings", "pdf_signals"],
+      "properties": {
+        "export_findings": {"type": "string", "pattern": "^(evaluated|not_evaluated: .+)$"},
+        "pdf_signals": {"type": "string", "pattern": "^(evaluated|not_evaluated: .+)$"}
+      }
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["emitter", "format", "schema_version", "rows", "sha256", "inputs"],
+        "properties": {
+          "emitter": {"type": "string"},
+          "format": {"enum": ["jsonl", "json"]},
+          "schema_version": {"type": "string"},
+          "rows": {"type": ["integer", "null"], "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "inputs": {"type": "object"}
+        }
+      }
+    },
+    "counts": {"type": "object"}
+  }
+}

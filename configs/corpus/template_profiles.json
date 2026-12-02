@@ -1,0 +1,47 @@
+{
+  "schema_version": "template-profiles/1",
+  "classifier": {
+    "header_fraction": 0.33,
+    "max_pages": 2,
+    "fallback_lines": 15,
+    "min_confidence": 0.6,
+    "min_margin": 0.2,
+    "title_phrase_gap_em": 1.0,
+    "families": {
+      "ddr": {
+        "document_type": "daily_report",
+        "title": ["daily drilling report", "daily report", "drilling morning report", "báo cáo khoan hằng ngày", "báo cáo ngày"],
+        "support": ["report for", "report no", "well id", "rig", "ngày báo cáo", "giếng"]
+      },
+      "eowr": {
+        "document_type": "eowr",
+        "title": ["end of well report", "end-of-well report", "final well report", "báo cáo kết thúc giếng"],
+        "support": ["well summary", "tổng kết giếng"]
+      },
+      "completion": {
+        "document_type": "completion_report",
+        "title": ["well completion report", "completion report", "báo cáo hoàn thiện giếng"],
+        "support": ["completion", "hoàn thiện"]
+      }
+    },
+    "vendors": {
+      "rimbase": {"profile": "rimbase_ddr"},
+      "wellview": {"keywords": ["wellview", "peloton"]},
+      "openwells": {"keywords": ["openwells", "landmark"]},
+      "pvn": {"keywords": ["petrovietnam", "pvn", "pvep", "tập đoàn dầu khí việt nam"]}
+    }
+  },
+  "profiles": {
+    "rimbase_ddr": {
+      "label_template": "configs/corpus/rimbase_form_template.json",
+      "minimum_share_from": "forms.minimum_label_share",
+      "required_text": ["Operations Summary"],
+      "report_span": {"max_continuation_pages": 3, "context_keys": ["well", "report_date"]},
+      "governs": ["forms.template", "form_blocks.block_only", "table_rules.operations_summary", "report_boundaries"],
+      "not_governed": {
+        "table_rules.casing": "primary title regex is vendor-neutral; the RIMBase String Component Details branch already requires casing context on the page (casing_tables.py)",
+        "table_rules.ruled_panels": "explicitly titled ruled panels of any vendor; k1.json applies it to daily_report and survey_report"
+      }
+    }
+  }
+}

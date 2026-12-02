@@ -1,0 +1,12 @@
+{
+  "schema_version": "sidecar-emitter/1",
+  "name": "template_decisions",
+  "file": "template_decisions.json",
+  "format": "json",
+  "row_schema_version": "k1-template-decisions/1",
+  "schema": "configs/corpus/sidecar_schemas/template_decisions.schema.json",
+  "callable": "graph_builder.corpus.template_profiles:sidecar_emitter",
+  "config": "configs/corpus/template_profiles.json",
+  "paths": ["k1"],
+  "order": 20
+}

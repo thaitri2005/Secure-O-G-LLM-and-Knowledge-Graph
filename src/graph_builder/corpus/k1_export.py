@@ -208,6 +208,8 @@ def export_k1(corpus: Corpus, name: str, models: Path, k1_config: dict, only: li
     casing_findings: dict[str, list] = {}
     hourly_findings: dict[str, list] = {}
     table_findings: dict[str, list] = {}
+    content_classification: dict[str, dict] = {}
+    template_decisions: dict[str, dict] = {}
     scan_readers = None
     for doc in documents:
         job = jobs.get(doc["doc_id"])
@@ -264,6 +266,10 @@ def export_k1(corpus: Corpus, name: str, models: Path, k1_config: dict, only: li
             block_findings[doc["doc_id"]] = built["form_blocks"]
         if "document_context" in built:
             single_findings[doc["doc_id"]] = built["document_context"]
+        if "content_classification" in built:
+            content_classification[doc["doc_id"]] = built["content_classification"]
+        if "template_decisions" in built:
+            template_decisions[doc["doc_id"]] = built["template_decisions"]
         if file["document_type"] in context_types(k1_config):
             coverage[doc["doc_id"]] = context_coverage(built["chunks"])
         included.append({"doc_id": doc["doc_id"], "file_id": file["file_id"], "sha256": doc["sha256"],
@@ -333,4 +339,7 @@ def export_k1(corpus: Corpus, name: str, models: Path, k1_config: dict, only: li
         result["hourly_operations"] = hourly_findings
     if legacy_records is not None:
         result["legacy_map"] = summarize_legacy_map(legacy_records)
+    # Outside the package on purpose (WS4): the content-based report family and the rimbase_ddr layout decisions per page.
+    result["content_classification"] = content_classification
+    result["template_decisions"] = template_decisions
     return result

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "k1-template-decisions/1",
+  "title": "Content classification and rimbase_ddr layout decisions of one K1 release (template_decisions.json, k1 path only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "release_identity", "status", "documents"],
+  "properties": {
+    "schema_version": {"const": "k1-template-decisions/1"},
+    "release_identity": {"type": ["string", "null"]},
+    "status": {"type": "string", "pattern": "^(evaluated|not_evaluated: .+)$"},
+    "documents": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z0-9_:-]+$"},
+      "additionalProperties": {"$ref": "#/$defs/document"}
+    }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "required": ["doc_id", "status"],
+      "properties": {
+        "doc_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["OK", "PARSING_FAILURE"]},
+        "reason": {"enum": ["profile_error"]},
+        "detail": {"type": "string"},
+        "profile": {"type": "string"},
+        "mode": {"enum": ["observe", "enforce"]},
+        "pages": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+        "counts": {"type": "object"},
+        "outside_span_pages": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "integer"}}},
+        "skipped": {"type": "array", "items": {"$ref": "#/$defs/skip"}},
+        "content_classification": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["SUPPORTED", "AMBIGUOUS", "UNSUPPORTED", "PARSING_FAILURE"]},
+            "applied": {"type": "boolean"},
+            "would_apply": {"type": "boolean"},
+            "agrees_with_filename_rule": {"type": ["boolean", "null"]}
+          }
+        }
+      },
+      "if": {"properties": {"status": {"const": "OK"}}},
+      "then": {"required": ["profile", "mode", "pages", "counts", "outside_span_pages"]},
+      "else": {"required": ["reason", "detail"]}
+    },
+    "page": {
+      "type": "object",
+      "required": ["page", "match", "label_share", "match_basis", "fired"],
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "match": {"type": ["boolean", "null"]},
+        "label_share": {"type": ["number", "null"]},
+        "match_basis": {"enum": ["header_page", "report_continuation", "none"]},
+        "header_page": {"type": "integer"},
+        "reason": {"type": "string"},
+        "printed_context": {"type": "object"},
+        "fired": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "skip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "page", "status", "reason", "match_basis", "detail"],
+      "properties": {
+        "rule": {"type": "string"},
+        "page": {"type": "integer"},
+        "status": {"const": "UNSUPPORTED"},
+        "reason": {"const": "template_profile_mismatch"},
+        "match_basis": {"const": "none"},
+        "detail": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
