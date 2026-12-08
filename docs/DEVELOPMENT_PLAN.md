@@ -1,22 +1,20 @@
 # Development and delivery plan
 
-**Version:** 3.3 · **Baseline date:** 23 October 2026 · **Last revised:** 25 November 2026 (second build run with the real model; ready for a server)<br>
-**Product target:** a GraphRAG application for drilling reports: ingestion, storage, a coordinator over two graphs and retrieval, chat and administration<br>
-**Team:** Tri, Khai, Hung · **Source of truth:** [Project specification](PROJECT_DESIGN.md) · **Direction:** [28 October](requirements/supervisor-meeting-2026-10-28.md) and [9 November](requirements/supervisor-meeting-2026-11-09.md) meetings
+**Version:** 3.5 · **Baseline date:** 23 October 2026 · **Last revised:** 9 December 2026
+**Product target:** a GraphRAG application for drilling reports: ingestion, storage, a coordinator over two graphs and retrieval, chat and administration
+**Team:** Tri, Khai, Hung · **Source of truth:** [Project specification](PROJECT_DESIGN.md) · **Direction:** the [28 October](requirements/supervisor-meeting-2026-10-28.md), [9 November](requirements/supervisor-meeting-2026-11-09.md) and [25 November](requirements/supervisor-meeting-2026-11-25.md) meetings
 
-This plan schedules the [specification](PROJECT_DESIGN.md). It adds no scope of its own; requirement IDs (FR), gates (G1–G8), decisions (D-xx) and questions (Q1–Q15) refer to the specification.
-
-**Version 3.4 (25 November)** records the measurements with the real model (the coordinator, E33; the application on the stores, E32; the reasoning lane, E34), the reviews, the path for an expert's input and the corrected fact graph (206 facts). The status and the task list (§7) are written around what now needs people or money. What each track found is in its own record: [Track A progress](experiments/TRACK_A_PROGRESS.md), [Track B log](tracks/B-graphrag/log.md), [Track C log](tracks/C-storage/log.md). Earlier versions are in the Git history.
+This plan schedules the [specification](PROJECT_DESIGN.md). It adds no scope of its own; requirement IDs (FR), gates (G1–G8), decisions (D-xx) and questions (Q1–Q16) refer to the specification. What each track found is in its own record: [Track A progress](experiments/TRACK_A_PROGRESS.md), [Track B log](tracks/B-graphrag/log.md), [Track C log](tracks/C-storage/log.md). Earlier versions of this plan are in the Git history.
 
 ## Current status
 
-25 November 2026.
+9 December 2026.
 
-**In one paragraph.** The second build is coded in all three tracks, has been run end to end with the real model, and is ready to be put on a server. On a cloud machine without a GPU, the demo package was built from the public PDFs, loaded into the stores with real vectors, and served by the application in containers, with Qwen3-8B answering on the CPU: the recorded baseline came out answer for answer, and the coordinator and the reasoning lane got their first measurements. An expert's answers now become a test with one command ([guide](EXPERT_PILOT.md)). A design review, a code review and a security review were made and acted on. What is left needs people or money: a server, experts to use it, and a GPU to run their questions.
+**In one paragraph.** The second build runs end to end with the real model: the demo package was built from the public PDFs, loaded into the stores with real vectors and served in containers, and the baseline, the coordinator and the reasoning lane were measured on the team's own questions. Since then the 25 November meeting changed what counts as finished: evaluation, access by role and written acceptance criteria are now first-class (D-70 to D-72), and the bench is to serve anh Tuấn's comparisons (D-73). Track A has already delivered its share (proposed gates, a person-checked gold set, an ablation, a calibrated judge, a scale projection, a selection record, an offline procedure for real documents, and a proposal for access labels). Tracks B and C have not started theirs; most of it needs no GPU ([§7.1](#71-doable-now-on-a-laptop-no-gpu-no-spend)). A server, experts and a GPU are still missing ([§7.2](#72-needs-a-person-or-money-in-order)).
 
 | Part | State | More |
 |---|---|---|
-| Reading the reports (Khai) | The demo package builds with one command, and was rebuilt from nothing on Linux: the end-of-well reports of AK-3, 56-32 and 68-32 and AK-3's daily reports, 302 pages. The reading options were measured on it and their defaults set (E62): section context and grid recovery on, table joining as shipped, the rest off with reasons | [Track A log](tracks/A-ingestion/log.md) |
+| Reading the reports (Khai) | The demo package builds with one command, and was rebuilt from nothing on Linux: AK-3, 56-32 and 68-32 end-of-well reports and AK-3's daily reports, 302 pages. Reading options measured and set (E62). Track A's gates are proposed, not accepted ([criteria](tracks/A-ingestion/ACCEPTANCE_CRITERIA.md), [evidence](tracks/A-ingestion/EXTRACTION_AND_EVALUATION_EVIDENCE.md)); a candidate package `demo-v3` scores better on numbers and is not yet the demo | [Track A log](tracks/A-ingestion/log.md) |
 | Stores (Hung) | PostgreSQL with pgvector and Neo4j. One command loads a package and checks each step: 161 events, 206 facts, and now a vector for every chunk, searched inside the database. They restart by themselves and report their health | [platform/README.md](../platform/README.md) |
 | Engine (Tri) | A coordinator over four lanes: passages, well facts, events, reasoning about causes. Reads files or the stores. A bench checks a model, runs the measurement suite and compares runs. The baseline is reproduced on a second machine and the reasoning lane is measured; the coordinator is measured against hand-routed runs on one question set per lane (E33). All on questions the team wrote | [graphrag/README.md](../graphrag/README.md) |
 | Application (Tri, Hung) | A FastAPI backend and a React frontend for non-developers, a question log that exports a test set, one shared password, all as containers. Built for one model slot: questions take turns, failures are logged and told plainly, a monitor and a backup copy are ready to switch on | [backend](../backend/README.md), [frontend](../frontend/README.md), [deploy](../deploy/README.md) |
@@ -29,7 +27,9 @@ This plan schedules the [specification](PROJECT_DESIGN.md). It adds no scope of 
 | Not on a server that others reach | The same request, or Hung's machine in the meantime |
 | No domain expert has used the application or reviewed a question | The supervisor naming one or two people |
 | The reasoning lane over-states: it finds the stated cause and also lists nearby events as causes ([E34](experiments/E34-reasoning-probe.md)) | An expert's reading of ten answers, and a third question set written by someone else. The smaller unit for "the problem" is built and scored on both probes |
-| Four benchmark manifests of Track A are referenced by scripts and records and are not in the repository | Khai committing them |
+| Evaluation, access by role and acceptance criteria exist only in Track A. Track B has no gate file, no interval or paired test on its scores, no calibrated judge for free text, and no written selection record. Track C has no gate file, and `platform/validate_k1.py` still checks K1 version 0 only | [§7.1](#71-doable-now-on-a-laptop-no-gpu-no-spend) R2 to R7 |
+| Access by role is not built: Track A's [labels and RFC](tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) are proposed, and the stores, the engine and the backend do not read them; one shared password guards everything | Tracks B and C agreeing to the RFC (R1) |
+| Four benchmark files that Track A records point to are not in the repository | Khai (R8) |
 
 **Results so far** are in the [experiment register](experiments/README.md) and [specification §8.4](PROJECT_DESIGN.md#84-what-the-first-build-runs-today). Every question set is written by the team, and every method is tuned on one well and one report family.
 
@@ -73,11 +73,11 @@ Weeks are counted from 2 November 2026. Windows are indicative; each check-in re
 |---|---|---|---|
 | **M0: Plan, access, workflow demo** | Week 1 | Tracks assigned, contracts at version 0, workflow shown | Done, except the OpenRouter account (Q6) and how rented compute is paid for (Q7) |
 | **M1: First build in three tracks** | Weeks 1–4 | One-document slice from pages to cited answers | **Closed 24 November**; see below |
-| **M2: Second build — one connected application** | Weeks 4–6 (24 November to 12 December) | A person outside the team opens the application, asks about AK-3, and sees the answer, the lane used, the cited page and the evidence. Everything is read from the shared stores, loaded by one command | **Current** |
-| **M3: Quality and control** | Weeks 6–9 | Wells linked to registry IDs; glossary in use; scores and flagged items; 5–10 documents from more than one report family; the expert or logged questions run (G3–G6) | Outline |
+| **M2: Second build — one connected application** | Weeks 4–6 (24 November to 12 December) | A person outside the team opens the application, asks about AK-3, and sees the answer, the lane used, the cited page and the evidence. Everything is read from the shared stores, loaded by one command | Built and run end to end; the exit demo waits for a server and for names (§7.2) |
+| **M3: Quality, access and evaluation** | Weeks 6–9 | Access by role end to end with zero leaks in the role test (D-71); acceptance criteria and tests for every part, evaluation method applied with intervals and a calibrated judge (D-70, D-72); the bench compares variants (D-73); the expert or logged questions run (G3–G7) | **Current**, starting with §7.1 |
 | **M4: Full application** | Weeks 7–11 | A non-developer uploads a report, watches the run, corrects three flagged items, edits a glossary entry, asks a question and opens the cited page | Outline |
 | **M5: Scale run on local models** | Weeks 10–13 | The corpus processed in checkpointed runs on a rented GPU; evaluation on held-out questions; cost and throughput report (G8) | Outline |
-| **M6: Access control and hardening** | Second semester | Login and roles; private-endpoint guard tested (G7); backup and restore; joint evaluation on the supervisor's document if supplied | Outline |
+| **M6: Login and hardening** | Second semester | Login for users; backup and restore drills; joint evaluation on real documents if supplied, offline on the institute's terms | Outline |
 
 ![Milestone dependencies](diagrams/07-milestone-dependencies.svg)
 
@@ -106,29 +106,27 @@ flowchart LR
 
 | Track | Exit asked | Met | Not met; where it goes |
 |---|---|---|---|
-| A. Ingestion and tables (Khai) | A parser choice with table scores; K1 version 1 for both documents | K1 version 1 adopted (D-57). Docling stays the general parser, with rules for known table formats. Operations Summary tables rebuilt: 81 of 81 on seen data, and 27 of 27 found on a held-out round | The document VLM comparison was not run; deferred by D-63. Tables over several pages: the shipped option joined none of ten real continuations on the demo package (E62). Generalization beyond one report family. → M2 task D2, M3 |
-| B. GraphRAG engine (Tri) | A base, an LLM, an embedding model and a vector store chosen; K4; cost per page | Qwen3-8B, Qwen3-Embedding-0.6B and pgvector chosen. No third-party base adopted; our own two graphs instead (D-53, D-55). K4 version 0.1. Cost reported on every run | Answers on K1 version 1 and on the stores. → M2 tasks E1, E2 |
-| C. Storage and the run (Hung) | Schemas with validators; four stores loaded; page-rebuild check; one-command runner; viewer | K1 tables with constraints; loader and page rebuild; vectors; the event graph in Neo4j | The runner and the full pass through it; the viewer (Track B's local UI stood in); MinIO in use; the fact graph in Neo4j; shared hosting. → M2 tasks B1 to B3 |
+| A. Ingestion and tables (Khai) | A parser choice with table scores; K1 version 1 for both documents | K1 version 1 adopted (D-57). Docling stays the general parser, with rules for known table formats. Operations Summary tables rebuilt: 81 of 81 on seen data, and 27 of 27 found on a held-out round | The document VLM comparison was not run; deferred by D-63. Tables over several pages: the shipped option joined none of ten real continuations on the demo package (E62). Generalization beyond one report family. → done in M2 (E62); generalization is M3 |
+| B. GraphRAG engine (Tri) | A base, an LLM, an embedding model and a vector store chosen; K4; cost per page | Qwen3-8B, Qwen3-Embedding-0.6B and pgvector chosen. No third-party base adopted; our own two graphs instead (D-53, D-55). K4 version 0.1. Cost reported on every run | Answers on K1 version 1 and on the stores. → done in M2 (E32) |
+| C. Storage and the run (Hung) | Schemas with validators; four stores loaded; page-rebuild check; one-command runner; viewer | K1 tables with constraints; loader and page rebuild; vectors; the event graph in Neo4j | The runner and the full pass through it; the viewer (Track B's local UI stood in); MinIO in use; the fact graph in Neo4j; shared hosting. → done in M2, except a shared host (§7.2) |
 
 ### M2: second build, one connected application
 
-The design is [specification §4.6](PROJECT_DESIGN.md#46-second-build-one-connected-application), [§7.5](PROJECT_DESIGN.md#75-http-interface-design) and [§8.1](PROJECT_DESIGN.md#81-the-coordinator-and-its-lanes). The task list is §7 below. Three checkpoints:
+The design is [specification §4.6](PROJECT_DESIGN.md#46-second-build-one-connected-application), [§7.5](PROJECT_DESIGN.md#75-http-interface-design) and [§8.1](PROJECT_DESIGN.md#81-the-coordinator-and-its-lanes). What was built is in the track logs; what is open is in §7.
 
-| When | Checkpoint | State on 25 November |
-|---|---|---|
-| End of week 4 (28 November) | Roles agreed. Supervisor messaged. Stores reachable by all three, with the AK-3 release loaded. The OpenAPI file agreed. The lane interface written, with the lanes behind it | All built; the stores loaded with the three-report package and its vectors on a cloud machine. Open: the message to the supervisor, a host all three reach |
-| End of week 5 (5 December) | The engine answers from the stores, with the baseline scores reproduced. The coordinator measured on the pooled questions. The API returns real answers. The frontend runs against it | Done. The coordinator is measured on one question set per lane (E33); an expert's set comes next |
-| End of week 6 (12 December) | The exit demo above, shown to the supervisor: one sample walked from PDF to answer inside the application. The reasoning probe's record written. The application handed to whoever the supervisor names among the domain experts | The record is written ([E34](experiments/E34-reasoning-probe.md)). The demo and the hand-over wait for a server and for names |
+**Order matters more than dates.** The critical path is the K1 release for the demo set, the stores loaded by one command, the engine reading the stores, the API, the frontend, then domain experts. The frontend did not wait: it started on recorded answers as fixtures.
 
-**Order matters more than dates.** The first two things unblock everyone else: shared stores (B1) and the K1 release for the demo set (D1). The frontend does not wait for them: it starts on recorded answers as fixtures.
+### M3: quality, access and evaluation
 
-### M3: quality and control
+The [25 November meeting](requirements/supervisor-meeting-2026-11-25.md) asked for these to be designed in first, ahead of more features. The tasks are §7.1.
 
-1. **Identity and glossary.** Link report mentions to the registry, and AK-3 to its project-scoped entry. Link daily reports to their well through `Document` nodes. Use the glossary in the question frame.
-2. **Generalization.** Reports from more than one family: the 58-32 daily reports, a different author's modern end-of-well report (Track B log B-F54), tables over several pages, and the QA thresholds calibrated on more than one family.
-3. **Scores and flagged items.** Compute scores, set the threshold from a labelled sample, and list flagged items for people (D-43, D-63).
+1. **Access by role** (D-71, [specification §10.3](PROJECT_DESIGN.md#103-access-by-role-security-by-design-d-71)). Labels from Track A, kept in the stores, filtered before ranking, enforced on every route, tested for leaks.
+2. **Evaluation and acceptance** (D-70, D-72, [§12.2](PROJECT_DESIGN.md#122-method-how-every-part-is-evaluated-d-70-d-72-d-73)). One method for every part; gate files for Tracks B and C; intervals and a calibrated judge; one integration test across the parts.
+3. **Comparison platform** (D-73). The bench takes a variant and a baseline and reports a paired difference.
 4. **Questions.** Run the expert set if it has arrived; otherwise the questions domain experts typed into the application, with gold answers written from the reports.
-5. **Lanes.** Split, merge or add lanes from what the question log shows (Q13). Decide whether the reasoning lane becomes a loop (D-64).
+5. **Generalization.** Reports from more than one family: the 58-32 daily reports, a different author's modern end-of-well report (Track B log B-F54), tables over several pages, and the QA thresholds calibrated on more than one family.
+6. **Identity and glossary, scores and flagged items.** Link report mentions to the registry and daily reports to their well through `Document` nodes; use the glossary in the question frame; set the review threshold from a labelled sample (D-43, D-63).
+7. **Lanes.** Split, merge or add lanes from what the question log shows (Q13). Decide whether the reasoning lane becomes a loop (D-64).
 
 ### M4: full application
 
@@ -190,12 +188,13 @@ Keep:
 | R-07 | No public daily-report collection beyond AK-3 | Reasoning and event lanes stay on one well | The 58-32 daily reports; keep looking (Q5); say so in every result | Data |
 | R-08 | Real questions never arrive | No expert set, and nobody uses the application | Simulated sets, labelled; put the application in front of experts early; ask at each check-in | All |
 | R-09 | Scope too large for three people; engine and frontend on one person | A checkpoint missed by a week | Cut in the order of §4; shrink the frontend to chat and source viewer | All |
-| R-10 | Direction drifts without contact | **Already true: no recorded contact since 9 November** | Message the supervisor this week (§7, task 2); short updates every few days (D-46) | All |
+| R-10 | Direction drifts without contact | The 25 November meeting was the last recorded contact | Send the stint report and the three questions (§7.2, task 2); short updates every few days (D-46) | All |
 | R-11 | Wrong entity merges corrupt answers | Two wells joined | Identifier and scoped-name matching only; merges always by a person | Backend |
 | R-12 | The three parts drift while being connected | A K1 or API change breaks another part | K1 changes by version only; the OpenAPI file agreed first; the runner checks each step | All |
-| R-13 | Data passed by hand between machines | A zip in the chat | Shared stores and a file store for K1 releases (B1) | Backend |
-| R-14 | The demo is down, or loses the question log, and nobody notices | An expert says so first | The monitor and the backup copy off the server, switched on before the first expert gets the link (task S3); a restore check | Backend |
+| R-13 | Data passed by hand between machines | A zip in the chat | Shared stores and a file store for K1 releases (§7.2, task 3) | Backend |
+| R-14 | The demo is down, or loses the question log, and nobody notices | An expert says so first | The monitor and the backup copy off the server, switched on before the first expert gets the link (§7.3, S3); a restore check | Backend |
 | R-15 | A score moves because the scorer or the facts changed, not the system | A number that differs from its record | Each record names its run files; scorer and fact-check changes are logged with what they did to recorded rows (B-F68, B-F69) | Engine |
+| R-16 | A record is shown to a role that may not read it | A restricted value in an answer, a chunk, a page image or a graph fact for the wrong role | Labels checked against the release before use and denied when unverified; filtering before ranking; a role test that counts leaks and must read zero (D-71, specification §10.3) | Engine, Backend |
 
 ## 6. Working cadence (D-46)
 
@@ -215,19 +214,34 @@ Keep:
 
 ## 7. What to do now
 
-Tasks for M2. Everything that code, a laptop or a machine without a GPU can do is done. **What is left starts with a message to someone outside the team, or with money.**
+Status on 9 December 2026. Done work is in the track logs and is not repeated here. Three kinds of work are left: what a laptop can do now, what needs a person or money, and what waits for a server or a GPU.
 
-### Now, in order: each needs a person
+### 7.1 Doable now on a laptop (no GPU, no spend)
+
+Most of this answers the [25 November meeting](requirements/supervisor-meeting-2026-11-25.md). Run the existing recorded runs through it where a task says so: they need no model.
+
+| # | Who | Do | Decision | Done when |
+|---|---|---|---|---|
+| R1 | Tri, Hung | Agree Track A's [labels and RFC](tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md). Hung loads the labels into PostgreSQL and the graph; Tri filters by role before ranking and before any model context; the backend takes a role | D-71 | The role test (§10.3 of the specification) leaks nothing |
+| R2 | Tri | Track B's acceptance criteria: a document, a gate file and a command that checks recorded runs against it, in the form of Track A's | D-72 | The gates run on E32 to E34 |
+| R3 | Tri | Statistics on recorded runs: intervals on every score, a paired test between two runs, the progressive ablation (plain retrieval, then checks, routing, facts, events, coordinator) and a count of wrong answers by cause | D-70, D-73 | One command prints them from `graphrag/results/` |
+| R4 | Tri | A model judge for free text and causes, calibrated on a person-checked subset (agreement, sensitivity, specificity, bias-adjusted rate, interval). Built and tested against the stand-in model server now; run when a model is free | D-70 | The calibration is reported with sample sizes |
+| R5 | Tri | Track B's selection record: models, retrievers, GraphRAG bases (E16, E19), English first, licences, as Track A's | D-72 | The document exists and its numbers link to experiments |
+| R6 | Hung | Track C's acceptance criteria and gate file; `platform/validate_k1.py` still checks K1 version 0 only; a speed test of the stores on a larger synthetic corpus with the role filter on | D-72, D-70 | The gates run against the loaded stores |
+| R7 | Tri, Hung, Khai | One integration test from a K1 release with its labels, through the stores and the engine, to the API | D-72 | It runs in CI with the stand-in model |
+| R8 | Khai | Accept or change the [proposed gates](tracks/A-ingestion/ACCEPTANCE_CRITERIA.md); review the demo package; commit the four benchmark files that Track A records still point to (`forge_ddr_holdout`, `track_a_scale_holdout`, `track_a_volve_fresh`, `track_a_validation_reference`) or remove the links | D-72 | The links resolve |
+| R9 | Tri | Ask anh Tuấn what the institute's access rules look like (roles, document tiers) and what a run on real documents needs | D-71 | Q16 answered |
+
+### 7.2 Needs a person or money, in order
 
 | # | Who | Do | Unblocks |
 |---|---|---|---|
 | 1 | Tri | Send the [resource request](reports/RESOURCE_REQUEST_2026-11-24.md) to anh Trường | A server and a GPU |
-| 2 | Tri | Send the [stint report](reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn, with three questions: who can try the application, what it is for, and whether a private document will come | Real questions; the purpose of use |
+| 2 | Tri | Send the [stint report](reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn with three questions: who can try the application, what it is for, and whether a private document will come | Real questions; the purpose of use |
 | 3 | Hung | Say whether his machine hosts the stores and the application until there is a server; create the group chat's incoming webhook for the monitor | A place others reach |
-| 4 | Khai | Commit the four benchmark manifests the Track A scripts read; review the demo package and the Track A log. The reading options are measured (D2, E62) | Track A's records reproducible |
-| 5 | All | Read the three reviews' changes in each track's log and object if something is wrong | — |
+| 4 | Anh Tuấn | Name one or two domain experts. Their marks in the application become the expert set ([how](EXPERT_PILOT.md)) | The first run that counts, and the judge's calibration |
 
-### Once there is a server (half a day, [runbook](../deploy/README.md))
+### 7.3 Once there is a server (half a day, [runbook](../deploy/README.md))
 
 | # | Do |
 |---|---|
@@ -236,66 +250,22 @@ Tasks for M2. Everything that code, a laptop or a machine without a GPU can do i
 | S3 | Switch on the backup with its copy off the server, run the restore check once, and start the monitor from another machine (runbook sections 11 and 12) |
 | S4 | Hand the address and the password to the people the supervisor names |
 
-### Once there is a GPU (one session of a few hours, [commands](tracks/B-graphrag/next-runs.md))
+### 7.4 Once there is a GPU (one session of a few hours, [commands](tracks/B-graphrag/next-runs.md))
 
 | # | Do |
 |---|---|
-| G1 | `python -m graphrag.bench run qwen3-8b.local --suite full --k1 data/interim/k1/demo-v2`: the whole standing measurement on one endpoint, only if a GPU score on the team's questions is wanted (B-D51). With an expert's set: `python -m graphrag.coordinator answer --questions graphrag/gold/<set>.json --k1 --name <set>` |
-| G2 | Confirm the coordinator on the expert's set (D-64). On the team's questions it stays the application's path (E33, B-D51) |
+| G1 | An expert's set through both paths: `python -m graphrag.coordinator answer --questions graphrag/gold/<set>.json --k1 --name <set>`, and the same set through the application with `deploy/ask_set.py`. Confirm or drop the coordinator (D-64) |
+| G2 | The whole standing measurement, only if a GPU score on the team's questions is wanted: `python -m graphrag.bench run qwen3-8b.local --suite full --k1 data/interim/k1/demo-v2` (B-D51). Run the judge's calibration on the same session |
 
-### Data (Khai)
+### 7.5 Known open items
 
-| # | Task | State | Left |
-|---|---|---|---|
-| D1 | A package for the demo: three end-of-well reports, AK-3's four daily-report attachments and its non-productive-time report, with the old-to-new ID map | Built (`demo-v2`), and rebuilt from the public PDFs on Linux with the same pages and one more chunk | Khai's review |
-| D2 | Decide which reading options are on by default, by measurement on this package | Done ([E62](experiments/E62-track-a-option-measurements.md), A-D07) | An independent check on other reports |
-| D3 | Add the 56-32 and 68-32 end-of-well reports | Done, in `demo-v2` | Khai's review |
-| D4 | Merged-cell text repeated in table Markdown | Decided: stays off until its stacked-header guard is fixed (A-D08) | Khai fixes the guard, then one setting |
-| D5 | A dated Track A log | A draft exists | Khai corrects it |
-| D6 | The benchmark manifests under `configs/benchmarks/` that four scripts and five records point to | Not in the repository | Khai commits them |
-
-### Backend and stores (Hung)
-
-| # | Task | State | Left |
-|---|---|---|---|
-| B1 | A host for the stores that all three reach | Scripts and a runbook ready; run on a cloud machine | A host: Hung's machine or a rented server |
-| B2 | One command from a package to loaded stores | Done, with the embedding model: 1,432 vectors, the database search equal to the search in memory | — |
-| B3 | Both graph regions in Neo4j | Done: 206 facts, all on the package's chunk IDs | — |
-| B4 | The API contract | Done | — |
-| B5 | The backend service | Done; answers from the stores with the real model | — |
-| B6 | The question log | Done, in PostgreSQL; failed questions are logged too | — |
-| B7 | Page images for the source viewer | Done: 302 pages rendered and served | Render them on the host |
-| B8 | The whole application as containers behind one password | Done; built and checked from outside on a cloud machine | A server and a domain |
-| B9 | Know when it is down; keep the question log | A monitor script, a backup copy off the server and a restore check exist | Switch them on (S3) |
-
-### Engine (Tri)
-
-| # | Task | State | Left |
-|---|---|---|---|
-| E1 | Answers on the new package (experiment E32) | Done: 26/31 through the application on the stores, the same as on the package from files; the two lost against the older chunks are casing depths | The casing table in the package: its reading rule is off because it renames IDs (E62); Khai |
-| E2 | The engine reads the stores | Done, on real vectors | — |
-| E3 | Lanes behind one interface; model roles in a settings file | Done | — |
-| E4 | The fact graph as nodes and relationships | Done; rebuilt twice after wrong facts were found by a stricter check (206 facts) | Facts read by the model stay the weak kind: the check sees how a value is written, not what it means |
-| E5 | The coordinator (experiment E33) | Measured on one team-written set per lane: 101/119 against 87/119 hand-routed, same calls | An expert's set (G2) |
-| E6 | Totals reported by code, not retyped by the model | Measured: 57/58 against 41/58 with the model retyping (E33) | — |
-| E7 | The reasoning lane (experiment E34) | Measured on two probes: it finds the stated cause and over-states; rules in code remove most of it on the first probe | An expert's reading; a third question set written by someone else |
-| E8 | A bench for models | Done; the baseline reproduced with it on a second machine | — |
-
-### Frontend (Tri)
-
-| # | Task | State | Left |
-|---|---|---|---|
-| F1 | The question page, a page per well, the questions people asked | Done; checked against the stores in a browser | First use by someone outside the team |
-| F2 | The source viewer: the page beside the cited passage | Done, with the printed page | — |
-| F3 | The evidence panel: timeline, report text, facts, causes | Done; long lists fold and the answer stays in view | — |
-| F4 | Right or wrong, with a comment | Done | — |
-| F5 | Waiting, busy and failure told in plain words; usable on a phone and by keyboard | Done; an accessibility scan is clean | A test with a screen reader |
-
-### After M2
-
-The M3 to M6 lists in §3.
-
-The main [README](../README.md) stays the setup entry point.
+| Item | Owner | Waits for |
+|---|---|---|
+| The casing table's reading rule is off because it renames IDs (E62); two baseline questions lose on it | Khai | A fix, then one setting |
+| Merged-cell text repeated in table Markdown stays off until its stacked-header guard is fixed (A-D08) | Khai | The fix |
+| The reasoning lane over-states, and a purpose such as "to stop flow" is read only after the next model run (E34, B-F87) | Tri | An expert's reading of ten answers; a third question set by someone else |
+| Facts read by the model are the weak kind: the check sees how a value is written, not what it means | Tri | An expert's set |
+| No test with a screen reader | Tri | Someone who uses one |
 
 ## 8. Decisions to close
 

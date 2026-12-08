@@ -1,0 +1,7 @@
+{
+  "name": "baseline_bm25",
+  "description": "Plain BM25 + well/date routing baseline without coordinator",
+  "profile": "qwen3-8b.local",
+  "suite": "quick",
+  "no_embeddings": true
+}

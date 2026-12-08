@@ -64,6 +64,8 @@ class BM25:
         rows = list(rows)
         frequency = Counter(t for i in rows for t in self.docs[i])
         n = len(rows)
+        if n == 0:
+            return {}, 1.0
         idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in frequency.items()}
         return idf, sum(self.lengths[i] for i in rows) / n
 

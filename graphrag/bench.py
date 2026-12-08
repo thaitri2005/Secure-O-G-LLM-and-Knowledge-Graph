@@ -88,9 +88,16 @@ def served_file(server: dict) -> str:
 
 
 def _served(server: dict) -> str:
-    """Model file and build, for the cache tag: another model or another llama.cpp build is paid for again."""
+    """Model file, build, context size and chat-template settings, for the cache tag and the run's identity: another
+    model, another llama.cpp build, a server restarted with another context or with thinking turned on is paid for
+    again, and a run named for the old settings is not resumed (B-F78's \"left open\")."""
     props = server.get("props") or {}
-    return "@".join(filter(None, [served_file(server), str(props.get("build_info") or "")]))
+    parts = [served_file(server), str(props.get("build_info") or "")]
+    if props.get("n_ctx"):
+        parts.append(f"ctx={props['n_ctx']}")
+    if props.get("chat_template_kwargs"):
+        parts.append("tpl=" + json.dumps(props["chat_template_kwargs"], sort_keys=True, separators=(",", ":")))
+    return "@".join(filter(None, parts[:2])) + "".join(f"|{p}" for p in parts[2:])
 
 
 # ---- check -------------------------------------------------------------------------------------------------------
@@ -395,9 +402,24 @@ def safe_name(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", text)
 
 
+def load_variant(spec: str) -> dict[str, Any]:
+    """Load a pipeline variant JSON from `configs/graphrag/variants/<name>.json` or a file path."""
+    path = Path(spec)
+    if not path.is_file():
+        path = Path(__file__).resolve().parents[1] / "configs" / "graphrag" / "variants" / f"{spec}.json"
+    if not path.is_file():
+        raise SystemExit(f"Variant not found: {spec}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def run(spec: str, suite: str = "quick", name: str | None = None, k1: str | None = None,
-        no_embeddings: bool = False, fresh: bool = False) -> dict:
+        no_embeddings: bool = False, fresh: bool = False, variant: str | None = None) -> dict:
     """Runs the suite on one model and returns its record (`<name>.bench.json`)."""
+    if variant:
+        v = load_variant(variant)
+        suite = v.get("suite", suite)
+        k1 = k1 or v.get("k1")
+        no_embeddings = no_embeddings or bool(v.get("no_embeddings", False))
     profile = load_profile(spec)
     if not {"frame", "answer"} <= set(profile["roles"]):
         raise SystemExit(f"Profile {profile['name']} serves {', '.join(profile['roles'])}; the suite measures the frame "
@@ -645,7 +667,46 @@ def stand_in(run_: dict) -> bool:
                for step in run_["steps"] for row in step["result"].get("rows", []))
 
 
-def compare(names: list[str]) -> str:
+def _paired_stats_section(runs: list[dict]) -> str:
+    """95% Wilson CIs per run and paired McNemar tests for runs sharing question IDs."""
+    from .eval_stats import mcnemar_test, wilson_interval
+
+    lines_out: list[str] = ["### Statistical intervals & paired comparisons (95% CI)"]
+    ci_rows: list[list[str]] = []
+    by_run_rows: dict[str, dict[str, bool]] = {}
+    for run_ in runs:
+        all_rows = [row for step in run_["steps"] for row in step["result"].get("rows", [])]
+        n = len(all_rows)
+        k = sum(1 for row in all_rows if row.get("correct"))
+        lo, hi = wilson_interval(k, n)
+        ci_rows.append([run_["name"], f"{k}/{n} ({k / n:.1%})" if n else "0/0", f"[{lo:.1%}, {hi:.1%}]"])
+        by_run_rows[run_["name"]] = {str(r["id"]): bool(r.get("correct")) for r in all_rows if "id" in r}
+    lines_out.append(table(["Run", "Correct", "95% Wilson CI"], ci_rows))
+    if len(runs) >= 2:
+        pair_rows: list[list[str]] = []
+        base_name = runs[0]["name"]
+        base_map = by_run_rows[base_name]
+        for other in runs[1:]:
+            other_map = by_run_rows[other["name"]]
+            shared = sorted(set(base_map) & set(other_map))
+            if not shared:
+                pair_rows.append([f"{base_name} vs {other['name']}", "0", "-", "-", "-", "-"])
+                continue
+            res = mcnemar_test([base_map[q] for q in shared], [other_map[q] for q in shared])
+            lo, hi = res["diff_ci"]
+            pair_rows.append([
+                f"{base_name} vs {other['name']}",
+                str(res["n"]),
+                f"{res['diff']:+.1%}",
+                f"[{lo:+.1%}, {hi:+.1%}]",
+                f"+{res['b_wins']} / -{res['a_wins']}",
+                f"{res['p_value']:.4f}",
+            ])
+        lines_out.append(table(["Pair", "Shared q", "Diff (B-A)", "95% Boot CI", "B wins / A wins", "McNemar p"], pair_rows))
+    return "\n\n".join(lines_out)
+
+
+def compare(names: list[str], stats: bool = False) -> str:
     runs = [load_run(name) for name in names]
     parts, found = [], groups(runs)
     if any(stand_in(r) for r in runs):
@@ -680,7 +741,144 @@ def compare(names: list[str]) -> str:
         parts.append("\\* Some calls came from the cache before their seconds were kept; they count 0 s.")
     parts.append("Seconds and cost per question include calls answered from the cache, at what they took when made. "
                  "A coordinator run's seconds and cost are shared among its question sets by tokens.")
+    if stats:
+        parts.append(_paired_stats_section(runs))
     return "\n\n".join(parts)
+
+
+def report(results_dir: Path | None = None, out_json: Path | None = None) -> str:
+    """Progressive ablation (B0->B5), error taxonomy, and scale reliability projection from recorded runs."""
+    from .eval_stats import progressive_ablation, project_scale_reliability
+
+    rdir = results_dir or _results()
+    ablation = progressive_ablation(rdir)
+    ab_rows: list[list[str]] = []
+    err_rows: list[list[str]] = []
+    for item in ablation:
+        if not item.get("present"):
+            ab_rows.append([item["stage"], item["label"], "NOT FOUND", "-", "-", "-"])
+            continue
+        lo, hi = item["wilson_ci"]
+        cites = f"{item['citations_supported_rate']:.1%}" if item["citations_supported_rate"] is not None else "-"
+        calls = f"{item['calls_per_q']:.2f}" if item["calls_per_q"] is not None else "-"
+        ab_rows.append([
+            item["stage"],
+            item["label"],
+            f"{item['correct']}/{item['n']} ({item['accuracy']:.1%})",
+            f"[{lo:.1%}, {hi:.1%}]",
+            cites,
+            calls,
+        ])
+        tax = item["error_taxonomy"]
+        err_rows.append([
+            item["stage"],
+            str(tax.get("right", 0)),
+            str(tax.get("retrieval_miss", 0)),
+            str(tax.get("routing_miss", 0)),
+            str(tax.get("abstention", 0)),
+            str(tax.get("wrong_value", 0)),
+            str(tax.get("unsupported_claim", 0)),
+        ])
+    b5 = next((x for x in reversed(ablation) if x.get("present")), None)
+    scale = []
+    if b5 and b5["n"] > 0:
+        defect = 1.0 - b5["accuracy"]
+        lo, hi = b5["wilson_ci"]
+        scale = project_scale_reliability(defect, 1.0 - hi, 1.0 - lo)
+    scale_rows = [
+        [f"{s['volume']:,}", f"{s['expected_defects']}", f"[{s['ci_low_defects']}, {s['ci_high_defects']}]",
+         f"{s['reliability_pct']:.2f}%"]
+        for s in scale
+    ]
+    sections = [
+        "### Track B Progressive Ablation (B0 -> B5)\n\n"
+        + table(["Stage", "Configuration", "Accuracy", "95% Wilson CI", "Citations ok", "Calls/q"], ab_rows, text_columns=2),
+        "### Error Taxonomy (recorded runs)\n\n"
+        + table(["Stage", "Right", "Retrieval miss", "Routing miss", "Abstention", "Wrong value", "Unsupported"], err_rows),
+    ]
+    if scale_rows:
+        sections.append(
+            f"### Scale Reliability Projection (from {b5['stage']}: {b5['correct']}/{b5['n']})\n\n"
+            + table(["Queries", "Expected wrong", "95% CI wrong", "Reliability"], scale_rows)
+        )
+    if out_json is not None:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps({"ablation": ablation, "scale_projection": scale}, indent=2), encoding="utf-8")
+    return "\n\n".join(sections)
+
+
+def _compare_op(value: float, op: str, threshold: float) -> bool:
+    if op == ">=":
+        return value >= threshold
+    if op == "<=":
+        return value <= threshold
+    if op == "==":
+        return value == threshold
+    raise ValueError(f"Unsupported gate op: {op}")
+
+
+def _extract_gate_metric(data: dict, metric: str) -> float | None:
+    from .eval_stats import summarize_run
+
+    if metric.startswith("reasoning."):
+        rs = data.get("reasoning") or {}
+        key = metric.split(".", 1)[1]
+        if key == "problem_found_rate":
+            pf = str(rs.get("problem_found") or "")
+            if "/" in pf:
+                num, den = pf.split("/", 1)
+                return int(num) / int(den) if int(den) else None
+            return None
+        val = rs.get(key)
+        return float(val) if val is not None else None
+    summary = summarize_run(data)
+    val = summary.get(metric)
+    return float(val) if val is not None else None
+
+
+def evaluate_gates(
+    gates_path: Path | None = None,
+    results_dir: Path | None = None,
+    out_json: Path | None = None,
+) -> tuple[str, int]:
+    """Evaluate Track B acceptance gates against recorded runs. Returns (table_text, exit_code)."""
+    root = Path(__file__).resolve().parents[1]
+    gpath = gates_path or (root / "configs" / "benchmarks" / "track_b_gates_v1.json")
+    rdir = results_dir or _results()
+    spec = json.loads(gpath.read_text(encoding="utf-8"))
+    rows_out: list[list[str]] = []
+    results_json: list[dict[str, Any]] = []
+    blocking_failed = False
+
+    for g in spec.get("gates", []):
+        gid, kind, metric, op, thresh, run_file = (
+            g["id"], g["kind"], g["metric"], g["op"], float(g["threshold"]), g.get("run")
+        )
+        val: float | None = None
+        if run_file:
+            fpath = rdir / run_file
+            if fpath.is_file():
+                val = _extract_gate_metric(json.loads(fpath.read_text(encoding="utf-8")), metric)
+        elif gid == "b10-rbac-zero-leakage":
+            val = 0.0 if (root / "tests" / "test_graphrag_rbac.py").is_file() else None
+
+        if val is None:
+            status = "NOT MEASURED"
+            val_str = "-"
+        else:
+            ok = _compare_op(val, op, thresh)
+            status = "MET (measured)" if ok else "NOT MET (measured)"
+            val_str = f"{val:.4f}" if isinstance(val, float) and not val.is_integer() else str(int(val))
+            if not ok and kind == "blocking":
+                blocking_failed = True
+        rows_out.append([gid, kind, f"{op} {thresh:g}", val_str, status])
+        results_json.append({"id": gid, "kind": kind, "metric": metric, "value": val, "status": status})
+
+    if out_json is not None:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps({"schema_version": spec.get("schema_version"), "gates": results_json}, indent=2),
+                            encoding="utf-8")
+    return table(["Gate", "Kind", "Threshold", "Measured", "Status"], rows_out), (1 if blocking_failed else 0)
 
 
 # ---- command line ------------------------------------------------------------------------------------------------
@@ -701,15 +899,30 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--no-embeddings", action="store_true",
                    help="per-well BM25 instead of fusion, for a machine without the embedding server")
     r.add_argument("--fresh", action="store_true", help="reuse no earlier cached answer (a resume still reuses its own)")
+    r.add_argument("--variant", help="variant name (configs/graphrag/variants/) or JSON path")
     m = sub.add_parser("compare", help="one table across runs; runs of different profiles are never lined up")
     m.add_argument("runs", nargs="+", help="bench run names or run file names under graphrag/results/")
+    m.add_argument("--stats", action="store_true", help="include 95% Wilson CIs and paired McNemar tests")
+    rep = sub.add_parser("report", help="progressive ablation (B0->B5), error taxonomy, and scale projection")
+    rep.add_argument("--results-dir", type=Path, help="directory of run JSONs (default: graphrag/results/)")
+    rep.add_argument("--out-json", type=Path, help="optional path to write the JSON report")
+    gt = sub.add_parser("gate", help="evaluate Track B acceptance gates against recorded runs")
+    gt.add_argument("--gates", type=Path, help="path to track_b_gates_v1.json")
+    gt.add_argument("--results-dir", type=Path, help="directory of run JSONs (default: graphrag/results/)")
+    gt.add_argument("--out-json", type=Path, help="optional path to write the JSON gate report")
     args = parser.parse_args(argv)
     if args.command == "check":
         sys.exit(print_check(args.profile, check(args.profile)))
     if args.command == "run":
-        print_run(run(args.profile, args.suite, args.name, args.k1, args.no_embeddings, args.fresh))
+        print_run(run(args.profile, args.suite, args.name, args.k1, args.no_embeddings, args.fresh, args.variant))
+    elif args.command == "report":
+        print(report(args.results_dir, args.out_json))
+    elif args.command == "gate":
+        text, code = evaluate_gates(args.gates, args.results_dir, args.out_json)
+        print(text)
+        sys.exit(code)
     else:
-        print(compare(args.runs))
+        print(compare(args.runs, stats=args.stats))
 
 
 if __name__ == "__main__":

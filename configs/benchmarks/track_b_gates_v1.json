@@ -1,0 +1,85 @@
+{
+  "schema_version": "track_b_gates/1",
+  "gates": [
+    {
+      "id": "b1-prototype-baseline",
+      "kind": "blocking",
+      "metric": "accuracy",
+      "op": ">=",
+      "threshold": 0.80,
+      "run": "E17_answers_bm25_k5_qwen3-8b.json"
+    },
+    {
+      "id": "b2-stores-e2e-parity",
+      "kind": "blocking",
+      "metric": "accuracy",
+      "op": ">=",
+      "threshold": 0.80,
+      "run": "E32_stores_prototype.json"
+    },
+    {
+      "id": "b3-coordinator-pool",
+      "kind": "blocking",
+      "metric": "accuracy",
+      "op": ">=",
+      "threshold": 0.80,
+      "run": "E33_cpu_coordinator_pool.json"
+    },
+    {
+      "id": "b4-events-heldout",
+      "kind": "blocking",
+      "metric": "accuracy",
+      "op": ">=",
+      "threshold": 0.80,
+      "run": "E28_heldout_graph.json"
+    },
+    {
+      "id": "b5-citation-support",
+      "kind": "blocking",
+      "metric": "citations_supported_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "run": "E33_cpu_coordinator_pool.json"
+    },
+    {
+      "id": "b6-no-wrong-values-rate",
+      "kind": "advisory",
+      "metric": "no_wrong_values_rate",
+      "op": ">=",
+      "threshold": 0.90,
+      "run": "E33_cpu_coordinator_pool.json"
+    },
+    {
+      "id": "b7-reasoning-problem-found",
+      "kind": "advisory",
+      "metric": "reasoning.problem_found_rate",
+      "op": ">=",
+      "threshold": 0.70,
+      "run": "E34_reasoning_probe_v1_cpu.json"
+    },
+    {
+      "id": "b8-reasoning-unsupported-max",
+      "kind": "advisory",
+      "metric": "reasoning.unsupported_claims",
+      "op": "<=",
+      "threshold": 4,
+      "run": "E34_reasoning_probe_v1_cpu.json"
+    },
+    {
+      "id": "b9-calls-per-question-max",
+      "kind": "blocking",
+      "metric": "calls_per_q",
+      "op": "<=",
+      "threshold": 2.5,
+      "run": "E33_cpu_coordinator_pool.json"
+    },
+    {
+      "id": "b10-rbac-zero-leakage",
+      "kind": "blocking",
+      "metric": "rbac.leaked_records",
+      "op": "==",
+      "threshold": 0,
+      "run": null
+    }
+  ]
+}

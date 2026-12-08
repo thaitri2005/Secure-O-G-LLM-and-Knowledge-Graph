@@ -1,6 +1,6 @@
 # CLAUDE.md: start here
 
-This file briefs any Claude session on any machine. The repository is the project's memory: if something is not written in it, it did not happen.
+This file briefs any coding session on any machine. The repository is the project's memory: if something is not written in it, it did not happen.
 
 ## The project
 
@@ -27,6 +27,8 @@ This file briefs any Claude session on any machine. The repository is the projec
 | How the engine's modules fit, and how to run it | [graphrag/README.md](graphrag/README.md) |
 | Running the application, the stores, a server | [backend](backend/README.md), [frontend](frontend/README.md), [platform](platform/README.md), [deploy](deploy/README.md) |
 | Turning an expert's answers into a test | [docs/EXPERT_PILOT.md](docs/EXPERT_PILOT.md) |
+| What the advisors asked for | [25 November](docs/requirements/supervisor-meeting-2026-11-25.md), [9 November](docs/requirements/supervisor-meeting-2026-11-09.md), [28 October](docs/requirements/supervisor-meeting-2026-10-28.md) |
+| Record-level access labels (proposed) | [RFC-K1-v1.1-RBAC-and-Provenance.md](docs/tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) |
 | Every index | [docs/README.md](docs/README.md) |
 
 Each kind of fact has one home (the table in docs/README.md). Link to it; do not copy it.
@@ -48,14 +50,14 @@ Each kind of fact has one home (the table in docs/README.md). Link to it; do not
 
 ## What comes next for Track B
 
-Everything code and a machine without a GPU can do for this build is done. The next steps each start with a person or with money ([plan §7](docs/DEVELOPMENT_PLAN.md#7-what-to-do-now)).
+Updated 9 December 2026 ([plan §7](docs/DEVELOPMENT_PLAN.md#7-what-to-do-now)).
 
-1. Send the [resource request](docs/reports/RESOURCE_REQUEST_2026-11-24.md) to anh Trường (capstone funding, as Dr. Dung said), and the [stint report](docs/reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn. The stint report is a draft until the stint ends on 27 November.
-2. **Measured with the real model**, on a 4-core machine without a GPU (Track B log B-F71 to B-F86): the baseline, answer for answer; the 31 baseline questions through the whole application on the stores, 26 right ([E32](docs/experiments/E32-answers-on-the-package.md)); the coordinator on one question set per lane ([E33](docs/experiments/E33-coordinator.md)); the reasoning lane on two probes ([E34](docs/experiments/E34-reasoning-probe.md); it stays a probe, B-D50).
-3. **Still to record**, with [these commands](docs/tracks/B-graphrag/next-runs.md):
-   - **An expert's question set**, through both paths (hand-routed and coordinator) on one endpoint. [E33](docs/experiments/E33-coordinator.md) measured the coordinator on one team-written set per lane (101/119 against 87/119 hand-routed); long runs on the team's own questions have stopped (B-D51). [How an expert's answers become a test](docs/EXPERT_PILOT.md);
-4. **Reasoning lane:** an expert's reading of ten answers, and a question set written by someone else, before more code.
-5. **Without a GPU:** profile `qwen3-8b.cpu`, with the server started with `--cache-ram 0` ([how](graphrag/README.md#without-a-gpu-on-linux)). Profiles are in [configs/graphrag/models/](configs/graphrag/models/README.md).
+1. **Doable now on a laptop (no GPU, no spend):**
+   - **RBAC consumer filter (`D-71`):** adopt Track A's [RFC-K1-v1.1-RBAC-and-Provenance.md](docs/tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) in `graphrag` and `backend/` (with Hung's Track C store support) and verify zero cross-role leakage.
+   - **Evaluation & acceptance (`D-70`, `D-72`, `D-73`):** Track B acceptance gates (`configs/benchmarks/track_b_gates_v1.json`), statistical intervals / paired McNemar / `B0→B5` ablation / error taxonomy (`graphrag.bench report`, `compare --stats`), calibrated LLM-as-a-Judge (`graphrag.judge`), selection rationale (`docs/tracks/B-graphrag/SELECTION_RATIONALE.md`), and plug-and-play variants (`configs/graphrag/variants/`).
+2. **Needs people or money:** send the [resource request](docs/reports/RESOURCE_REQUEST_2026-11-24.md) to anh Trường and the [stint report](docs/reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn; get a hosted server and VPI domain expert names.
+3. **Once a GPU or hosted endpoint is free:** run the expert question set through both paths (hand-routed and coordinator, `D-64`), calibrate the judge on human-graded answers, and collect an expert's reading of ten reasoning answers.
+4. **Without a GPU:** profile `qwen3-8b.cpu`, with the server started with `--cache-ram 0` ([how](graphrag/README.md#without-a-gpu-on-linux)). Profiles are in [configs/graphrag/models/](configs/graphrag/models/README.md).
 
 ## Commands
 
@@ -77,26 +79,12 @@ python deploy/ask_set.py --url <address> --questions <set or file> --name <resul
 
 ## Setting up a machine with a GPU
 
-Every run up to E31 was made on a borrowed desktop (RTX 4080 SUPER 16 GB, Windows) with llama.cpp. New runs use a rented cloud GPU set up the same way (on Linux, take the matching llama.cpp build), or OpenRouter. A machine without a GPU runs Qwen3-8B at about two minutes a lookup: enough for short measurements, not for the pooled run (B-F71).
+Every run up to E31 was made on a borrowed desktop (RTX 4080 SUPER 16 GB, Windows) with `llama.cpp`. New runs use a rented cloud GPU (same `llama.cpp` release b12015) or OpenRouter on public data only.
 
-1. `git pull`. Create `.venv` with Python 3.12, then `pip install -r requirements.lock.txt` and `pip install -e .`. The engine itself needs only `httpx` and `numpy`.
-2. **llama.cpp:** release b12015 (the Windows CUDA 12.4 build plus its `cudart` zip), unpacked into ignored `data/interim/llama.cpp/`. Model files go into ignored `data/interim/models/`:
-
-   | Model | Hugging Face repository and file |
-   |---|---|
-   | Answer LLM (baseline) | `Qwen/Qwen3-8B-GGUF`, `Qwen3-8B-Q4_K_M.gguf`; serve with thinking off |
-   | Smaller LLM | `unsloth/Qwen3-4B-Instruct-2507-GGUF`, `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` |
-   | Embeddings | `Qwen/Qwen3-Embedding-0.6B-GGUF`, `Qwen3-Embedding-0.6B-Q8_0.gguf` |
-
-   Server commands are in [graphrag/README.md](graphrag/README.md#running-locally): `-c 32768 -np 1 -ngl 99`.
-3. **Check the setup** by reproducing the baseline (E17); BM25 hit@5 should be 1.00 and the answers 28/31, wrong on q07, q25 and q31. Delete the `check*` result files afterwards.
-
-   ```
-   python -m graphrag.baseline retrieval --pool ak3 --retrievers bm25 --name check
-   python -m graphrag.baseline answer --pool ak3 --retriever bm25 --k 5 --endpoint local-llama --model qwen3-8b --name check_answers
-   ```
-4. **Hosted instead:** set `OPENROUTER_API_KEY`, then `--endpoint openrouter --model <model id>` for `graphrag.baseline`, or `GRAPHRAG_ROLES=deploy/models/roles.openrouter.json` for the coordinator and the backend. Public data only. A hosted score is compared only with a baseline rerun on the same endpoint.
-5. Only for the two library comparisons (E16, E19): separate environments `.venv-graphrag` and `.venv-lightrag` from their lock files, and Neo4j from `configs/graphrag/docker-compose.yml`.
+1. `git pull`, create `.venv` with Python 3.12, `pip install -r requirements.lock.txt` and `pip install -e .`.
+2. Model files (`Qwen3-8B-Q4_K_M.gguf`, `Qwen3-4B-Instruct-2507-Q4_K_M.gguf`, `Qwen3-Embedding-0.6B-Q8_0.gguf`) and server commands (`-c 32768 -np 1 -ngl 99`) are in [graphrag/README.md](graphrag/README.md#running-locally) and [next-runs.md](docs/tracks/B-graphrag/next-runs.md).
+3. Check the setup with `python -m graphrag.bench check qwen3-8b.local` and `python -m graphrag.bench run qwen3-8b.local --suite quick` (baseline E17: 28/31, wrong on q07, q25, q31).
+4. Hosted instead: set `OPENROUTER_API_KEY`, use `--endpoint openrouter` or `GRAPHRAG_ROLES=deploy/models/roles.openrouter.json` (public data only).
 
 ## Useful facts
 

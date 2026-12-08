@@ -198,6 +198,12 @@ def frame_question(question: str, engine: Engine, client) -> tuple[dict, Any]:
         elif not dates and not _date_said(str(problem["date"]), said):
             problem["date"] = ""  # the question names no day, in any form: the model's day is its own
         problem["keywords"] = [k for k in problem["keywords"] if in_question(k)]
+        # "What caused the non-productive time" names no code: a code the model wrote there (KICK, the first one in
+        # the list) would pick one incident where the question fits all of them and should be asked back (B-F72).
+        code = str(problem["npt_code"] or "")
+        if code and SAYS_NON_PRODUCTIVE.search(question) and not re.search(
+                rf"(?<![a-z0-9]){re.escape(code.lower())}(?![a-z0-9])", said):
+            problem["npt_code"] = ""
         if problem["depth_ft"]:
             depth = int(problem["depth_ft"])
             if not re.search(rf"(?<![\d.,])(?:{depth:,}|{depth})(?![\d]|[.,]\d)", question):
@@ -277,11 +283,13 @@ def _reasoning_row(q: dict, evidence: Evidence, answer_client, gold: dict, mode:
 
 
 def answer(q: dict, engine: Engine, frame_client, answer_client, gold: dict | None = None,
-           mode: str = "allow_fallback", lane: str | list[str] | None = None) -> dict:
+           mode: str = "allow_fallback", lane: str | list[str] | None = None,
+           role: str | None = None) -> dict:
     """One question through the coordinator. `lane` forces one lane, or several, instead of the route. The row has the keys of
     `baseline.answer_one`, plus the frame, the lanes that gave evidence, the mode, and whether it fell back."""
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}")
+    engine = engine.for_role(role)
     gold = gold or {}
     question = q["question"]
     frame, call = frame_question(question, engine, frame_client)

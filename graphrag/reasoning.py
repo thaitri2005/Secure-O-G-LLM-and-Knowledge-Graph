@@ -369,7 +369,9 @@ def check(listed, items: list[dict]) -> tuple[list[dict], int, bool]:
 
 # Words with which a report gives a reason. A "stated cause" must rest on a clause that holds one (B-F74).
 GIVES_A_REASON = re.compile(r"\b(due to|because|caused|causing|cause of|as a result|result of|owing to|"
-                            r"wait(?:ing|ed)? (?:on|for)|delay\w*|unable|could not|couldn't|prevent\w*|fail\w*)\b", re.IGNORECASE)
+                            r"wait(?:ing|ed)? (?:on|for)|delay\w*|unable|could not|couldn't|prevent\w*|fail\w*|"
+                            r"(?:in order )?to (?:stop|prevent|control|fix|repair|clear|free|kill|avoid|replace|resolve))\b",
+                            re.IGNORECASE)
 
 
 def _clause(text: str, quote: str) -> str:

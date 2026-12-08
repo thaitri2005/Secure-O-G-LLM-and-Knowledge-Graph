@@ -13,6 +13,7 @@ from typing import Any
 from .baseline import RESULTS, asks_about_plan, build, fact_lines, names_several_wells, pool, render
 from .data import Chunk
 from .events import WELL, Event, build_events, inputs, plan_value
+from .rbac import AccessPolicy
 from .retrieval import well_names
 from .validate import validate
 
@@ -51,6 +52,7 @@ class Engine:
     vector_store: str | None = field(default=None, repr=False, compare=False)
     stored_vectors: int = 0
     release: str | None = None  # the K1 release read from the stores; None on files
+    access: AccessPolicy | None = field(default=None, repr=False, compare=False)
     _retrievers: dict[tuple[str, str], Any] = field(default_factory=dict, init=False, repr=False, compare=False)
     _by_id: dict[str, Chunk] | None = field(default=None, init=False, repr=False, compare=False)
 
@@ -88,6 +90,27 @@ class Engine:
 
     def chunks(self, report_type: str) -> list[Chunk]:
         return self.daily_chunks if report_type == "daily" else self.eow_chunks
+
+    def for_role(self, role: str | None) -> "Engine":
+        """Return a role-scoped view of this Engine before any ranking or graph traversal (D-71).
+
+        When `self.access is None`, RBAC is not configured and `self` is returned unchanged.
+        """
+        if self.access is None:
+            return self
+        allowed = self.access.allowed_chunks(role)
+        return Engine(
+            eow_chunks=[c for c in self.eow_chunks if c.id in allowed],
+            daily_chunks=[c for c in self.daily_chunks if c.id in allowed],
+            events=self.access.filter_events(self.events, role),
+            facts=self.access.filter_facts(self.facts, role),
+            multi_well_retriever=self.multi_well_retriever,
+            source=self.source,
+            vector_store=self.vector_store,
+            stored_vectors=self.stored_vectors,
+            release=self.release,
+            access=None,  # already filtered for this role
+        )
 
     def by_id(self) -> dict[str, Chunk]:
         """Every chunk by its ID, built once: each answer looks its passages up here."""

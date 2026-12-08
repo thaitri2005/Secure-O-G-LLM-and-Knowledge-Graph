@@ -40,7 +40,7 @@ Each kind of fact has one home. Other documents link to it and do not copy it.
 
 | Folder or file | Holds |
 |---|---|
-| [requirements/](requirements/README.md) | VPI's requirement documents (SR-01 to SR-18) and the meeting digests: [9 November](requirements/supervisor-meeting-2026-11-09.md), [28 October](requirements/supervisor-meeting-2026-10-28.md), [7 October](requirements/supervisor-meeting-2026-10-07.md) (partly superseded) |
+| [requirements/](requirements/README.md) | VPI's requirement documents (SR-01 to SR-18) and the meeting digests: [25 November](requirements/supervisor-meeting-2026-11-25.md), [9 November](requirements/supervisor-meeting-2026-11-09.md), [28 October](requirements/supervisor-meeting-2026-10-28.md), [7 October](requirements/supervisor-meeting-2026-10-07.md) (partly superseded) |
 | [components/](components/) | Guides to each implemented part of reading reports and importing data, and the [dependencies](components/dependencies.md) with their licences |
 | [tracks/](tracks/README.md) | Each track's log, its notes to the other tracks, and working plans |
 | [experiments/](experiments/README.md) | Experiment records and the register |

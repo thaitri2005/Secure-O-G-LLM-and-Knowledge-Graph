@@ -42,7 +42,10 @@ flowchart TD
 | Module | What it does |
 |---|---|
 | `client.py` | One OpenAI-compatible client for hosted (OpenRouter) and local (llama.cpp) endpoints. It provides chat with JSON-schema output, embeddings, a cache keyed by the full request, a per-run ledger (calls, tokens, seconds, cost) and the private-data guard. It resolves model profiles (below) |
-| `bench.py` | The model bench: checks a model, runs the measurement suite through the commands below and compares runs ([below](#trying-a-model-profiles-and-the-bench-d-62-d-68)) |
+| `bench.py` | The model bench: checks a model, runs the measurement suite, evaluates acceptance gates (`gate`), prints `B0→B5` ablation/scale reports (`report`), and compares runs ([below](#trying-a-model-profiles-and-the-bench-d-62-d-68)) |
+| `eval_stats.py` | Statistical intervals (Wilson, bootstrap), paired McNemar's test, error taxonomy, `B0→B5` progressive ablation, and scale reliability projection |
+| `judge.py` | Hybrid Human-Gold + calibrated LLM-as-a-Judge harness (Cohen's κ, sensitivity/specificity, Rogan–Gladen adjustment) |
+| `rbac.py` | Consumer-side fail-closed RBAC policy (`AccessPolicy.from_sidecars`) and pre-ranking filtering across chunks, facts, and events |
 | `data.py` | The inputs: K1 version 0 chunks (`data/processed/gdr_chunks_full.jsonl`), the AK-3 daily-report chunks, and every question set with its gold data |
 | `retrieval.py` | BM25, dense embeddings from an endpoint, and reciprocal-rank fusion. Every retriever takes an `allowed` chunk set (a payload filter). `wells:<retriever>` searches only the documents that name a well the question names (B-C11, E18); `dates:<retriever>` only the pages of the report dates it names (E27) |
 | `scoring.py` | The prototype's value-matching and answer rules, so results compare with E10, with one difference: a whole number must match exactly, and only a number with decimals may be 0.5% off (B-F85). `normalize` puts dates and numbers in one form after the call |
@@ -171,7 +174,9 @@ Point at an open-weight model and measure it with one command. What to run when 
 python -m graphrag.bench check qwen3-8b.local                    # a few calls: is the model usable here?
 python -m graphrag.bench run qwen3-8b.local --suite quick        # the prototype's 31 questions, the setup check
 python -m graphrag.bench run qwen3-8b.local --suite full --k1 data/interim/k1/demo-v2
-python -m graphrag.bench compare bench_qwen3-8b.local_full bench_qwen3-8b.openrouter_full
+python -m graphrag.bench compare bench_qwen3-8b.local_full bench_qwen3-8b.openrouter_full --stats
+python -m graphrag.bench gate
+python -m graphrag.bench report
 python scripts/experiment_record.py E33 bench_qwen3-8b.local_full --title "..."   # a draft record, prose left blank
 ```
 

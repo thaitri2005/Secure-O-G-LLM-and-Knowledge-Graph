@@ -28,7 +28,7 @@ Entries keep their numbers for good. A later entry that replaces an earlier one 
 | Compute | None of our own. Rented, on public data only; a request for 5 million VND for three months is drafted. A machine without a GPU runs the baseline model at about two minutes a lookup | B-D42, B-D47, B-F71 |
 | Trying a model | A profile names a model on an address; `python -m graphrag.bench` checks it, runs the measurement suite and compares runs | B-D48, B-C60 |
 | Questions | All simulated except the prototype's 31; none is expert-reviewed | B-D22 |
-| Next | An expert's question set through both paths ([how it comes in](../../EXPERT_PILOT.md), [commands](next-runs.md)); an expert's reading of ten answers about causes. Ours meanwhile, in the reasoning lane: a reason given as a purpose, and asking back when the model picks a code | B-D51, B-C70, B-F80 |
+| Next | CPU-only now: Track B acceptance gates, statistical intervals and `B0→B5` ablation, calibrated LLM-as-a-Judge, selection rationale, plug-and-play bench variants, and RBAC consumer filter (D-70 to D-73). With experts/GPU: an expert's question set through both paths ([how it comes in](../../EXPERT_PILOT.md), [commands](next-runs.md)) and an expert's reading of ten answers about causes | B-D51, B-C70, B-F80, B-F87 |
 
 ## Contents
 
@@ -1099,3 +1099,23 @@ Tri asked for the whole project to be gone over before people are put in front o
 - **The plan is version 3.4 and the specification 3.9.** The specification's D-64 now names an expert's set as the test, not the pooled run.
 - **Every relative link in every tracked document was checked.** Seven do not resolve: one is a template example, six point to the four benchmark files of Track A that are not in the repository (plan task D6).
 - No code changed.
+
+**B-F87 (finding; three faults left open in the reasoning lane and the bench, closed with no model call).** Tri asked on 9 December for the project to be read for what could be improved first. Tests ran green (311 engine tests, 114 backend, 18 cross-track); these three were the open items the log itself named.
+
+| Fault | Fix | Effect |
+|---|---|---|
+| A question about non-productive time in general got the model's invented code (`KICK`), which picked one incident where six fit and the user should be asked (B-F72, r09) | In `coordinator.frame_question`, a cause question that speaks of non-productive time and does not write the code drops the model's code, as `_check_plan` already did for totals | Pinned by a test on three questions: general (dropped), "wait on equipment" (`WOE` kept), the code written in the question (kept). One existing test that expected the invented `KICK` kept now expects it dropped |
+| A reason the report gives as a purpose ("to stop flow") was not a stated cause (B-F74, B-F80) | `reasoning.GIVES_A_REASON` also reads "to stop / prevent / control / fix / repair / clear / free / kill / avoid / replace / resolve" | The recorded probes score as before: first 7/10 with 4 unsupported, second 6/10 with 4. s04 is not recovered because the recorded reply never quoted the purpose as a stated cause; it needs a new run, on a GPU or a hosted model, to show the effect |
+| A resumed bench run did not notice a server restarted with another context size or thinking setting (B-F78, left open) | `bench._served` adds the context size and the chat-template settings to the run's identity and the cache tag | A run named for old settings is refused, and its cached calls are not reused. Bench records written before this carry the old identity: resume them with a new `--name` |
+
+- No recorded result changes. Tests: 3 new in `test_graphrag_reasoning.py`, 2 in `test_graphrag_bench.py`.
+- **Left for the three of us:** nothing reads Track A's access labels yet. The [RFC](../A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) waits for Tracks B and C; the supervisor asked on 25 November for answers to follow the asker's role. `platform/validate_k1.py` still checks version 0 only (Track C's to decide, Track A's acceptance record lists it).
+
+**B-C73 (design choice; Track B evaluation rigor, acceptance gates, calibrated judge, selection rationale, plug-and-play variants, and RBAC consumer filter, 9 December 2026).** Built on CPU with zero GPU or paid API calls, answering D-70 to D-73 from the 25 November meeting:
+
+- **Statistical rigor & ablation (`graphrag/eval_stats.py`, `bench report`, `bench compare --stats`):** 95% Wilson score CIs, deterministic bootstrap CIs, paired McNemar's test, automated error taxonomy (`retrieval_miss`, `routing_miss`, `abstention`, `wrong_value`, `unsupported_claim`), `B0→B5` progressive ablation from `graphrag/results/`, and scale reliability projection (1k / 10k / 100k queries).
+- **Acceptance criteria & gates (`docs/tracks/B-graphrag/ACCEPTANCE_CRITERIA.md`, `configs/benchmarks/track_b_gates_v1.json`, `bench gate`):** 10 machine-checked gates (6 blocking, 4 advisory) with 1:1 doc/JSON parity tested in `tests/test_track_b_acceptance_gates.py`.
+- **Calibrated LLM-as-a-Judge (`graphrag/judge.py`):** structured rubric (`JUDGE_SCHEMA`) with per-question checkpointing and Cohen's κ, sensitivity, specificity, and Rogan–Gladen bias-adjusted pass rate + 95% bootstrap CI (`tests/test_graphrag_judge.py`).
+- **Selection rationale & license audit (`docs/tracks/B-graphrag/SELECTION_RATIONALE.md`):** consolidated criteria matrices for LLMs (<= 8B), retrievers, GraphRAG architectures, English-first scope, and zero-AGPL runtime audit.
+- **Plug-and-play research variants (`configs/graphrag/variants/`, `docs/RESEARCH_BENCHMARKING_GUIDE.md`, `bench run --variant`):** swappable model/pipeline configs for A/B experiments.
+- **RBAC consumer filter (`graphrag/rbac.py`, `Engine.for_role()`, `coordinator.answer(..., role=...)`, `backend/app.py`, `backend/service.py`):** fail-closed `AccessPolicy.from_sidecars()` verification, pre-ranking filtering across chunks/facts/events, `X-User-Role` HTTP enforcement on all read & admin routes, and zero-leakage adversarial tests (`tests/test_graphrag_rbac.py`). Fixed `BM25._stats` division-by-zero when a role has zero allowed chunks.

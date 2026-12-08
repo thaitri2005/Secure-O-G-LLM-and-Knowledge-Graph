@@ -117,7 +117,8 @@ class Service:
                 self.waiting -= 1
         return time.perf_counter() - started
 
-    def ask(self, question: str, mode: str = "allow_fallback", lane: str | None = None) -> dict:
+    def ask(self, question: str, mode: str = "allow_fallback", lane: str | None = None,
+            role: str | None = None) -> dict:
         """Answer one question and log it. A question that fails is logged too, with status `error`, so no question
         an expert typed is lost and the error rate can be counted; the error is raised again with `question_id` on
         it. A log that cannot be written never costs the asker the answer."""
@@ -130,7 +131,8 @@ class Service:
                 # Counted while this question holds the slot, so another question's cache hits are not its own.
                 cached_before = self._cached_calls()
                 began = self.clock()
-                row = coordinator.answer(q, self.engine, self.frame_client, self.answer_client, mode=mode, lane=lane)
+                row = coordinator.answer(q, self.engine, self.frame_client, self.answer_client, mode=mode, lane=lane,
+                                         role=role)
                 took = self.clock() - began
                 cached = self._cached_calls() - cached_before
             finally:
@@ -251,22 +253,28 @@ class Service:
         chunk = self.by_id.get(chunk_id)
         return chunk.doc_id if chunk else document_key(chunk_id)
 
-    def chunk(self, chunk_id: str) -> dict:
+    def chunk(self, chunk_id: str, role: str | None = None) -> dict:
         if chunk_id not in self.by_id:
+            raise NotFound(chunk_id)
+        if self.engine.access is not None and not self.engine.access.can_read_chunk(chunk_id, role):
             raise NotFound(chunk_id)
         return self.chunk_view(chunk_id)
 
-    def files(self) -> list[dict]:
+    def files(self, role: str | None = None) -> list[dict]:
+        scoped = self.engine.for_role(role)
         out = []
-        for report_type, chunks in (("end_of_well", self.engine.eow_chunks), ("daily", self.engine.daily_chunks)):
+        for report_type, chunks in (("end_of_well", scoped.eow_chunks), ("daily", scoped.daily_chunks)):
             counts = Counter(c.doc_id for c in chunks)
             pages = {doc: len({c.page for c in chunks if c.doc_id == doc}) for doc in counts}
             out += [{"file_id": doc, "report_type": report_type, "pages": pages[doc], "chunks": counts[doc]}
                     for doc in sorted(counts)]
         return out
 
-    def page(self, file_id: str, page: int) -> dict:
-        chunks = [c for c in self.engine.eow_chunks + self.engine.daily_chunks if c.doc_id == file_id and c.page == page]
+    def page(self, file_id: str, page: int, role: str | None = None) -> dict:
+        if self.engine.access is not None and self.engine.access.page_roles and not self.engine.access.can_read_page(file_id, page, role):
+            raise NotFound(f"{file_id} page {page}")
+        scoped = self.engine.for_role(role)
+        chunks = [c for c in scoped.eow_chunks + scoped.daily_chunks if c.doc_id == file_id and c.page == page]
         if not chunks:
             raise NotFound(f"{file_id} page {page}")
         image = f"/v1/files/{quote(file_id, safe='')}/pages/{page}/image" if self._image_path(file_id, page) else None
@@ -284,7 +292,9 @@ class Service:
                 return path
         return None
 
-    def page_image(self, file_id: str, page: int) -> Path:
+    def page_image(self, file_id: str, page: int, role: str | None = None) -> Path:
+        if self.engine.access is not None and not self.engine.access.can_read_page(file_id, page, role):
+            raise NotFound(f"{file_id} page {page} image")
         path = self._image_path(file_id, page)
         if path is None:
             raise NotFound(f"{file_id} page {page} image")
@@ -299,42 +309,46 @@ class Service:
                 "qualifier": fact["qualifier"], "context": fact.get("context") or None,
                 "source": "table_mapping" if fact.get("source") else "llm", "chunk_id": fact["chunk"]}
 
-    def _facts_of(self, well: str) -> list[dict]:
-        facts = [f for f in self.engine.facts if well in well_names(str(f.get("well") or ""))]
+    def _facts_of(self, well: str, role: str | None = None) -> list[dict]:
+        scoped = self.engine.for_role(role)
+        facts = [f for f in scoped.facts if well in well_names(str(f.get("well") or ""))]
         # Well-level facts before per-depth readings, then by name: the order of the fact sheet.
         return sorted(facts, key=lambda f: (bool(f.get("context")), f["property"], json.dumps(f.get("context"), sort_keys=True)))
 
-    def _days_of(self, well: str) -> list[str]:
-        return sorted({e.date for e in self._events_of(well)})
+    def _days_of(self, well: str, role: str | None = None) -> list[str]:
+        return sorted({e.date for e in self._events_of(well, role=role)})
 
-    def _events_of(self, well: str) -> list:
+    def _events_of(self, well: str, role: str | None = None) -> list:
         # The event graph is one well's today (graphrag.events.WELL); `Engine.wells` includes it when events exist.
         from graphrag.events import WELL
-        return self.engine.events if well == WELL else []
+        scoped = self.engine.for_role(role)
+        return scoped.events if well == WELL else []
 
-    def wells(self) -> list[dict]:
-        return [{"well_id": w, "facts": len(self._facts_of(w)), "report_days": len(self._days_of(w))}
-                for w in sorted(self.engine.wells)]
+    def wells(self, role: str | None = None) -> list[dict]:
+        scoped = self.engine.for_role(role)
+        return [{"well_id": w, "facts": len(self._facts_of(w, role=role)), "report_days": len(self._days_of(w, role=role))}
+                for w in sorted(scoped.wells)]
 
     def well_fact(self, fact: dict) -> dict:
         chunk = self.by_id.get(fact["chunk"])
         return dict(self.fact_view(fact), file_id=self.file_of(fact["chunk"]), page=chunk.page if chunk else None)
 
-    def well(self, well_id: str) -> dict:
+    def well(self, well_id: str, role: str | None = None) -> dict:
         """What a page about one well shows: its facts in groups, its documents, its report days and totals. Computed
         in code from the engine; no model call."""
-        if well_id not in self.engine.wells:
+        scoped = self.engine.for_role(role)
+        if well_id not in scoped.wells:
             raise NotFound(well_id)
-        facts = self._facts_of(well_id)
-        events = self._events_of(well_id)
+        facts = self._facts_of(well_id, role=role)
+        events = self._events_of(well_id, role=role)
         # The well's reports: those its facts cite, those named after it, and the daily reports its events cite.
         documents = {self.file_of(f["chunk"]): None for f in facts}
-        documents |= {c.doc_id: None for c in self.engine.eow_chunks + self.engine.daily_chunks
+        documents |= {c.doc_id: None for c in scoped.eow_chunks + scoped.daily_chunks
                       if well_id in well_names(c.doc_id.replace("_", " "))}
         documents |= {(c.doc_id if (c := self.by_id.get(cid)) else document_key(cid)): "daily"
                       for e in events for cid in e.chunks}
         return {"well_id": well_id, "facts": self._grouped([self.well_fact(f) for f in facts]),
-                "documents": self._documents(documents), **self._days(events)}
+                "documents": self._documents(documents, role=role), **self._days(events)}
 
     @staticmethod
     def _grouped(facts: list[dict]) -> dict:
@@ -360,10 +374,10 @@ class Service:
                 "readings": [{"property": name, "facts": sorted(found, key=lambda f: depth(f["context"]["depth_ft"]))}
                              for name, found in sorted(readings.items())]}
 
-    def _documents(self, file_ids: dict[str, str | None]) -> list[dict]:
+    def _documents(self, file_ids: dict[str, str | None], role: str | None = None) -> list[dict]:
         """File ID -> report type when known from where it was cited; a report this machine does not hold is listed
         with no pages."""
-        held = {f["file_id"]: f for f in self.files()}
+        held = {f["file_id"]: f for f in self.files(role=role)}
         out = [held.get(file_id) or {"file_id": file_id, "report_type": report_type, "pages": 0, "chunks": 0}
                for file_id, report_type in file_ids.items()]
         rank = {"end_of_well": 0, "daily": 1, None: 2}
@@ -389,11 +403,13 @@ class Service:
                            "npt_hours": round(sum(by_code.values()), 2),
                            "npt_hours_by_code": {code: round(hours, 2) for code, hours in by_code.most_common()}}}
 
-    def events(self, well_id: str, date_from: str | None = None, date_to: str | None = None) -> list[dict]:
-        if well_id not in self.engine.wells:
+    def events(self, well_id: str, date_from: str | None = None, date_to: str | None = None,
+               role: str | None = None) -> list[dict]:
+        scoped = self.engine.for_role(role)
+        if well_id not in scoped.wells:
             raise NotFound(well_id)
         from dataclasses import asdict
-        return [asdict(e) for e in self._events_of(well_id)
+        return [asdict(e) for e in self._events_of(well_id, role=role)
                 if (not date_from or e.date >= date_from) and (not date_to or e.date <= date_to)]
 
     # ---- health ------------------------------------------------------------------------------------------------

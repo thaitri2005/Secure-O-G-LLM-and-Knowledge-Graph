@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Literal
 
 import httpx
-from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Query
+from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Query, Request
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -41,7 +41,8 @@ class Problem(HTTPException):
         self.code, self.question_id = code, question_id
 
 
-CODES = {400: "bad_request", 404: "not_found", 405: "method_not_allowed", 422: "invalid_request", 503: "unavailable"}
+CODES = {400: "bad_request", 403: "forbidden", 404: "not_found", 405: "method_not_allowed", 422: "invalid_request", 503: "unavailable"}
+ADMIN_ROLES = frozenset({"operations_manager", "executive", "admin"})
 QUESTION_LOG = ROOT / "data/interim/backend/questions.jsonl"
 # The frontend's development server; the deployed frontend is served from the same origin behind the proxy.
 DEV_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -71,7 +72,7 @@ def create_app(service: Service | None = None) -> FastAPI:
                   description="Ask a question about the loaded drilling reports and see the answer, the lanes that "
                               "gave its evidence, its citations and how it was reached. Specification §7.5.")
     app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("BACKEND_CORS_ORIGINS", ",".join(DEV_ORIGINS)).split(","),
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-User-Role"])
     # An answer with its evidence is tens of kilobytes of JSON; compressed it is a fifth of that.
     app.add_middleware(GZipMiddleware, minimum_size=2048)
 
@@ -135,12 +136,19 @@ def create_app(service: Service | None = None) -> FastAPI:
         except NotFound as missing:
             raise HTTPException(404, f"not found: {missing}") from None
 
+    def _role(request: Request) -> str | None:
+        return (request.headers.get("X-User-Role") or "").strip() or None
+
+    def _require_admin(request: Request) -> None:
+        if current().engine.access is not None and _role(request) not in ADMIN_ROLES:
+            raise Problem(403, "forbidden", "admin access requires an authorized role")
+
     @app.post("/v1/questions", response_model=schemas.AnswerOut, summary="Ask a question",
               responses={503: {"model": schemas.ProblemOut, "description": "`busy`: too many questions are waiting; "
                                "`model_unavailable`; `store_unavailable`. The question is logged with status `error`."}})
-    def ask(body: schemas.QuestionIn):
+    def ask(body: schemas.QuestionIn, request: Request):
         try:
-            return current().ask(body.question.strip(), body.mode, body.lane)
+            return current().ask(body.question.strip(), body.mode, body.lane, role=_role(request))
         except Busy as busy:
             raise Problem(503, "busy", f"other questions are being answered ({busy}); try again in a moment",
                           busy.question_id, busy.retry_after) from None
@@ -160,34 +168,35 @@ def create_app(service: Service | None = None) -> FastAPI:
 
     # Chunk and file IDs contain "#" (K1 version 0) or ":" (version 1); a client percent-encodes them in the path.
     @app.get("/v1/chunks/{chunk_id:path}", response_model=schemas.ChunkOut, summary="One chunk")
-    def chunk(chunk_id: str):
-        return found(lambda: current().chunk(chunk_id))
+    def chunk(chunk_id: str, request: Request):
+        return found(lambda: current().chunk(chunk_id, role=_role(request)))
 
     @app.get("/v1/files", response_model=list[schemas.FileOut], summary="The loaded reports")
-    def files():
-        return current().files()
+    def files(request: Request):
+        return current().files(role=_role(request))
 
     @app.get("/v1/files/{file_id}/pages/{page}", response_model=schemas.PageOut, summary="One page of a report, as its chunks")
-    def page(file_id: str, page: int):
-        return found(lambda: current().page(file_id, page))
+    def page(file_id: str, page: int, request: Request):
+        return found(lambda: current().page(file_id, page, role=_role(request)))
 
     @app.get("/v1/files/{file_id}/pages/{page}/image", response_class=FileResponse, summary="One page of a report, as an image",
              responses={200: {"content": {"image/png": {}}}})
-    def page_image(file_id: str, page: int = PathParam(ge=1)):
-        return FileResponse(found(lambda: current().page_image(file_id, page)), media_type="image/png")
+    def page_image(file_id: str, request: Request, page: int = PathParam(ge=1)):
+        return FileResponse(found(lambda: current().page_image(file_id, page, role=_role(request))), media_type="image/png")
 
     @app.get("/v1/wells", response_model=list[schemas.WellSummary], summary="The wells")
-    def wells():
-        return current().wells()
+    def wells(request: Request):
+        return current().wells(role=_role(request))
 
     @app.get("/v1/wells/{well_id}", response_model=schemas.WellOut,
              summary="One well's facts in groups, its documents, report days and totals")
-    def well(well_id: str):
-        return found(lambda: current().well(well_id))
+    def well(well_id: str, request: Request):
+        return found(lambda: current().well(well_id, role=_role(request)))
 
     @app.get("/v1/wells/{well_id}/events", response_model=list[schemas.EventOut], summary="A well's events between two dates")
-    def events(well_id: str, date_from: date | None = Query(None), date_to: date | None = Query(None)):
-        return found(lambda: current().events(well_id, date_from and date_from.isoformat(), date_to and date_to.isoformat()))
+    def events(well_id: str, request: Request, date_from: date | None = Query(None), date_to: date | None = Query(None)):
+        return found(lambda: current().events(well_id, date_from and date_from.isoformat(), date_to and date_to.isoformat(),
+                                              role=_role(request)))
 
     @app.get("/v1/health", response_model=schemas.Health, summary="What is loaded and which models serve")
     def health():
@@ -221,21 +230,24 @@ def create_app(service: Service | None = None) -> FastAPI:
 
     @app.get("/v1/admin/questions", response_model=schemas.QuestionPage, tags=["admin"],
              summary="Logged questions, newest first, with their feedback", description=ADMIN)
-    def logged_questions(chosen: Filters = Depends(filters), limit: int = Query(50, ge=1, le=200),
+    def logged_questions(request: Request, chosen: Filters = Depends(filters), limit: int = Query(50, ge=1, le=200),
                          offset: int = Query(0, ge=0, le=1_000_000)):
+        _require_admin(request)
         return current().logged_questions(chosen, limit, offset)
 
     @app.get("/v1/admin/questions/counts", response_model=schemas.QuestionCounts, tags=["admin"],
              summary="Logged questions counted by kind, status and verdict", description=ADMIN)
-    def question_counts(chosen: Filters = Depends(filters)):
+    def question_counts(request: Request, chosen: Filters = Depends(filters)):
+        _require_admin(request)
         return current().question_counts(chosen)
 
     @app.get("/v1/admin/questions/export", response_model=schemas.QuestionSetFile, tags=["admin"],
              summary="Selected questions as a question file for graphrag.coordinator, gold left empty",
              description=f"{ADMIN} Selects by `ids` or by the filters; every matching question, oldest first.")
-    def export_questions(chosen: Filters = Depends(filters),
+    def export_questions(request: Request, chosen: Filters = Depends(filters),
                          expected_lane: Literal["end_of_well", "daily", "events", "reasoning"] | None = Query(
                              None, description="Written into the file only when given")):
+        _require_admin(request)
         body = current().export_questions(chosen, expected_lane)
         # Returned as it is: a null expected_lane must be absent from the file, not null (graphrag.coordinator).
         return JSONResponse(body, headers={
@@ -243,7 +255,8 @@ def create_app(service: Service | None = None) -> FastAPI:
 
     @app.get("/v1/admin/questions/{question_id}", response_model=schemas.LoggedQuestionDetail, tags=["admin"],
              summary="One logged question with its full stored record", description=ADMIN)
-    def logged_question(question_id: str):
+    def logged_question(question_id: str, request: Request):
+        _require_admin(request)
         return found(lambda: current().logged_question(question_id))
 
     return app

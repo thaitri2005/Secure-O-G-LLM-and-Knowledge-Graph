@@ -341,11 +341,22 @@ class CoordinatorReasoningTests(unittest.TestCase):
         invented = flat(date="2016-08-21", depth_ft=176, npt_code="KICK", keywords=["kick", "weather"])
         frame_out, _ = coordinator.frame_question("What caused the non-productive time on AK-3 in bad weather?",
                                                   self.engine, ScriptedClient(invented, None))
-        self.assertEqual(frame_out["problem"], {"date": "", "depth_ft": 0, "npt_code": "KICK", "keywords": ["weather"]})
+        self.assertEqual(frame_out["problem"], {"date": "", "depth_ft": 0, "npt_code": "", "keywords": ["weather"]})
         said = flat(date="", depth_ft=1725, keywords=["circulating"])
         frame_out, _ = coordinator.frame_question("Why was AK-3 circulating at 1,725 ft on 3 September 2016?",
                                                   self.engine, ScriptedClient(said, None))
         self.assertEqual((frame_out["problem"]["date"], frame_out["problem"]["depth_ft"]), ("2016-09-03", 1725))
+
+    def test_a_code_the_question_does_not_write_is_dropped_when_it_asks_about_non_productive_time_in_general(self):
+        def problem_of(question, code):
+            frame_out, _ = coordinator.frame_question(question, self.engine,
+                                                      ScriptedClient(flat(npt_code=code), None))
+            return frame_out["problem"]["npt_code"]
+        self.assertEqual(problem_of("What caused the non-productive time on AK-3?", "KICK"), "")
+        self.assertEqual(problem_of("Why did AK-3 wait on equipment?", "WOE"), "WOE")
+        self.assertEqual(problem_of("What caused the KICK non-productive time on AK-3?", "KICK"), "KICK")
+        found = reasoning.find_problems({"problem": dict(reasoning.EMPTY_PROBLEM)}, self.engine.events)
+        self.assertGreater(len(found), 1)  # no code and nothing else: every incident, so the user is asked which
 
     def test_framing_request_names_the_kind_and_the_non_productive_codes(self):
         system = coordinator.frame_system(self.engine)
@@ -383,6 +394,20 @@ ASK_QUESTION = {"id": "r02", "kind": "cause", "question": "Why did AK-3 wait on 
 def only_the_stated_cause(messages):
     reply = two_part_answer(messages)
     return dict(reply, stated=reply["stated"][:1])
+
+
+class PurposeClauseTests(unittest.TestCase):
+    def stated(self, text, quote):
+        item = {"cause": "x", "citations": [{"evidence": "E1", "chunk": "c", "how": "model", "quote": quote}]}
+        return reasoning.stated_as_a_cause(item, {"E1": text})
+
+    def test_a_purpose_is_a_reason_the_report_gives(self):
+        self.assertTrue(self.stated("Cemented a second time to stop flow. Rigged down.", "Cemented a second time to stop flow"))
+        self.assertTrue(self.stated("Pumped cement in order to control the well | Waited", "in order to control the well"))
+
+    def test_a_clause_with_no_reason_is_still_no_reason(self):
+        self.assertFalse(self.stated("Cemented a second time. Rigged down to move.", "Cemented a second time"))
+        self.assertFalse(self.stated("Tripped out of the hole and laid down pipe.", "laid down pipe"))
 
 
 class ScoringTests(unittest.TestCase):

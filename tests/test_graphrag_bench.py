@@ -354,6 +354,36 @@ class RunTests(Sandbox):
         self.quiet(bench.run, spec, "quick", name="b")
         self.assertEqual(server.chat_calls, 62)
 
+    def test_context_size_and_thinking_setting_join_the_identity(self):
+        base = {"model_path": "/m/Qwen3-8B-Q4_K_M.gguf", "build_info": "b12015"}
+        tag = lambda **p: bench._served({"props": {**base, **p}})
+        self.assertEqual(tag(), "Qwen3-8B-Q4_K_M.gguf@b12015")
+        self.assertNotEqual(tag(n_ctx=8192), tag(n_ctx=32768))
+        off, on = {"enable_thinking": False}, {"enable_thinking": True}
+        self.assertNotEqual(tag(chat_template_kwargs=off), tag(chat_template_kwargs=on))
+        self.assertEqual(tag(chat_template_kwargs={"a": 1, "b": 2}), tag(chat_template_kwargs={"b": 2, "a": 1}))
+
+    def test_a_run_is_not_resumed_on_a_server_restarted_with_another_context(self):
+        props = {"model_path": "/m/Qwen3-8B-Q4_K_M.gguf", "build_info": "b12015",
+                 "default_generation_settings": {"n_ctx": 8192}}
+        server = self.server(props=props)
+        spec = self.profile("filed", server.url, file="Qwen3-8B-Q4_K_M.gguf")
+        self.quiet(bench.run, spec, "quick", name="t")
+        calls = server.chat_calls
+        server.props["default_generation_settings"] = {"n_ctx": 32768}
+        with self.assertRaises(SystemExit) as caught:
+            self.quiet(bench.run, spec, "quick", name="t")
+        self.assertIn("served", str(caught.exception))
+        self.assertEqual(server.chat_calls, calls)
+
+    def test_variant_config_loads_and_runs_against_stub(self):
+        v = bench.load_variant("baseline_bm25")
+        self.assertEqual(v["name"], "baseline_bm25")
+        server = self.server()
+        spec = self.profile("good", server.url)
+        manifest = self.quiet(bench.run, spec, name="vtest", variant="baseline_bm25")
+        self.assertEqual([s["status"] for s in manifest["steps"]], ["done"])
+
     def test_a_profile_that_serves_no_answer_role_is_refused(self):
         with self.assertRaises(SystemExit):
             bench.run(self.profile("extractor", "http://127.0.0.1:9/v1", roles=["extract"]))
