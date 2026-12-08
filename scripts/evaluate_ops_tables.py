@@ -27,7 +27,8 @@ only the files it lists are compared). An unusable freeze file is a clear error 
 Document-level scan (forced mode: every page of the PDFs is read by the recogniser and the reader, whatever the document
 type; aggregate counts per family; no table is merged, so ``read_ok`` is not "validated"):
     python scripts/evaluate_ops_tables.py --documents [PDF ...] --out data/interim/ops-rebuild-r2/documents-scan.json
-It needs pypdfium2 text layers and PYTHONPATH=src; the Round 1 code snapshot is used to compare page by page.
+It needs pypdfium2 text layers and PYTHONPATH=src. Supply --round1-snapshot or TRACK_A_OPS_ROUND1_SNAPSHOT
+to enable page-by-page comparison against the Round 1 ops_tables.py.
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ import collections
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -58,7 +60,6 @@ SOURCE_GLOBS = ("src/**/*.py", "configs/**/*.json", "schemas/*.json", "scripts/e
                 "scripts/regress_ops_tables.py", "scripts/export_k1_ops_rebuild.py", "docs/components/corpus-ingestion.md",
                 "tests/test_ops_tables.py", "tests/ops_fixtures.py", "tests/test_ops_config.py",
                 "tests/test_table_recognition.py", "tests/test_ops_real_pdfs.py")
-ROUND_ONE_SNAPSHOT = ROOT / ".track-a-private/evidence/A-107-ops-tables/round1-code-snapshot/src/graph_builder/corpus/ops_tables.py"
 SPLIT_LABEL = "regression on data already seen (non-independent)"
 # Document families for the document-level scan, by file name keyword (first match wins); the file list is printed
 # with the result, so nothing depends on a count written here.
@@ -519,12 +520,14 @@ def scan_documents(paths: list[Path], rule: dict, round_one=None, gate_only: boo
             "documents": documents}
 
 
-def load_round_one_module():
-    """The Round 1 ops_tables.py from the read-only code snapshot, to compare page by page; None when it is missing."""
+def load_round_one_module(snapshot: Path | None = None):
+    """Load the supplied Round 1 module for page-by-page comparison."""
     import importlib.util
-    if not ROUND_ONE_SNAPSHOT.is_file():
+    if snapshot is None:
         return None
-    spec = importlib.util.spec_from_file_location("graph_builder.corpus.ops_tables_r1", ROUND_ONE_SNAPSHOT)
+    if not snapshot.is_file():
+        raise SystemExit(f"Round 1 snapshot file not found: {snapshot}")
+    spec = importlib.util.spec_from_file_location("graph_builder.corpus.ops_tables_r1", snapshot)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -645,14 +648,19 @@ def document_scan_command(args) -> int:
         paths, left_out = list(args.documents), []
     else:
         paths, left_out = documents_to_scan(args.raw)
-    scan = scan_documents(paths, rule, load_round_one_module(), args.gate_only, args.details)
+    round_one = load_round_one_module(args.round1_snapshot)
+    if round_one is None:
+        print("Round 1 comparison skipped. Set --round1-snapshot or TRACK_A_OPS_ROUND1_SNAPSHOT.")
+    scan = scan_documents(paths, rule, round_one, args.gate_only, args.details)
+    scan["round_one_compared"] = round_one is not None
     scan.update(files_left_out=left_out, files_scanned=[path.name for path in paths], data_label=SPLIT_LABEL if args.new_round else None)
     out = args.out or ROOT / "data/interim/ops-rebuild-r2/documents-scan.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scan, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     for family, counts in scan["families"].items():
+        differences = f", differing from Round 1 {counts.get('pages_differing_from_round_one', 0)}" if round_one else ""
         print(f"[scan] {family}: pages {counts.get('pages_scanned', 0)}, accepted titles {counts.get('titles_accepted', 0)}, "
-              f"gate misses {counts.get('gate_miss_pages', 0)}, differing from Round 1 {counts.get('pages_differing_from_round_one', 0)}")
+              f"gate misses {counts.get('gate_miss_pages', 0)}{differences}")
     print(f"written {out}")
     return 0
 
@@ -680,6 +688,8 @@ def main(argv: list[str] | None = None) -> int:
                         "development attachments and copies), in forced mode; no release is evaluated")
     parser.add_argument("--gate-only", action="store_true", help="scan: read only pages whose text has the title (fast; no gate-miss count)")
     parser.add_argument("--details", action="store_true", help="scan: also list the pages that differ from Round 1")
+    parser.add_argument("--round1-snapshot", type=Path, default=os.environ.get("TRACK_A_OPS_ROUND1_SNAPSHOT") or None,
+                        help="optional Round 1 ops_tables.py (default: TRACK_A_OPS_ROUND1_SNAPSHOT)")
     args = parser.parse_args(argv)
     LOCK, FREEZE = args.lock or LOCK, args.freeze or FREEZE
     if args.write_freeze:

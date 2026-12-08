@@ -180,6 +180,23 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(cases["x-gone"]["reason"], "NOT_EVALUATED: reference_file_absent")
         self.assertEqual(report["releases"][0]["package_status"], "PACKAGE_INVALID")  # synthetic: still evaluated
 
+    def test_shared_profile_keeps_release_cases_and_coverage_separate(self):
+        source = self.fx.release1 / "manifest.json"
+        (self.fx.release2 / source.name).write_bytes(source.read_bytes())
+        caveats = {"rows": [{"file_id": "fa", "caveats": [{"tag": "unclaimed_source_grid",
+                    "evidence": {"page": 3, "bbox": [0, 0, 100, 50]}}]}]}
+        with mock.patch.object(eval_gold, "load_caveats", return_value=(caveats, "VERIFIED")):
+            code, report, _ = self.fx.run()
+        self.assertEqual(code, 0)
+        first, second = report["releases"]
+        self.assertEqual(first["identity"], second["identity"])
+        self.assertNotEqual(first["report_key"], second["report_key"])
+        self.assertEqual(set(report["completeness"]), {first["report_key"], second["report_key"]})
+        cases = self.by_id(report)
+        self.assertEqual(cases["c-second"]["release"], second["report_key"])
+        self.assertFalse(cases["c-second"]["flagged_review"])
+        self.assertTrue(cases["c-missing"]["flagged_review"])
+
     def test_zero_to_eight_and_other_scores(self):
         _, report, _ = self.fx.run()
         cases = self.by_id(report)

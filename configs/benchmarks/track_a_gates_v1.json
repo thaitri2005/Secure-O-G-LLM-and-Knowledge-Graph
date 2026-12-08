@@ -9,7 +9,7 @@
     {"id": "a3-silent-empty-pages", "metric": "completeness.silent_empty_pages", "threshold": 0, "comparator": "==", "blocking": true,
      "basis": "measured: baseline 5 without a QA ledger; TC-07 target 0", "note": "pages without any chunk that still have >= min_page_words text-layer words and no QA-ledger explanation"},
     {"id": "a4-gold-silent-record-drop", "metric": "completeness.gold_record_drops.silent_cases", "threshold": 0, "comparator": "==", "blocking": true,
-     "basis": "measured: baseline 1 case (54 rows) on silver gold", "note": "not exported by gate_metrics v1; read report.json completeness.<identity>.gold_record_drops"},
+     "basis": "measured: baseline 1 case (54 rows) on silver gold", "note": "verified source-grid caveats and K1 review flags count toward surfaced drops"},
     {"id": "b-native-numeric", "metric": "agg.demo_release.native_table.numeric_exact", "threshold": 1.0, "comparator": ">=", "blocking": true,
      "basis": "measured: baseline 9/9 (silver, design_set); no regression"},
     {"id": "b-native-dim", "metric": "agg.demo_release.native_table.dim_exact", "threshold": 0.6666, "comparator": ">=", "blocking": true,
@@ -63,6 +63,6 @@
     {"id": "e3-ocr-origin-review", "metric": "uncertainty.e3_ocr_origin_review", "threshold": 1.0, "comparator": ">=", "blocking": false,
      "basis": "no basis for a threshold; the brief asks quality=review for low-confidence OCR; baseline 5/190", "note": "K1 v1 has no OCR engine confidence; the routing channel in v1 is the caveat sidecar (e1)"},
     {"id": "e4-triage-human-recall", "metric": "triage.human_verified.recall", "threshold": 0.5, "comparator": ">=", "blocking": false,
-     "basis": "PROPOSED; 0 human_verified cases today (owner decision R3-6), so NOT MEASURED"}
+     "basis": "PROPOSED; recall of review flags on defective human_verified cases (owner decision R3-6)"}
   ]
 }

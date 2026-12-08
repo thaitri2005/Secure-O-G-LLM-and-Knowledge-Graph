@@ -17,7 +17,7 @@ OPTIONAL_KEYS = {"table_rules", "section_context", "form_blocks", "table_join", 
                  "document_context", "repair_numeric_cells", "numeric_cell_focus", "repair_native_column_alignment", "repair_scan_table_ink",
                  "recover_source_grids", "evidence_routing", "recover_complex_grids", "recover_scan_grids",
                  "recover_borderless_grids", "recover_broken_scan_grids", "recover_sparse_scan_rows",
-                 "template_profiles", "content_document_type"}
+                 "template_profiles", "content_document_type", "financial_summary_recovery", "upright_activity_recovery"}
 TEMPLATE_PROFILE_KEYS = {"enforce", "config"}
 TABLE_RULES = {"operations_summary", "casing", "hourly_operations", "mud_properties", "ruled_panels", "daily_log",
                "well_completion", "scan_fields"}
@@ -66,7 +66,7 @@ def validate_k1_config(config: Any) -> dict[str, Any]:
     if type(config.get("evidence_routing", False)) is not bool:
         raise ValueError("evidence_routing must be a boolean")
     for key in ("recover_complex_grids", "recover_scan_grids", "recover_borderless_grids", "recover_broken_scan_grids",
-                "recover_sparse_scan_rows"):
+                "recover_sparse_scan_rows", "financial_summary_recovery", "upright_activity_recovery"):
         if type(config.get(key, False)) is not bool:
             raise ValueError(f"{key} must be a boolean")
     validate_template_options(config)

@@ -17,6 +17,7 @@ from types import SimpleNamespace
 import unittest
 
 from graph_builder.corpus import eval_gold
+from test_repo_cleanliness import forbidden_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLD = ROOT / "configs/benchmarks/track_a_gold_v1.json"
@@ -72,7 +73,7 @@ class ManifestContractTests(unittest.TestCase):
 
     def test_data_gold_cases_are_silver(self):
         for case in self.cases:
-            if case["source"]["file"].startswith("data/gold/"):
+            if case["source"]["file"].startswith("data/gold/") and case["annotation_basis"] != "named_human_verification":
                 self.assertEqual(case["verification_status"], "silver_reference", case["case_id"])
 
     def test_annotation_caveat_is_verbatim(self):
@@ -95,8 +96,11 @@ class ManifestContractTests(unittest.TestCase):
                 record = next(r for r in document if r["id"] == case["source"]["entry"])
             else:  # page gold file: the file is the record
                 record = document
-            self.assertEqual(case["verification_caveat"], f"{record['annotator']} | reviewed: {record['reviewed']}",
-                             case["case_id"])
+            expected = f"{record['annotator']} | reviewed: {record['reviewed']}"
+            if case.get("verification_status") == "human_verified" and " | human_review: " in case["verification_caveat"]:
+                self.assertTrue(case["verification_caveat"].startswith(f"{expected} | human_review: "), case["case_id"])
+            else:
+                self.assertEqual(case["verification_caveat"], expected, case["case_id"])
             checked += 1
         self.assertGreater(checked, 0)
 
@@ -119,7 +123,7 @@ class ManifestContractTests(unittest.TestCase):
 
     def test_no_private_paths_and_external_refs_hold_no_values(self):
         for case in self.cases:
-            self.assertFalse(".track-a-private" in json.dumps(case), case["case_id"])
+            self.assertFalse(forbidden_matches(json.dumps(case)), case["case_id"])
             if "ground_truth_ref" in case:
                 self.assertNotIn("ground_truth", case)
 

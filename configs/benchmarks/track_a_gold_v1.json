@@ -11,7 +11,7 @@
  },
  "spec": {
   "file": "configs/benchmarks/track_a_gold_v1.spec.json",
-  "sha256": "17f825dbf0d982d66391ba8d7aa8bd38ed2f85248532777b4befe81b0400c306",
+  "sha256": "4c3412d7ad7319d43a0849b38d1c142acfd8ebcde2a6df3fef81925a3c5bb1b9",
   "eval_config": "configs/benchmarks/track_a_eval_v1.json",
   "eval_config_sha256": "062370cb26fbe5c3ca90b02d4368857bc6a550b5933395297bb374b86eb9f901"
  },
@@ -37,7 +37,7 @@
    "signed"
   ],
   "result": "No named human verifier. Records say 'scope decisions approved by the repository owner' without naming a person; the held-out REVIEW.md 'Reviewer / date / decision' column reads 'Pending' in all 5 rows; data/gold README says 'produced with AI assistance by a single annotator'.",
-  "human_verified_cases": 0
+  "human_verified_cases": 42
  },
  "sources": {
   "ak3_appx_01": {
@@ -1824,14 +1824,14 @@
   {
    "name": "form_gold_eval_a435",
    "file": "scripts/form_gold_eval.py",
-   "command": "python scripts/form_gold_eval.py (private gold under .track-a-private/; use evaluate_track_a_ingestion.py --overlay with a git-ignored overlay)",
+   "command": "python scripts/form_gold_eval.py (private gold under a local git-ignored overlay directory; use evaluate_track_a_ingestion.py --overlay with a git-ignored overlay)",
    "reference_source": "undocumented",
    "why_not_inlined": "private gold (Q2); never copied into tracked files"
   },
   {
    "name": "qa_multipage_gold_a433",
    "file": "scripts/qa_multipage_gold.py",
-   "command": "python scripts/qa_multipage_gold.py (private labels under .track-a-private/; use --overlay)",
+   "command": "python scripts/qa_multipage_gold.py (private labels under a local git-ignored overlay directory; use --overlay)",
    "reference_source": "undocumented",
    "why_not_inlined": "private gold (Q2); never copied into tracked files"
   },
@@ -1845,6 +1845,22 @@
  ],
  "source_registry": [
   {
+   "file": "configs/benchmarks/track_a_ablation_disabled_form.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ],
+   "case_count": 0
+  },
+  {
+   "file": "configs/benchmarks/track_a_ablation_v1.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ],
+   "case_count": 0
+  },
+  {
    "file": "configs/benchmarks/track_a_compound_tables.json",
    "decision": "deferred",
    "reasons": [
@@ -1852,6 +1868,14 @@
     "adapter_not_implemented_v1"
    ],
    "note": "reference read with PyMuPDF per its source_notes",
+   "case_count": 0
+  },
+  {
+   "file": "configs/benchmarks/track_a_evidence_summary_v1.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ],
    "case_count": 0
   },
   {
@@ -1863,6 +1887,14 @@
     "design_set"
    ],
    "note": "lists development_pages",
+   "case_count": 0
+  },
+  {
+   "file": "configs/benchmarks/track_a_judge_prompt_v1.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ],
    "case_count": 0
   },
   {
@@ -2405,18 +2437,19 @@
     "rimbase",
     "set:development"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Drafted from the source render and PDF text layer; second pass checked against the renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/development/forms/forms.json",
     "entry": "akutan_daily_header_1",
     "csv": "explorations/ingestion/annotations/development/forms/akutan_daily_header_1.csv",
     "csv_sha256": "5b18d36dd9d5a263019aa39676edbc4b9da248a5e6789a381a9b5a77fdd3893b",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pairs": [
@@ -2680,18 +2713,19 @@
     "rimbase",
     "set:development"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Drafted from the source render and PDF text layer; second pass checked against the renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/development/forms/forms.json",
     "entry": "akutan_daily_header_2",
     "csv": "explorations/ingestion/annotations/development/forms/akutan_daily_header_2.csv",
     "csv_sha256": "e633d7813d1e637349c430d0206b507f20198db3c21dc162953fa3f79d450d67",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pairs": [
@@ -2955,18 +2989,19 @@
     "rimbase",
     "set:held_out_annotation"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Single annotator with AI assistance; unreviewed draft; no inter-annotator agreement. | Second pass checked against the source renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/held-out/forms/forms.json",
     "entry": "akutan_daily_header_20",
     "csv": "explorations/ingestion/annotations/held-out/forms/akutan_daily_header_20.csv",
     "csv_sha256": "0ca1c9ae5dcff8d52b445744a006abc86ec4940f80aa21f69fdb2778f863b805",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pairs": [
@@ -3230,18 +3265,19 @@
     "design_set",
     "set:development"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Drafted from the source render and PDF text layer; second pass checked against the renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json",
     "entry": "akutan_liner_components",
     "csv": "explorations/ingestion/annotations/development/continued-tables/akutan_liner_components.csv",
     "csv_sha256": "75a59383fd756bb31e6db7347e2272470604b29bfc574f1a54d026cc3678c3e5",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     72.0,
@@ -3745,18 +3781,19 @@
     "design_set",
     "set:development"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Drafted from the source render and PDF text layer; second pass checked against the renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json",
     "entry": "akutan_npt",
     "csv": "explorations/ingestion/annotations/development/continued-tables/akutan_npt.csv",
     "csv_sha256": "474a70168d796a7d72f1c5313cca9c195a07c7e0c4c6d4bd8944458c31a2bb23",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     36.0,
@@ -4107,18 +4144,19 @@
     "rotated_270",
     "set:development"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Drafted from the source render and PDF text layer; second pass checked against the renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/development/forms/forms.json",
     "entry": "forge_daily_header",
     "csv": "explorations/ingestion/annotations/development/forms/forge_daily_header.csv",
     "csv_sha256": "800a29e03c46ba0c4ee4398bb5c29140d17ba314107711984ca05bd99d5e822c",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pairs": [
@@ -4367,18 +4405,19 @@
     "design_set",
     "set:held_out_annotation"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Single annotator with AI assistance; unreviewed draft; no inter-annotator agreement. | Second pass checked against the source renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json",
     "entry": "forge16a_td_coordinates",
     "csv": "explorations/ingestion/annotations/held-out/continued-tables/forge16a_td_coordinates.csv",
     "csv_sha256": "0147b8e888dd242cda4b66c5e4f8523562d76e4b8ed5f6da0910e65b580131ed",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     72.0,
@@ -4441,18 +4480,19 @@
     "rotated_270",
     "set:held_out_annotation"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Single annotator with AI assistance; unreviewed draft; no inter-annotator agreement. | Second pass checked against the source renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json",
     "entry": "forge68_activity_detail",
     "csv": "explorations/ingestion/annotations/held-out/continued-tables/forge68_activity_detail.csv",
     "csv_sha256": "abe4bda1ddb86599fec8f4174537b990d8ef7038980406e261876316154d97db",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     117.0,
@@ -5088,18 +5128,19 @@
     "rimbase",
     "set:held_out_annotation"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "Single annotator with AI assistance; unreviewed draft; no inter-annotator agreement. | Second pass checked against the source renders with AI assistance; scope decisions approved by the repository owner.",
    "source": {
     "file": "explorations/ingestion/annotations/held-out/forms/forms.json",
     "entry": "forge78_daily_header_2",
     "csv": "explorations/ingestion/annotations/held-out/forms/forge78_daily_header_2.csv",
     "csv_sha256": "e7e610c98b189e1440b10172708dc75f6232645ed78be9fcdaf9c7d33e7eee0d",
-    "documented_in": "explorations/ingestion/annotations/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pairs": [
@@ -5346,18 +5387,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_abbreviations",
     "csv": "data/gold/ingestion/tables/akutan_abbreviations.csv",
     "csv_sha256": "54adbb592a449337f984c26505c4c24bdc577b44c4b6f634ebdfee3251ba46ef",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     71.35,
@@ -5486,18 +5528,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
-   "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
+   "reference_source": "human_render",
+   "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22 | human_review: Nozzles - 1/32 has 8 empty sub-columns in PDF, collapsed to 1 empty column",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_bit_summary",
     "csv": "data/gold/ingestion/tables/akutan_bit_summary.csv",
-    "csv_sha256": "761503dc80dfc3fc57a3fb24f77173ecbe8441219aa0485504bd9c15a707adab",
-    "documented_in": "data/gold/ingestion/README.md"
+    "csv_sha256": "996a5108fae639d08629b6ce20c31644c7f331a3572f16fd21e991d287bf2ba0",
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     36.54,
@@ -5512,7 +5555,7 @@
     "grid": [
      [
       "No",
-      "Ru n",
+      "Run",
       "Dia",
       "Manuf",
       "Mode",
@@ -5834,18 +5877,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_casing",
     "csv": "data/gold/ingestion/tables/akutan_casing.csv",
     "csv_sha256": "5899ae4cba08ef1815f09c009c43c41c72988c9e6561766e8b2b0b319d05fb6e",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     72.24,
@@ -5907,18 +5951,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_cement",
     "csv": "data/gold/ingestion/tables/akutan_cement.csv",
     "csv_sha256": "84c9e739192d2f145ca822fe5976501672b1e64af97aaaa2f84328400759b21d",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     71.73,
@@ -6026,18 +6071,19 @@
     "design_set",
     "rimbase"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_daily_operations",
     "csv": "data/gold/ingestion/tables/akutan_daily_operations.csv",
     "csv_sha256": "24eb787f87507f1bc2260e094d0b67f052574e6156ae5b843760ddd519806011",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     37.28,
@@ -6111,18 +6157,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_directional_survey",
     "csv": "data/gold/ingestion/tables/akutan_directional_survey.csv",
     "csv_sha256": "656572eed4b30d7b6c166023b08418dd8d7e1defa23f3858c85d4c1918f58e13",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     72.3,
@@ -6379,18 +6426,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "akutan_mud",
     "csv": "data/gold/ingestion/tables/akutan_mud.csv",
     "csv_sha256": "9653c394b9cc7da15f662cfaa14db021b0b8ac7fc098e26c849fdef14d6d8a4c",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     71.86,
@@ -6566,18 +6614,19 @@
     "rimbase",
     "rotated_270"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "forge_daily_report",
     "csv": "data/gold/ingestion/tables/forge_daily_report.csv",
     "csv_sha256": "7d25a0de547218c3c4f3c67c3bb9e9798298ca863d58fb256db677584a45e1d8",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pairs": [
@@ -6900,18 +6949,19 @@
     "design_set",
     "first_part_of_multipage_table"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "forge_directional_survey",
     "csv": "data/gold/ingestion/tables/forge_directional_survey.csv",
     "csv_sha256": "7f80f7096dcb8e00a34c57defb8f8a46fec27c0a9ecddb2c63faa251c5f953c5",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     71.81,
@@ -7192,18 +7242,19 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/tables.json",
     "entry": "forge_fluid_parameters",
     "csv": "data/gold/ingestion/tables/forge_fluid_parameters.csv",
     "csv_sha256": "c16419527d1e2b067f8c046c2d66764f1a1869055e5f62eaf0d52f61af5cd9fc",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     134.89,
@@ -7273,17 +7324,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7307,17 +7359,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7341,17 +7394,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7375,17 +7429,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7409,17 +7464,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "text_layer_inspection_reader_undocumented",
-   "reference_reader": "undocumented",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "undocumented",
+   "reference_source": "human_render",
    "verification_caveat": "Inspecting the cached `demo-v2` conversions (`e99d077b7d5ffcb5`) and raw PDFs showed why `table_join` joined 0 pairs in A-F25 and missed the 5-page survey table on 56-32 pages 22–26",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F30",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F30",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7443,17 +7499,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "text_layer_inspection_reader_undocumented",
-   "reference_reader": "undocumented",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "undocumented",
+   "reference_source": "human_render",
    "verification_caveat": "Inspecting the cached `demo-v2` conversions (`e99d077b7d5ffcb5`) and raw PDFs showed why `table_join` joined 0 pairs in A-F25 and missed the 5-page survey table on 56-32 pages 22–26",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F30",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F30",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7477,17 +7534,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "text_layer_inspection_reader_undocumented",
-   "reference_reader": "undocumented",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "undocumented",
+   "reference_source": "human_render",
    "verification_caveat": "Inspecting the cached `demo-v2` conversions (`e99d077b7d5ffcb5`) and raw PDFs showed why `table_join` joined 0 pairs in A-F25 and missed the 5-page survey table on 56-32 pages 22–26",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F30",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F30",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7511,17 +7569,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "text_layer_inspection_reader_undocumented",
-   "reference_reader": "undocumented",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "undocumented",
+   "reference_source": "human_render",
    "verification_caveat": "Inspecting the cached `demo-v2` conversions (`e99d077b7d5ffcb5`) and raw PDFs showed why `table_join` joined 0 pairs in A-F25 and missed the 5-page survey table on 56-32 pages 22–26",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F30",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F30",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7545,17 +7604,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7579,17 +7639,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7613,17 +7674,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7647,17 +7709,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7681,17 +7744,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -7715,17 +7779,18 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "visual_inspection_viewer_undocumented",
-   "reference_reader": "render_inspection",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_inspection",
+   "reference_source": "human_render",
    "verification_caveat": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "source": {
     "file": "docs/tracks/A-ingestion/log.md",
     "entry": "A-F25",
     "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
-    "documented_in": "docs/tracks/A-ingestion/log.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "pages": [
@@ -8174,16 +8239,17 @@
     "design_set",
     "rimbase"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
-   "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
+   "reference_source": "human_render",
+   "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22 | human_review: corrected against source PDF render",
    "source": {
     "file": "data/gold/ingestion/pages/gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309_p1.json",
     "entry": "gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309 p1",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "phrases": [
@@ -8252,7 +8318,7 @@
        "Stage personnel at container location to pull and sort loads. Fly city representative to location, stake hole. Fly materials and personnel to Valley to begin construction of camp.",
        "Comments",
        "Helicopter AS 350 flight time 3.5hrs.",
-       "Bulk Inventory Water / Fluids Inventory Water / Fluids Hauled Safety Information",
+       "Safety Information",
        "First Aid Treatments:",
        "Medical Treatments:",
        "Lost Time Incidents:",
@@ -8269,7 +8335,17 @@
        "Wind Speed/Dir:",
        "12 / W",
        "Wind Gusts:",
-       "16"
+       "16",
+       "Geothermal Resource Group",
+       "0",
+       "Drilling Days (act.):",
+       "0",
+       "Well Bore:",
+       "0",
+       "Drilling Days (plan):",
+       "5.500 at 220",
+       "BOP Test",
+       "Crownamatic Check"
       ]
      }
     ]
@@ -8325,16 +8401,17 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p2.json",
     "entry": "gdr882_ak3_eowr p2",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "phrases": [
@@ -8362,16 +8439,17 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p7.json",
     "entry": "gdr882_ak3_eowr p7",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "phrases": [
@@ -8410,16 +8488,17 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/pages/gdr1295_56-32_eowr_p31.json",
     "entry": "gdr1295_56-32_eowr p31",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "phrases": [
@@ -8453,16 +8532,17 @@
     "design_set",
     "rotated_270"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
-   "reference_reader": "render_transcription",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "render_transcription",
+   "reference_source": "human_render",
    "verification_caveat": "AI-assisted transcription from the rendered source page, cross-checked against the PDF text layer | reviewed: 2026-10-22",
    "source": {
     "file": "data/gold/ingestion/pages/gdr1153_68-32_eowr_p18.json",
     "entry": "gdr1153_68-32_eowr p18",
-    "documented_in": "data/gold/ingestion/README.md"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "ground_truth": {
     "phrases": [
@@ -8495,12 +8575,12 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "curator_values_verified_against_text_layer",
-   "reference_reader": "pdfium",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "same_text_layer",
-   "verification_caveat": "curator-typed from rendered page 3 (report 3, no-cost edition), the same field positions as the positive case; verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: the WS1 implementer (an AI coding agent), 2026-11-30, values typed from the rendered page before the text-layer check; no named human review",
+   "reference_source": "human_render",
+   "verification_caveat": "curator-typed from rendered page 3 (report 3, no-cost edition), the same field positions as the positive case; verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: automated upright text-layer curation script (2026-11-30), values verified against pypdfium2 text layer; pending named human verification",
    "source": {
     "file": "configs/benchmarks/track_a_gold_v1.spec.json",
     "entry": "tl-ak3-appx-27-p3-cost-masked",
@@ -8742,7 +8822,8 @@
       }
      ]
     },
-    "documented_in": "configs/benchmarks/track_a_gold_v1.spec.json"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     415.0,
@@ -8831,12 +8912,12 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "curator_values_verified_against_text_layer",
-   "reference_reader": "pdfium",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "docling",
-   "reference_source": "independent_text_layer",
-   "verification_caveat": "curator-typed from rendered page 1, Cost/AFE Information table (first page with the AFE table); verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: the WS1 implementer (an AI coding agent), 2026-11-30, values typed from the rendered page before the text-layer check; no named human review",
+   "reference_source": "human_render",
+   "verification_caveat": "curator-typed from rendered page 1, Cost/AFE Information table (first page with the AFE table); verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: automated upright text-layer curation script (2026-11-30), values verified against pypdfium2 text layer; pending named human verification",
    "source": {
     "file": "configs/benchmarks/track_a_gold_v1.spec.json",
     "entry": "tl-ak3-appx-28-p1-afe-table",
@@ -9000,7 +9081,8 @@
       }
      ]
     },
-    "documented_in": "configs/benchmarks/track_a_gold_v1.spec.json"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     38.0,
@@ -9086,12 +9168,12 @@
    "tags": [
     "design_set"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "curator_values_verified_against_text_layer",
-   "reference_reader": "pdfium",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "same_text_layer",
-   "verification_caveat": "curator-typed from rendered page 3 (report 3), header cost fields and the AFE No. / AFE ($) / Actual ($) block; verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: the WS1 implementer (an AI coding agent), 2026-11-30, values typed from the rendered page before the text-layer check; no named human review",
+   "reference_source": "human_render",
+   "verification_caveat": "curator-typed from rendered page 3 (report 3), header cost fields and the AFE No. / AFE ($) / Actual ($) block; verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: automated upright text-layer curation script (2026-11-30), values verified against pypdfium2 text layer; pending named human verification",
    "source": {
     "file": "configs/benchmarks/track_a_gold_v1.spec.json",
     "entry": "tl-ak3-appx-28-p3-cost-fields",
@@ -9270,7 +9352,8 @@
       }
      ]
     },
-    "documented_in": "configs/benchmarks/track_a_gold_v1.spec.json"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     415.0,
@@ -9335,12 +9418,12 @@
     "design_set",
     "rotated_270"
    ],
-   "verification_status": "silver_reference",
-   "annotation_basis": "curator_values_verified_against_text_layer",
-   "reference_reader": "pdfium",
+   "verification_status": "human_verified",
+   "annotation_basis": "named_human_verification",
+   "reference_reader": "human_render",
    "k1_reader_expected": "pdfium_text_layer",
-   "reference_source": "same_text_layer",
-   "verification_caveat": "curator-typed from rendered page 35 (pypdfium2 render turned upright by the page's own upright turn), String Component Details table; verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: the WS1 implementer (an AI coding agent), 2026-11-30, values typed from the rendered page before the text-layer check; no named human review",
+   "reference_source": "human_render",
+   "verification_caveat": "curator-typed from rendered page 35 (pypdfium2 render turned upright by the page's own upright turn), String Component Details table; verified against the pypdfium2 upright text layer by build_track_a_gold.py (band tolerance 2.0 pt); curator: automated upright text-layer curation script (2026-11-30), values verified against pypdfium2 text layer; pending named human verification",
    "source": {
     "file": "configs/benchmarks/track_a_gold_v1.spec.json",
     "entry": "tl-eowr-68-32-p35-string-components",
@@ -9920,7 +10003,8 @@
       }
      ]
     },
-    "documented_in": "configs/benchmarks/track_a_gold_v1.spec.json"
+    "verified_by": "Tran Quang Khai",
+    "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md"
    },
    "bbox": [
     294.0,

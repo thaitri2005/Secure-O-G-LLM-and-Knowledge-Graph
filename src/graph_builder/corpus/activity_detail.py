@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from bisect import bisect_right
 from dataclasses import dataclass
 from itertools import pairwise
 import re
@@ -13,7 +14,7 @@ from .report_context import pdf_page_texts
 from .report_fields import source_report_identity
 from .ruled_panels import band_words, independently_readable, key
 from .table_recognition import page_lines
-from .text_layer import source_page, union
+from .text_layer import physical_box, source_page, union
 from ..ingestion.scoring import bbox_iou
 
 
@@ -199,6 +200,104 @@ def native_matches(tables, group):
     return matches
 
 
+def upright_panel(layer: dict, number: int) -> PageGrid | None:
+    """Read a ruled body even when the header uses one shared horizontal band."""
+    from .financial_grids import bands
+
+    lines = page_lines(layer)
+    counters = [tuple(map(int, match.groups())) for line in lines if line["top"] > layer["height"] * .8
+                for match in PAGE_NUMBER.finditer(key(" ".join(w["text"] for w in line["words"])))]
+    if len(counters) != 1 or not 1 <= counters[0][0] <= counters[0][1]:
+        return None
+    found = []
+    for left, right, ys in bands(layer):
+        for i in range(1, len(ys) - 1):
+            upper, middle, lower = ys[i - 1:i + 2]
+            edges = vertical_rules(layer, middle, lower, left, right)
+            if len(edges) != len(HEADERS) + 1:
+                continue
+            # Centered header labels can overhang a body separator by part of one glyph.
+            head = [[] for _ in HEADERS]
+            for line in band_words(lines, left, right, upper, middle):
+                for word in line["words"]:
+                    index = bisect_right(edges, (word["bbox"][0] + word["bbox"][2]) / 2) - 1
+                    if 0 <= index < len(head):
+                        head[index].append(word)
+            header = [re.sub(r"-\s+", "-", label.replace("\ufffe", "-")) for label in read_cells(head)]
+            if any(key(label) not in names for label, names in zip(header, HEADERS)):
+                continue
+            rows, boxes = [], [[union(cell) for cell in head]]
+            bottom = middle
+            for first, last in pairwise(ys[i:]):
+                slots = vertical_rules(layer, first, last, left, right)
+                words = band_words(lines, left, right, first, last)
+                if len(slots) != len(edges) or any(abs(a - b) > RULE_TOLERANCE for a, b in zip(slots, edges)):
+                    text = " ".join(word["text"] for line in words for word in line["words"])
+                    if not text or re.match(r"^(?:total\s+(?:hours?|time)\b|printed:)", text, re.I):
+                        break
+                    rows = []
+                    break
+                cells = assign_cell_words(words, edges)
+                row = read_cells(cells) if cells else []
+                if not row or not (activity_row(row) or continuation_row(row)):
+                    rows = []
+                    break
+                rows.append(row)
+                boxes.append([union(cell) for cell in cells])
+                bottom = last
+            if rows:
+                found.append(PageGrid(number, counters[0], header, rows, boxes, edges, [left, upper, right, bottom],
+                                      source_report_identity(layer)))
+    return found[0] if len(found) == 1 else None
+
+
+def upright_group(pdf, eligible, contexts, start):
+    group, layers = [], []
+    for number in range(start, max(eligible, default=0) + 1):
+        if number not in eligible or contexts.get(number, {}) != contexts.get(start, {}):
+            return None
+        layer = source_page(pdf, number, upright=True)
+        panel = upright_panel(layer, number)
+        if (panel is None or panel.sequence[0] != len(group) + 1 or panel.sequence[1] < 2
+                or (group and (panel.sequence[1] != group[0].sequence[1] or not compatible(group[0], panel)))):
+            return None
+        if any(continuation_row(row) for row in panel.rows) and (
+                not group or panel.sequence[0] != panel.sequence[1] or len(panel.rows) != 1):
+            return None
+        group.append(panel)
+        layers.append(layer)
+        if panel.sequence[0] == panel.sequence[1]:
+            return group, layers
+    return None
+
+
+def upright_native_matches(tables, group, layers):
+    from .financial_grids import overlaps
+
+    matches = set()
+    for panel, layer in zip(group, layers):
+        box = physical_box(panel.bbox, layer)
+        page_matches = set()
+        for table in tables:
+            for region in table["regions"]:
+                if region["page"] != panel.page or not overlaps(region["bbox"], box):
+                    continue
+                turn = layer["upright_turn"]
+                width, height = layer["width"], layer["height"]
+                if turn in (90, 270):
+                    width, height = height, width
+                left, top, right, bottom = rotate_bbox(region["bbox"], width, height, turn)
+                a, b, c, d = panel.bbox
+                if (len(table["regions"]) != 1 or not table["source_ref"].startswith("#/tables/")
+                        or max(abs(left - a), abs(right - c)) > 5 or top > b + 3 or bottom < d - 3):
+                    return None
+                page_matches.add(table["table_id"])
+        if len(page_matches) > 1:
+            return None
+        matches.update(page_matches)
+    return matches
+
+
 def replace_chunks(chunks, pieces, removed):
     native_positions = {}
     for index, chunk in enumerate(chunks):
@@ -220,7 +319,7 @@ def replace_chunks(chunks, pieces, removed):
     return result
 
 
-def repair_document(pdf, pages, chunks, tables, doc_id, max_chars, contexts, stacked_pages=()):
+def repair_document(pdf, pages, chunks, tables, doc_id, max_chars, contexts, stacked_pages=(), *, upright_recovery=False):
     eligible = {page["page"]: page for page in pages if page["mode"] == "text" and page["page"] not in stacked_pages}
     if not eligible:
         return chunks, tables, []
@@ -233,11 +332,20 @@ def repair_document(pdf, pages, chunks, tables, doc_id, max_chars, contexts, sta
     for start in titles:
         if start in handled:
             continue
+        group, remove = None, None
         try:
-            group = verified_group(pdf, eligible, contexts, start)
+            resolved = upright_group(pdf, eligible, contexts, start) if upright_recovery else None
+            if resolved:
+                group, layers = resolved
+                remove = upright_native_matches(tables, group, layers)
+                for panel, layer in zip(group, layers):
+                    panel.bbox = physical_box(panel.bbox, layer)
+                    panel.boxes = [[physical_box(box, layer) for box in row] for row in panel.boxes]
+            else:
+                group = verified_group(pdf, eligible, contexts, start)
+                remove = native_matches(tables, group) if group else None
         except (ImportError, OSError, RuntimeError, ValueError):
             group = None
-        remove = native_matches(tables, group) if group else None
         if not group or remove is None or not chunks:
             findings.append({"page": start, "rule": RULE, "reason": "unproven_activity_continuation"})
             continue

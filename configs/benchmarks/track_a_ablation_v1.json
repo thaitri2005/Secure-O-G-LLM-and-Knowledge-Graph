@@ -1,0 +1,37 @@
+{
+  "base_config": "configs/corpus/k1.json",
+  "corpus": "data/interim/k1-demo-corpus",
+  "models": "data/interim/ocr_models",
+  "legacy_chunks": "data/processed/gdr_chunks_full.jsonl",
+  "baseline": "data/interim/k1/demo-v2",
+  "gold": "configs/benchmarks/track_a_gold_v1.json",
+  "raw": "data/raw",
+  "expected_full_files": 17,
+  "disabled_forms": {
+    "template": "configs/benchmarks/track_a_ablation_disabled_form.json",
+    "minimum_label_share": 1,
+    "generic": false,
+    "daily_header": false,
+    "missing_report_fields": false
+  },
+  "stages": [
+    {"id": "C0_raw_docling", "description": "Cached fast TableFormer; K1 packaging and document IDs only", "add": []},
+    {"id": "C1_upright_casing", "description": "Upright PDF reading in the casing rule", "add": ["table_rules.casing"]},
+    {"id": "C2_multipage_join", "description": "Multi-page continuation and configured split-row handling", "add": ["table_join"]},
+    {"id": "C3_domain_table_repairs", "description": "Remaining table rules and geometry/numeric repair switches at production values", "add": [
+      "table_rules.operations_summary", "table_rules.hourly_operations", "table_rules.mud_properties",
+      "table_rules.ruled_panels", "table_rules.daily_log", "table_rules.well_completion", "table_rules.scan_fields",
+      "repair_native_column_alignment", "recover_source_grids", "recover_complex_grids", "recover_borderless_grids",
+      "repair_numeric_cells", "repair_scan_table_ink", "recover_scan_grids", "recover_broken_scan_grids",
+      "recover_sparse_scan_rows"
+    ]},
+    {"id": "C4_full_track_a", "description": "Full committed K1 profile, including its form and context settings", "add": ["forms", "form_blocks", "report_context", "section_context", "document_context"], "exact_base": true}
+  ],
+  "method": [
+    "The shared corpus already contains fast Docling conversions; no stage invokes the converter.",
+    "K1 requires a nonempty form template and report_context. The sentinel label and empty report_context document types disable their output.",
+    "Upright handling is the casing rule's source-layer retry; converter-level rotation is fixed by the shared cache.",
+    "Optional absent rules stay absent and repair switches retain production values when introduced. The exact full profile takes precedence over enabling off-by-default switches.",
+    "Context coverage uses all chunks as its denominator; the JSON also reports coverage among daily-report chunks."
+  ]
+}

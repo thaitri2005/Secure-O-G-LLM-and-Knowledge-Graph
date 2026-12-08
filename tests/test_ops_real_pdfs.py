@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
 import random
 import unittest
@@ -19,13 +20,12 @@ from graph_builder.corpus import table_recognition as recognition
 from ops_fixtures import OPS_RULE
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = ROOT / ".track-a-private/evidence/A-107-ops-tables/round1-code-snapshot/src/graph_builder/corpus/ops_tables.py"
 RAW = ROOT / "data/raw"
 SEED = 20261108  # the jitter is seeded, so the check is reproducible
 
 
-def load_round_one():
-    spec = importlib.util.spec_from_file_location("graph_builder.corpus.ops_tables_r1", SNAPSHOT)
+def load_round_one(snapshot):
+    spec = importlib.util.spec_from_file_location("graph_builder.corpus.ops_tables_r1", snapshot)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -70,12 +70,16 @@ def transform(layer: dict, scale: float = 1.0, dx: float = 0.0, dy: float = 0.0,
 class RealDailyReportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if not RAW.is_dir() or not SNAPSHOT.is_file():
+        snapshot = os.environ.get("TRACK_A_OPS_ROUND1_SNAPSHOT")
+        if not RAW.is_dir() or not snapshot:
             raise unittest.SkipTest("data/raw or the Round 1 code snapshot is not available")
+        snapshot = Path(snapshot)
+        if not snapshot.is_file():
+            raise FileNotFoundError(snapshot)
         import pypdfium2
         from graph_builder.corpus.report_context import pdf_page_texts
         from graph_builder.corpus.text_layer import source_page
-        cls.round_one = load_round_one()
+        cls.round_one = load_round_one(snapshot)
         gate = recognition.title_phrase_pattern(OPS_RULE)
         cls.pages = []  # (file name, page, text layer) of every page that holds a title
         for pdf in unique_daily_reports():

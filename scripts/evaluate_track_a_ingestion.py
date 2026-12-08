@@ -4,7 +4,7 @@
         --release data/interim/k1/demo-v2 [--release data/interim/k1-eval/eval-local-v1 ...] \
         [--qa-ledger data/interim/qa/demo-v2/qa-ledger.json] [--sidecars DIR] [--judge FILE ...] [--raw data/raw] \
         [--overlay FILE ...] [--config configs/benchmarks/track_a_eval_v1.json] [--gates FILE] \
-        [--out-json PATH] [--out-md PATH]
+        [--out-json PATH] [--out-md PATH] [--gates-out PATH]
 
 Writes report.json (keys sorted, no timestamp) and report.md, and prints the Markdown. Exit codes: 0 written;
 2 invalid input (nothing written); 1 only with --gates when a blocking gate is measured and not met.
@@ -50,11 +50,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gates")
     parser.add_argument("--out-json")
     parser.add_argument("--out-md")
+    parser.add_argument("--gates-out", help="write the measured gate results as JSON")
     parser.add_argument("--quiet", action="store_true", help="do not print the Markdown")
     args = parser.parse_args(argv)
     releases = [(resolve(p), p) for p in args.release]
     try:
-        for name in ("out_json", "out_md"):
+        if args.gates_out and not args.gates:
+            raise eval_gold.InputError("--gates-out requires --gates")
+        for name in ("out_json", "out_md", "gates_out"):
             value = getattr(args, name)
             if value and any(inside(resolve(value), path) for path, _ in releases):
                 raise eval_gold.InputError(f"--{name.replace('_', '-')} {value}: output must be outside every --release")
@@ -69,8 +72,14 @@ def main(argv: list[str] | None = None) -> int:
     default = REPO / "data/interim/eval" / report["gold"]["name"] / report["releases"][0]["identity"][:12]
     out_json = resolve(args.out_json) or default / "report.json"
     out_md = resolve(args.out_md) or default / "report.md"
-    for path, text in ((out_json, json.dumps(report, sort_keys=True, ensure_ascii=False, indent=1) + "\n"),
-                       (out_md, markdown)):
+    outputs = [(out_json, json.dumps(report, sort_keys=True, ensure_ascii=False, indent=1) + "\n"), (out_md, markdown)]
+    if args.gates_out:
+        outputs.append((resolve(args.gates_out), json.dumps(report["gates"], sort_keys=True, ensure_ascii=False,
+                                                             indent=1) + "\n"))
+    if len({path.resolve() for path, _ in outputs}) != len(outputs):
+        print("ERROR report output paths must be distinct", file=sys.stderr)
+        return 2
+    for path, text in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
     if not args.quiet:

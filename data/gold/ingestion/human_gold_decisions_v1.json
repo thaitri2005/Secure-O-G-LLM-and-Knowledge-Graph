@@ -1,0 +1,4995 @@
+{
+  "schema_version": "track_a_human_review/1",
+  "exported_at": "2026-12-08T14:48:53.574Z",
+  "reviewer": "Tran Quang Khai",
+  "gold_manifest_sha256": "dfdb1e627d6e5e28d9a367ac80fcb8c2533d1094587f998f02bdbeb964463649",
+  "cases": {
+    "an-akutan-npt": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:53:42.166Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 29,
+        "num_cols": 9,
+        "grid": [
+          [
+            "NPT Code",
+            "Rpt No",
+            "Report Date",
+            "Time From",
+            "Time To",
+            "Hours",
+            "End MD",
+            "Ops Code",
+            "Activity Description"
+          ],
+          [
+            "WAIT",
+            "2",
+            "13-Aug-16",
+            "0:00",
+            "0:00",
+            "24.00",
+            "0",
+            "WOW",
+            "Weather Delay"
+          ],
+          [
+            "WOE",
+            "5",
+            "16-Aug-16",
+            "19:00",
+            "20:00",
+            "1.00",
+            "0",
+            "WOE",
+            "Fly crews to lodge for evening, Unable to stay on site due to failed generators"
+          ],
+          [
+            "WOE",
+            "5",
+            "16-Aug-16",
+            "20:00",
+            "0:00",
+            "4.00",
+            "0",
+            "WOD",
+            "Crews at lodge for night"
+          ],
+          [
+            "WOE",
+            "6",
+            "17-Aug-16",
+            "0:00",
+            "9:00",
+            "9.00",
+            "0",
+            "WOD",
+            "Rig crews down for night at lodge."
+          ],
+          [
+            "WOO",
+            "7",
+            "18-Aug-16",
+            "8:00",
+            "12:00",
+            "4.00",
+            "0",
+            "WOW",
+            "Waiting on weather to allow Mayor and Priest to site for blessing ritual , 08:00 mix spud mud, prepare to spud hole , install 5' PQ barrel and core bit. fill water tanks."
+          ],
+          [
+            "KICK",
+            "9",
+            "20-Aug-16",
+            "17:00",
+            "18:00",
+            "1.00",
+            "176",
+            "STUCK",
+            "Work to free stuck pipe, free hot water flowing from annulus, due to plugged inner barrel. Free pipe and gain circulation through core rods. Rig up pack off to seal 8\"casing to HWT core rods pump cold water to hole."
+          ],
+          [
+            "KICK",
+            "9",
+            "20-Aug-16",
+            "18:00",
+            "0:00",
+            "6.00",
+            "176",
+            "KILL",
+            "Pump 60 gpm cold water 56 degrees trough core rods to cool hole"
+          ],
+          [
+            "KICK",
+            "10",
+            "21-Aug-16",
+            "0:00",
+            "7:00",
+            "7.00",
+            "176",
+            "KICK",
+            "Well kicked. Steam flow to surface. Lost rod due to foot clamp slipping. Top of HWT rod 2' below foot clamp."
+          ],
+          [
+            "KICK",
+            "10",
+            "21-Aug-16",
+            "7:00",
+            "15:30",
+            "8.50",
+            "176",
+            "FISH",
+            "fly fishing tool from lay down yard,connect inside grapple ,run in on new HWT core rod, catch fish bring through foot camp. secure in head, break down fishing joint. Well blowing and flowing 66 gpm,"
+          ],
+          [
+            "KICK",
+            "10",
+            "21-Aug-16",
+            "15:30",
+            "17:30",
+            "2.00",
+            "176",
+            "WELLHD",
+            "Rig up and install10' joint to string , shut in flow, secure well from blowing, begin pumping cold water into well bore. 60 degree in 136 F out,"
+          ],
+          [
+            "KICK",
+            "10",
+            "21-Aug-16",
+            "17:30",
+            "0:00",
+            "6.50",
+            "176",
+            "WELLHD",
+            "Secure poor boy packoff from HWT to 8\" casing begin pumping 60 gpm of 60 degree water through string into hole. Hole secure."
+          ],
+          [
+            "KICK",
+            "11",
+            "22-Aug-16",
+            "0:00",
+            "7:00",
+            "7.00",
+            "176",
+            "WELLHD",
+            "Continue pumping 35 gpm 60 degree cold water into 8\" casing , packed off on top with poor boy packer."
+          ],
+          [
+            "KICK",
+            "11",
+            "22-Aug-16",
+            "7:00",
+            "15:00",
+            "8.00",
+            "176",
+            "WELLHD",
+            "Continue pumping cold water into hole from 176'. attend conference meeting on at City of Akutan 10:0013:00, discuss cementing options and well control plan. prepare to pump 10 sks of portland cement from 88' as a drift plug."
+          ],
+          [
+            "KICK",
+            "11",
+            "22-Aug-16",
+            "15:00",
+            "15:30",
+            "0.50",
+            "176",
+            "TRPO",
+            "Pull 100' of rods , cooling hole after pulling 2 doubles , then 2 doubles and 1 double. position bottom of core rod at 88'."
+          ],
+          [
+            "KICK",
+            "11",
+            "22-Aug-16",
+            "15:30",
+            "16:30",
+            "1.00",
+            "176",
+            "CMTPL",
+            "Mix and pump 10- 92.4 lbs sacks of portland cement into 77 gallons of water, pump through string as drift plug, chasing with 70 gallons of displacement. shut hole in monitor discharge, clean equipment."
+          ],
+          [
+            "KICK",
+            "11",
+            "22-Aug-16",
+            "16:30",
+            "17:30",
+            "1.00",
+            "176",
+            "WOC",
+            "Rotate pipe each 15 minutes, to ensure free. initial static hole with top of fluid 3' below top of 8\" casing , after 1 hour, approx. . 5-1 gallon flowing out of hole."
+          ],
+          [
+            "KICK",
+            "11",
+            "22-Aug-16",
+            "17:30",
+            "0:00",
+            "6.50",
+            "176",
+            "WOC",
+            "Wait on cement, grab sample placed in warm laundry tent to cure. Flow from 8\" casing measured at 11-13 gpm, temp. building to 186 degrees at 00:00"
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "0:00",
+            "3:00",
+            "3.00",
+            "176",
+            "WOC",
+            "pump cold water through core rods to cool hole prior to running in hole to tag top of cement.Initial reading 186 degrees F, lift pipe 1 foot and rotate, pipe free. begin pumping 60 degree F cold water into hole through core rod. to cool hole prior to tag top of cement. water temp at 00:15 186F, 00:30 , 148: 00:45-138: 01:30 134: 02:00-120F"
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "3:00",
+            "3:30",
+            "0.50",
+            "176",
+            "WELLHD",
+            "Take off poor boy packoff, prior to lowering rod into hole to tag top of cement. Starting temp of discharge 120F"
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "3:30",
+            "4:00",
+            "0.50",
+            "176",
+            "TRPI",
+            "Run 20' into hole start temp. 115 F- joint down 142F, at 109'"
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "4:00",
+            "4:15",
+            "0.25",
+            "176",
+            "TRPI",
+            "Run in hole with 80' of rod temp begin at 115F end at 126F, tag top of cement at 172' BGS, circulating hole at top of cement fluid temp out 114F, pumping 30 gpm."
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "4:15",
+            "6:00",
+            "1.75",
+            "176",
+            "PUMP",
+            "Pumping cold water to cool hole,Discuss with GRG, Bill Rickard , plan to re cement hole to stop flow."
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "6:00",
+            "7:00",
+            "1.00",
+            "176",
+            "PUMP",
+            "Continue to pump cold water, change out stripping rubbers on packoff, attempt to gain shut in pressure, estimate at 4-9 psi, out floe from 8\" now at 11-13 gpm,"
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "7:00",
+            "8:30",
+            "1.50",
+            "176",
+            "PUMP",
+            "Continue to pump cold water through core rod into hole with bottom of rod at 170', pull rod to 168' prepare to mix and pump 9sks of cement in a balance plug."
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "8:30",
+            "9:15",
+            "0.75",
+            "176",
+            "CMTPL",
+            "Mix 9 bags of cement in 70 gallons of water, 14.5 lb/gal cement mix, pump into core rod and displace with 37 gallons of water, trip out with core rod to 49'. shut down,"
+          ],
+          [
+            "KICK",
+            "12",
+            "23-Aug-16",
+            "9:15",
+            "11:00",
+            "1.75",
+            "176",
+            "WOC",
+            "wait on cement to set, rotate and lift rods every 15 min,begin time to see when fluid level returns to top of 8\" casing . took 1 hour and 15 min to see any water flow out of casing after cement down. minimum flow, less than 0.25 gpm."
+          ],
+          [
+            "WOE",
+            "23",
+            "03-Sep-16",
+            "6:30",
+            "11:00",
+            "4.50",
+            "1725",
+            "CIRC",
+            "Circulate hole from 1725', wait on weather to fly additional core rod to site (winds blowing over 35 KNTS). Receive 8 jts of HQ in first delivery at 10:45, 15 jts of used rod from village yard at 11:00 hrs."
+          ],
+          [
+            "WOO",
+            "25",
+            "05-Sep-16",
+            "6:30",
+            "9:00",
+            "2.50",
+            "1955",
+            "WOO",
+            "Waiting on well design after PT data review. Receive well plan: From the current blank run 4 perforated / 1 blank alternating 4 to 1 until run out of perf pipe, then 50 joints of blank. Top of lap joint (TOL): 755' BGS."
+          ]
+        ]
+      }
+    },
+    "jn-ak3-appx-23-p1-2": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:54:22.103Z",
+      "ground_truth": {
+        "pages": [
+          1,
+          2
+        ],
+        "expected": "joined"
+      }
+    },
+    "an-akutan-daily-header-1": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T09:14:32.195Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "identity",
+            "key": "Well ID:",
+            "value": "AK-3"
+          },
+          {
+            "block": "identity",
+            "key": "Well Name:",
+            "value": "AK-3"
+          },
+          {
+            "block": "location",
+            "key": "Field:",
+            "value": "Hot Springs Bay Va"
+          },
+          {
+            "block": "location",
+            "key": "Sect:",
+            "value": "5"
+          },
+          {
+            "block": "location",
+            "key": "Town:",
+            "value": "112W"
+          },
+          {
+            "block": "location",
+            "key": "Rng:",
+            "value": "S005"
+          },
+          {
+            "block": "location",
+            "key": "County:",
+            "value": "Aleutians East"
+          },
+          {
+            "block": "location",
+            "key": "State:",
+            "value": "AK"
+          },
+          {
+            "block": "report",
+            "key": "Report No:",
+            "value": "1"
+          },
+          {
+            "block": "report",
+            "key": "Report For",
+            "value": "12-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Operator:",
+            "value": "City of Akutan"
+          },
+          {
+            "block": "well",
+            "key": "Rig:",
+            "value": "Major LF90"
+          },
+          {
+            "block": "well",
+            "key": "Spud Date:",
+            "value": "18-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Measured Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (act.):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Well Bore:",
+            "value": "Original Well Bore"
+          },
+          {
+            "block": "well",
+            "key": "Vertical Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (plan):",
+            "value": "30"
+          },
+          {
+            "block": "well",
+            "key": "RKB Elevation (ft):",
+            "value": "0.00"
+          },
+          {
+            "block": "well",
+            "key": "Proposed TD (ft):",
+            "value": "1700"
+          },
+          {
+            "block": "well",
+            "key": "Days On Location:",
+            "value": "1"
+          },
+          {
+            "block": "well",
+            "key": "Last BOP Test:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Hole Made (ft) / Hrs:",
+            "value": "0 / 0.0"
+          },
+          {
+            "block": "well",
+            "key": "Last Casing:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Average ROP (ft/hr):",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Next Casing:",
+            "value": "5.500 at 220"
+          },
+          {
+            "block": "well",
+            "key": "Working Interest:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Operator:",
+            "value": "2 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Contractor:",
+            "value": "7 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Service:",
+            "value": "8 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Other:",
+            "value": "2 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Total:",
+            "value": "19 / 0"
+          },
+          {
+            "block": "safety",
+            "key": "SafetySummary:",
+            "value": "No incidents or events reported. 1 day since LTI."
+          },
+          {
+            "block": "operations",
+            "key": "Current Operations:",
+            "value": "Bob, Monty, Kevin and Joe, fly to site locate hole position, fly mini excavator to site begin construction of drill pad, fly camp crew to site"
+          },
+          {
+            "block": "operations",
+            "key": "Planned Operations:",
+            "value": "Construct drill pad, dig and install cellar to collar the hole. Build man camp, sort and fly loads to valley."
+          },
+          {
+            "block": "personnel",
+            "key": "Toolpusher:",
+            "value": "Brian Walker"
+          },
+          {
+            "block": "personnel",
+            "key": "Wellsite Supervisors:",
+            "value": "MKeown"
+          },
+          {
+            "block": "personnel",
+            "key": "Tel No.:",
+            "value": "907-273-0057"
+          }
+        ],
+        "complete": false,
+        "blanks_listed": true
+      }
+    },
+    "dg-akutan-daily-operations": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:04:33.444Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 5,
+        "num_cols": 7,
+        "grid": [
+          [
+            "From",
+            "To",
+            "Elapsed",
+            "End MD(ft)",
+            "Code",
+            "Operations Description",
+            "Non-Prod"
+          ],
+          [
+            "0:00",
+            "8:00",
+            "8.00",
+            "0",
+            "WOD",
+            "personnel at lodge and town on Akutan",
+            ""
+          ],
+          [
+            "8:00",
+            "9:30",
+            "1.50",
+            "0",
+            "MOB",
+            "Meeting to discuss project fly to Valley to site hole location",
+            ""
+          ],
+          [
+            "9:30",
+            "19:00",
+            "9.50",
+            "0",
+            "MOB",
+            "Fly loads to site , begin construction of camp and drill pad.",
+            ""
+          ],
+          [
+            "19:00",
+            "0:00",
+            "5.00",
+            "0",
+            "WOD",
+            "Crews down for evening",
+            ""
+          ]
+        ]
+      }
+    },
+    "pg-ak3-appx-27-p1": {
+      "status": "approved",
+      "edited": true,
+      "note": "",
+      "reviewed_at": "2026-12-08T13:03:50.296Z",
+      "ground_truth": {
+        "phrases": [
+          {
+            "page": 1,
+            "phrases": [
+              "Daily Drilling Report Well ID: AK-3",
+              "Well Name: AK-3",
+              "Field: Hot Springs Bay Valley",
+              "Sect: 5 Town: 112W Rng: S005 County: Aleutians East State: AK",
+              "Report No:",
+              "1",
+              "Report For 12-Aug-16",
+              "Operator:",
+              "Rig: City of Akutan Major LF90",
+              "Spud Date:",
+              "18-Aug-16",
+              "Daily Cost / Mud ($):",
+              "---",
+              "Measured Depth (ft):",
+              "Original Well Bore",
+              "AFE No.",
+              "AFE ($) Actual ($)",
+              "Vertical Depth (ft):",
+              "RKB Elevation (ft): 30",
+              "0.00",
+              "---",
+              "---",
+              "---",
+              "Proposed TD (ft):",
+              "Days On Location: 1700",
+              "Last BOP Test: 1",
+              "---",
+              "---",
+              "---",
+              "Hole Made (ft) / Hrs:",
+              "Last Casing: 0 / 0.0",
+              "Totals:",
+              "---",
+              "---",
+              "Average ROP (ft/hr):",
+              "Next Casing:",
+              "Working Interest:",
+              "Well Cost ($):",
+              "---",
+              "Pers/Hrs:",
+              "Operator:",
+              "2 / 0 Contractor:",
+              "7 / 0",
+              "Service:",
+              "8 / 0",
+              "Other:",
+              "2 / 0",
+              "Total:",
+              "19 / 0",
+              "SafetySummary:",
+              "No incidents or events reported. 1 day since LTI.",
+              "Current Operations: Bob, Monty, Kevin and Joe, fly to site locate hole position, fly mini excavator to site begin construction of drill pad, fly camp crew to site",
+              "Planned Operations: Construct drill pad, dig and install cellar to collar the hole. Build man camp, sort and fly loads to valley.",
+              "Toolpusher:",
+              "Brian Walker",
+              "Wellsite Supervisors: MKeown Tel No.:",
+              "907-273-0057",
+              "Operations Summary",
+              "Management Summary",
+              "Stage personnel at container location to pull and sort loads. Fly city representative to location, stake hole. Fly materials and personnel to Valley to begin construction of camp.",
+              "Comments",
+              "Helicopter AS 350 flight time 3.5hrs.",
+              "Safety Information",
+              "First Aid Treatments:",
+              "Medical Treatments:",
+              "Lost Time Incidents:",
+              "Days Since LTI:",
+              "1",
+              "Weather Information",
+              "Sky Condition:",
+              "Overcast / broken",
+              "Visibility:",
+              "6",
+              "Air Temperature:",
+              "58 degF",
+              "Bar. Pressure:",
+              "Wind Speed/Dir:",
+              "12 / W",
+              "Wind Gusts:",
+              "16",
+              "Geothermal Resource Group",
+              "0",
+              "Drilling Days (act.):",
+              "0",
+              "Well Bore:",
+              "0",
+              "Drilling Days (plan):",
+              "5.500 at 220",
+              "BOP Test",
+              "Crownamatic Check"
+            ]
+          }
+        ]
+      }
+    },
+    "an-akutan-daily-header-2": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T10:43:50.925Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "identity",
+            "key": "Well ID:",
+            "value": "AK-3"
+          },
+          {
+            "block": "identity",
+            "key": "Well Name:",
+            "value": "AK-3"
+          },
+          {
+            "block": "location",
+            "key": "Field:",
+            "value": "Hot Springs Bay Va"
+          },
+          {
+            "block": "location",
+            "key": "Sect:",
+            "value": "5"
+          },
+          {
+            "block": "location",
+            "key": "Town:",
+            "value": "112W"
+          },
+          {
+            "block": "location",
+            "key": "Rng:",
+            "value": "S005"
+          },
+          {
+            "block": "location",
+            "key": "County:",
+            "value": "Aleutians East"
+          },
+          {
+            "block": "location",
+            "key": "State:",
+            "value": "AK"
+          },
+          {
+            "block": "report",
+            "key": "Report No:",
+            "value": "2"
+          },
+          {
+            "block": "report",
+            "key": "Report For",
+            "value": "13-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Operator:",
+            "value": "City of Akutan"
+          },
+          {
+            "block": "well",
+            "key": "Rig:",
+            "value": "Major LF90"
+          },
+          {
+            "block": "well",
+            "key": "Spud Date:",
+            "value": "18-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Measured Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (act.):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Well Bore:",
+            "value": "Original Well Bore"
+          },
+          {
+            "block": "well",
+            "key": "Vertical Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (plan):",
+            "value": "30"
+          },
+          {
+            "block": "well",
+            "key": "RKB Elevation (ft):",
+            "value": "0.00"
+          },
+          {
+            "block": "well",
+            "key": "Proposed TD (ft):",
+            "value": "1700"
+          },
+          {
+            "block": "well",
+            "key": "Days On Location:",
+            "value": "2"
+          },
+          {
+            "block": "well",
+            "key": "Last BOP Test:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Hole Made (ft) / Hrs:",
+            "value": "0 / 0.0"
+          },
+          {
+            "block": "well",
+            "key": "Last Casing:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Average ROP (ft/hr):",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Next Casing:",
+            "value": "5.500 at 220"
+          },
+          {
+            "block": "well",
+            "key": "Working Interest:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Operator:",
+            "value": "2 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Contractor:",
+            "value": "6 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Service:",
+            "value": "5 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Other:",
+            "value": "2 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Total:",
+            "value": "15 / 0"
+          },
+          {
+            "block": "safety",
+            "key": "SafetySummary:",
+            "value": "No incidents or events reported. 2 days since LTI."
+          },
+          {
+            "block": "operations",
+            "key": "Current Operations:",
+            "value": "Weather clearing up, should be able to fly. Hold planning meeting."
+          },
+          {
+            "block": "operations",
+            "key": "Planned Operations:",
+            "value": "Continue to rig up camp and fly loads to valley"
+          },
+          {
+            "block": "personnel",
+            "key": "Toolpusher:",
+            "value": "Brian Walker"
+          },
+          {
+            "block": "personnel",
+            "key": "Wellsite Supervisors:",
+            "value": "MKeown"
+          },
+          {
+            "block": "personnel",
+            "key": "Tel No.:",
+            "value": "907-273-0057"
+          }
+        ],
+        "complete": false,
+        "blanks_listed": true
+      }
+    },
+    "tl-ak3-appx-27-p3-cost-masked": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T12:56:08.788Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE No.",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE ($)",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost row 2",
+            "key": "Actual ($)",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "---",
+            "masked": true
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "---",
+            "masked": true
+          }
+        ],
+        "complete": false,
+        "blanks_listed": false
+      }
+    },
+    "an-akutan-daily-header-20": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T14:47:14.819Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "identity",
+            "key": "Well ID:",
+            "value": "AK-3"
+          },
+          {
+            "block": "identity",
+            "key": "Well Name:",
+            "value": "AK-3"
+          },
+          {
+            "block": "location",
+            "key": "Field:",
+            "value": "Hot Springs Bay Va"
+          },
+          {
+            "block": "location",
+            "key": "Sect:",
+            "value": "5"
+          },
+          {
+            "block": "location",
+            "key": "Town:",
+            "value": "112W"
+          },
+          {
+            "block": "location",
+            "key": "Rng:",
+            "value": "S005"
+          },
+          {
+            "block": "location",
+            "key": "County:",
+            "value": "Aleutians East"
+          },
+          {
+            "block": "location",
+            "key": "State:",
+            "value": "AK"
+          },
+          {
+            "block": "report",
+            "key": "Report No:",
+            "value": "20"
+          },
+          {
+            "block": "report",
+            "key": "Report For",
+            "value": "31-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Operator:",
+            "value": "City of Akutan"
+          },
+          {
+            "block": "well",
+            "key": "Rig:",
+            "value": "Major LF90"
+          },
+          {
+            "block": "well",
+            "key": "Spud Date:",
+            "value": "18-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Measured Depth (ft):",
+            "value": "1105"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (act.):",
+            "value": "14"
+          },
+          {
+            "block": "well",
+            "key": "Well Bore:",
+            "value": "Original Well Bore"
+          },
+          {
+            "block": "well",
+            "key": "Vertical Depth (ft):",
+            "value": "1105"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (plan):",
+            "value": "30"
+          },
+          {
+            "block": "well",
+            "key": "RKB Elevation (ft):",
+            "value": "6.00"
+          },
+          {
+            "block": "well",
+            "key": "Proposed TD (ft):",
+            "value": "1700"
+          },
+          {
+            "block": "well",
+            "key": "Days On Location:",
+            "value": "20"
+          },
+          {
+            "block": "well",
+            "key": "Last BOP Test:",
+            "value": "30-Aug-16"
+          },
+          {
+            "block": "well",
+            "key": "Hole Made (ft) / Hrs:",
+            "value": "300 / 22.5"
+          },
+          {
+            "block": "well",
+            "key": "Last Casing:",
+            "value": "4.500 at 800"
+          },
+          {
+            "block": "well",
+            "key": "Average ROP (ft/hr):",
+            "value": "13.33"
+          },
+          {
+            "block": "well",
+            "key": "Next Casing:",
+            "value": "3.500 at 1,700"
+          },
+          {
+            "block": "well",
+            "key": "Working Interest:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Operator:",
+            "value": "2 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Contractor:",
+            "value": "7 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Service:",
+            "value": "1 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Other:",
+            "value": "0 / 0"
+          },
+          {
+            "block": "Pers/Hrs:",
+            "key": "Total:",
+            "value": "10 / 0"
+          },
+          {
+            "block": "safety",
+            "key": "SafetySummary:",
+            "value": "No incidents or events reported. 11 days since LTI. Conducted Safety Meeting."
+          },
+          {
+            "block": "operations",
+            "key": "Current Operations:",
+            "value": "Coring ahead at 1195' at 06:00 hrs."
+          },
+          {
+            "block": "operations",
+            "key": "Planned Operations:",
+            "value": "Continue coring ahead HQ to loss zone or 1700'"
+          },
+          {
+            "block": "personnel",
+            "key": "Toolpusher:",
+            "value": "Brian Walker"
+          },
+          {
+            "block": "personnel",
+            "key": "Wellsite Supervisors:",
+            "value": "MKeown"
+          },
+          {
+            "block": "personnel",
+            "key": "Tel No.:",
+            "value": "907-273-0057"
+          }
+        ],
+        "complete": false,
+        "blanks_listed": true
+      }
+    },
+    "tl-ak3-appx-28-p1-afe-table": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:57:53.230Z",
+      "ground_truth": {
+        "cells": [
+          {
+            "row_key": "01",
+            "column": "AFE Amount",
+            "value": "1,714,090"
+          },
+          {
+            "row_key": "01",
+            "column": "Daily Mud",
+            "value": "0"
+          },
+          {
+            "row_key": "01",
+            "column": "Well Mud",
+            "value": "0"
+          },
+          {
+            "row_key": "01",
+            "column": "Daily Total",
+            "value": "675,276"
+          },
+          {
+            "row_key": "01",
+            "column": "Well Total",
+            "value": "675,276"
+          },
+          {
+            "row_key": "01",
+            "column": "% Spent",
+            "value": "39.40 %"
+          },
+          {
+            "row_key": "Totals $:",
+            "column": "AFE Amount",
+            "value": "1,714,090"
+          },
+          {
+            "row_key": "Totals $:",
+            "column": "Daily Mud",
+            "value": "0"
+          },
+          {
+            "row_key": "Totals $:",
+            "column": "Well Mud",
+            "value": "0"
+          },
+          {
+            "row_key": "Totals $:",
+            "column": "Daily Total",
+            "value": "675,276"
+          },
+          {
+            "row_key": "Totals $:",
+            "column": "Well Total",
+            "value": "675,276"
+          },
+          {
+            "row_key": "Totals $:",
+            "column": "% Spent",
+            "value": "39.40 %"
+          }
+        ]
+      }
+    },
+    "tl-ak3-appx-28-p3-cost-fields": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T12:55:16.207Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "28,630 / 0"
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "718,166"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "01"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "1,714,090"
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "718,166"
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "1,714,090"
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "718,166"
+          }
+        ],
+        "complete": false,
+        "blanks_listed": false
+      }
+    },
+    "pg-ak3-eowr-p2": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T12:54:12.839Z",
+      "ground_truth": {
+        "phrases": [
+          {
+            "page": 2,
+            "phrases": [
+              "Executive Summary",
+              "Akutan Well AK-3 well was drilled to a vertical depth of 1,955 feet in 27 days, in contrast to the planned 1,700 feet in 30 days, including rig-up and rig-down time. The well was completed with blank and perforated liner from 755 feet to 1,955 feet. The well was planned as a continuous core well, and designed to intersect the resource so that it could be flowed for resource characterization. Three pressure and temperature surveys were conducted, with a maximum measured temperature of 329°F at about 500 feet. Horner calculations based on thermal recovery indicate a maximum formation temperature of 340°F at 400 feet, 334°F at 850 feet, and 310°F at the bottom of the hole. A flow test is planned for summer 2017."
+            ]
+          }
+        ]
+      }
+    },
+    "dg-akutan-abbreviations": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:05:51.156Z",
+      "ground_truth": {
+        "header_rows": 0,
+        "num_rows": 25,
+        "num_cols": 2,
+        "grid": [
+          [
+            "ADEC",
+            "Alaska Department of Environmental Conservation"
+          ],
+          [
+            "ADF&G",
+            "Alaska Department of Fish and Game"
+          ],
+          [
+            "ADNR",
+            "Alaska Department of Natural Resources"
+          ],
+          [
+            "AEA",
+            "Alaska Energy Authority"
+          ],
+          [
+            "AOGCC",
+            "Alaska Oil and Gas Conservation Commission"
+          ],
+          [
+            "BOPE",
+            "Blowout Prevention Equipment"
+          ],
+          [
+            "DOE",
+            "Department of Energy"
+          ],
+          [
+            "GOCAD",
+            "Geologic Object Computer Aided Drawing, geologic modeling software"
+          ],
+          [
+            "gpm",
+            "gallons per minute"
+          ],
+          [
+            "GRG",
+            "Geothermal Resource Group"
+          ],
+          [
+            "HSBV",
+            "Hot Springs Bay Valley"
+          ],
+          [
+            "HWT",
+            "Particular core rod thread design"
+          ],
+          [
+            "LOT",
+            "Leak-off test"
+          ],
+          [
+            "m",
+            "meters"
+          ],
+          [
+            "MRT",
+            "Maximum Reading Thermometer"
+          ],
+          [
+            "NEPA",
+            "National Environmental Policy Act"
+          ],
+          [
+            "ppf",
+            "pounds per foot"
+          ],
+          [
+            "ppg",
+            "pounds per gallon"
+          ],
+          [
+            "PT",
+            "Pressure, temperature, normally in reference to a downhole survey or tool"
+          ],
+          [
+            "SHPO",
+            "State Historic Preservation Office"
+          ],
+          [
+            "TD",
+            "Total Depth or Termination Depth"
+          ],
+          [
+            "TMT",
+            "Technical Monitoring Team"
+          ],
+          [
+            "TOTCO",
+            "Common trade name in use for single-shot inclination-only survey tool, mechanical inclination indicator"
+          ],
+          [
+            "VFJ",
+            "Valley Flush Joint casing connection"
+          ],
+          [
+            "WOC",
+            "Waiting on Cement"
+          ]
+        ]
+      }
+    },
+    "pg-ak3-eowr-p7": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T14:12:36.130Z",
+      "ground_truth": {
+        "phrases": [
+          {
+            "page": 7,
+            "phrases": [
+              "Archaeological and Historic Properties Review - The Alaska State Historic Preservation Office (SHPO) issued a finding on 20 May 2015, that no significant archaeological or historic properties would be adversely affected by the project, and that no further action was required.",
+              "Fish Habitat and Water Discharge - The Alaska Department of Fish and Game (ADF&G) issued Fish Habitat Permit 15-11-082, which sets conditions for water withdrawal and discharge in or near anadromous (i.e., salmon bearing) streams located in the project area.",
+              "Hydrostatic and Aquifer Pump Testing - The Alaska Department of Environmental Conservation (ADEC) issued General Permit Number AKG003008 for discharge of fluids from drilling operations into the impoundment structure identified in the drilling plan.",
+              "Water Withdrawal - The Alaska Department of Natural Resources (ADNR) concurred with the water withdrawals required to support drilling and campsite operations. By policy, ADNR will generally withhold issuance of the withdrawal permit until immediately prior to the withdrawal in 2016. However, ADNR provided a letter of explanation of the permitting process, and general concurrence with the withdrawal plan. The was be issued in May 2016.",
+              "Drilling Permit - Well design and technical specifications were submitted to the Alaska Oil and Gas Conservation Commission (AOGCC) in June 2015. On 13 August 2015, AOGCC issued Permit Number 215-080, API Number 50-295-20005-00-00, which authorized drilling of AK-3. Permit conditions were specified in the permit Letter of Transmittal. The City accepted the conditions, as stated.",
+              "Supplemental Information - As requested by the TMT, additional geophysical data interpretation was completed, the results of which were set forth in a report from GRG (Appendix 1-Targeting Report). The City also acquired all property rights necessary for drilling operations. Copies of the exploration agreements were provided to AEA and DOE.",
+              "Drilling Summary",
+              "The AK-3 wellhead is located in Hot Springs Bay Valley at the following geographic coordinates:",
+              " WGS-84 UTM Zone 3, 443969 E, 6000805 N,",
+              " Alaska State Base Plane Coordinates NAD 27 Zone 7, x-126726.1, y-78180.6, Ground Elevation 41' ASL.",
+              "These coordinates were determined by a handheld Geographical Positioning System device in the field and converted to the Alaska State Base Plane with Geographical Information System software. The final wellsite has not yet been surveyed by a licensed surveyor,",
+              "Well AK-3 was spud on 18 August and the rig was released 5 September 2016, a total of 19 days, with 27 days onsite, when rig up and rig down time are included. Drilling operations were conducted 24-hours a day, in two shifts. Drilling was supervised by GRG subcontractor Monty Keown and a site supervisor from the City of Akutan was onsite at all times. The well was drilled to a vertical depth of 1,955 in contrast to the planned 1,700'. The well was completed with HRQ (3-½\" ID), 8 ppf, blank and perforated liner from 755' to 1,955', set on bottom. Totco-type single shot drift surveys were run at 100' to 200' intervals, and showed a maximum inclination of 1.75º at 1,500' and 1º at 1,700'. A comparison of planned versus actual days versus depth is shown in Figure 2.",
+              "While drilling, two steam kicks occurred. The first kick was observed at 150' and was controlled by pumping cold water to cool the well (as planned). The second kick occurred at 170'. Control was complicated by a plugged core inner barrel, and took almost three days and two cement plugs to resolve. The planned and actual completions are tabulated in Table 1 and 2 below. The actual completion is displayed graphically in Figure 3."
+            ]
+          }
+        ]
+      }
+    },
+    "jn-eowr-56-32-p8-9": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:58:24.896Z",
+      "ground_truth": {
+        "pages": [
+          8,
+          9
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p9-10": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:58:41.913Z",
+      "ground_truth": {
+        "pages": [
+          9,
+          10
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p10-11": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:58:56.322Z",
+      "ground_truth": {
+        "pages": [
+          10,
+          11
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p14-15": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:59:09.537Z",
+      "ground_truth": {
+        "pages": [
+          14,
+          15
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p17-18": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:59:20.810Z",
+      "ground_truth": {
+        "pages": [
+          17,
+          18
+        ],
+        "expected": "joined"
+      }
+    },
+    "dg-forge-directional-survey": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T07:17:22.337Z",
+      "ground_truth": {
+        "header_rows": 2,
+        "num_rows": 21,
+        "num_cols": 10,
+        "grid": [
+          [
+            "Survey Type",
+            "Measured Depth",
+            "Inc (deg)",
+            "Azimuth (deg)",
+            "TVD (ft)",
+            "Coordinates",
+            "",
+            "Closure (ft)",
+            "Vertical Section (ft)",
+            "Dogleg Severity"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "N-S (ft)",
+            "E-W (ft)",
+            "",
+            "",
+            ""
+          ],
+          [
+            "**TieIn",
+            "0.0",
+            "0.00",
+            "0",
+            "0.0",
+            "0.0",
+            "0.0",
+            "",
+            "0.0",
+            ""
+          ],
+          [
+            "MWD",
+            "201.0",
+            "0.22",
+            "63.64",
+            "201.0",
+            "0.2",
+            "0.3",
+            "0.4",
+            "0.2",
+            "0.109"
+          ],
+          [
+            "MWD",
+            "292.0",
+            "0.43",
+            "44.92",
+            "292.0",
+            "0.5",
+            "0.7",
+            "0.9",
+            "0.5",
+            "0.256"
+          ],
+          [
+            "MWD",
+            "401.0",
+            "0.70",
+            "31.38",
+            "401.0",
+            "1.3",
+            "1.4",
+            "1.9",
+            "1.3",
+            "0.275"
+          ],
+          [
+            "MWD",
+            "493.0",
+            "0.70",
+            "352.1",
+            "493.0",
+            "2.4",
+            "1.6",
+            "2.9",
+            "2.4",
+            "0.511"
+          ],
+          [
+            "MWD",
+            "585.0",
+            "1.14",
+            "358.25",
+            "585.0",
+            "3.9",
+            "1.5",
+            "4.1",
+            "3.9",
+            "0.489"
+          ],
+          [
+            "MWD",
+            "676.0",
+            "1.05",
+            "258.25",
+            "676.0",
+            "4.6",
+            "0.6",
+            "4.6",
+            "4.6",
+            "1.845"
+          ],
+          [
+            "MWD",
+            "767.0",
+            "1.36",
+            "355",
+            "767.0",
+            "5.5",
+            "-0.3",
+            "5.5",
+            "5.5",
+            "1.992"
+          ],
+          [
+            "MWD",
+            "858.0",
+            "1.54",
+            "7.21",
+            "857.9",
+            "7.8",
+            "-0.2",
+            "7.8",
+            "7.8",
+            "0.392"
+          ],
+          [
+            "MWD",
+            "949.0",
+            "1.41",
+            "6.33",
+            "948.9",
+            "10.1",
+            "0.1",
+            "10.1",
+            "10.1",
+            "0.145"
+          ],
+          [
+            "MWD",
+            "1,040.0",
+            "1.54",
+            "10.46",
+            "1,039.9",
+            "12.4",
+            "0.4",
+            "12.4",
+            "12.4",
+            "0.184"
+          ],
+          [
+            "MWD",
+            "1,135.0",
+            "1.71",
+            "5.63",
+            "1,134.8",
+            "15.1",
+            "0.8",
+            "15.1",
+            "15.1",
+            "0.230"
+          ],
+          [
+            "MWD",
+            "1,230.0",
+            "1.85",
+            "13.45",
+            "1,229.8",
+            "18.0",
+            "1.3",
+            "18.0",
+            "18.0",
+            "0.295"
+          ],
+          [
+            "MWD",
+            "1,325.0",
+            "1.85",
+            "16.88",
+            "1,324.7",
+            "21.0",
+            "2.1",
+            "21.1",
+            "21.0",
+            "0.117"
+          ],
+          [
+            "MWD",
+            "1,419.0",
+            "2.02",
+            "16.7",
+            "1,418.7",
+            "24.0",
+            "3.0",
+            "24.2",
+            "24.0",
+            "0.181"
+          ],
+          [
+            "MWD",
+            "1,514.0",
+            "1.36",
+            "30.5",
+            "1,513.6",
+            "26.6",
+            "4.1",
+            "26.9",
+            "26.6",
+            "0.811"
+          ],
+          [
+            "MWD",
+            "1,608.0",
+            "1.54",
+            "37.53",
+            "1,607.6",
+            "28.5",
+            "5.4",
+            "29.0",
+            "28.5",
+            "0.269"
+          ],
+          [
+            "MWD",
+            "1,703.0",
+            "1.71",
+            "43.6",
+            "1,702.6",
+            "30.6",
+            "7.1",
+            "31.4",
+            "30.6",
+            "0.254"
+          ],
+          [
+            "MWD",
+            "1,798.0",
+            "1.98",
+            "49.14",
+            "1,797.5",
+            "32.7",
+            "9.4",
+            "34.0",
+            "32.7",
+            "0.340"
+          ]
+        ]
+      }
+    },
+    "jn-eowr-56-32-p22-23": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:59:34.451Z",
+      "ground_truth": {
+        "pages": [
+          22,
+          23
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p23-24": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:59:44.442Z",
+      "ground_truth": {
+        "pages": [
+          23,
+          24
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p24-25": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T13:59:50.481Z",
+      "ground_truth": {
+        "pages": [
+          24,
+          25
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p25-26": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:00:03.559Z",
+      "ground_truth": {
+        "pages": [
+          25,
+          26
+        ],
+        "expected": "joined"
+      }
+    },
+    "pg-eowr-56-32-p31": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T12:56:41.166Z",
+      "ground_truth": {
+        "phrases": [
+          {
+            "page": 31,
+            "phrases": [
+              "Table 6: Basic drilling parameters for 17-1/2 in. section"
+            ]
+          }
+        ]
+      }
+    },
+    "dg-forge-fluid-parameters": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:06:26.246Z",
+      "ground_truth": {
+        "header_rows": 0,
+        "num_rows": 10,
+        "num_cols": 2,
+        "grid": [
+          [
+            "Hole Size",
+            "17-1/2 in."
+          ],
+          [
+            "Casing Size",
+            "13-3/8 in."
+          ],
+          [
+            "Mud Type",
+            "Lime/Gel/Water System"
+          ],
+          [
+            "Mud Weight (ppg)",
+            "8.6 – 9.2"
+          ],
+          [
+            "Viscosity (sec)",
+            "50-60+"
+          ],
+          [
+            "Filtrate (ML)",
+            "< 20"
+          ],
+          [
+            "Total Mud Volume",
+            "400 bbls (300 bbls surface volume)"
+          ],
+          [
+            "Directional Program",
+            "NA – Vertical Hole"
+          ],
+          [
+            "Formations",
+            "Surface Alluvium"
+          ],
+          [
+            "Interval BHT",
+            "< 100ºF"
+          ]
+        ]
+      }
+    },
+    "jn-eowr-56-32-p41-42": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:00:20.406Z",
+      "ground_truth": {
+        "pages": [
+          41,
+          42
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p57-58": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:00:29.914Z",
+      "ground_truth": {
+        "pages": [
+          57,
+          58
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p80-81": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:01:04.721Z",
+      "ground_truth": {
+        "pages": [
+          80,
+          81
+        ],
+        "expected": "joined"
+      }
+    },
+    "jn-eowr-56-32-p81-82": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:01:13.445Z",
+      "ground_truth": {
+        "pages": [
+          81,
+          82
+        ],
+        "expected": "joined"
+      }
+    },
+    "an-forge-daily-header": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T14:31:51.887Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "identity",
+            "key": "Well ID:",
+            "value": "Forge 68-32"
+          },
+          {
+            "block": "identity",
+            "key": "Job ID:",
+            "value": "Original"
+          },
+          {
+            "block": "identity",
+            "key": "Well Name:",
+            "value": "68-32"
+          },
+          {
+            "block": "identity",
+            "key": "Sect:",
+            "value": "26"
+          },
+          {
+            "block": "identity",
+            "key": "Town:",
+            "value": "26S"
+          },
+          {
+            "block": "identity",
+            "key": "Rng:",
+            "value": "9W"
+          },
+          {
+            "block": "identity",
+            "key": "County:",
+            "value": "Beaver"
+          },
+          {
+            "block": "identity",
+            "key": "State:",
+            "value": "UT"
+          },
+          {
+            "block": "identity",
+            "key": "Report No:",
+            "value": "1"
+          },
+          {
+            "block": "identity",
+            "key": "Report For",
+            "value": "01-Mar-19"
+          },
+          {
+            "block": "well",
+            "key": "Operator:",
+            "value": "University of Utah"
+          },
+          {
+            "block": "well",
+            "key": "Rig:",
+            "value": "#10031"
+          },
+          {
+            "block": "well",
+            "key": "Spud Date:",
+            "value": "09-Mar-19"
+          },
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Measured Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Working Interest:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Wellbore:",
+            "value": "Original Wellbore"
+          },
+          {
+            "block": "well",
+            "key": "Vertical Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "well",
+            "key": "Last Casing:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "RKB Elevation (ft):",
+            "value": "0.00"
+          },
+          {
+            "block": "well",
+            "key": "Proposed TD (ft):",
+            "value": "1000"
+          },
+          {
+            "block": "well",
+            "key": "Next Casing:",
+            "value": "14.000 at 60"
+          },
+          {
+            "block": "well",
+            "key": "Hole Made (ft) / Hrs:",
+            "value": "0 / 0.0"
+          },
+          {
+            "block": "well",
+            "key": "Last BOP Test:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Average ROP (ft/hr):",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Next BOP Test:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "well",
+            "key": "Flat Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "well",
+            "key": "Total Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "well",
+            "key": "Days On Location:",
+            "value": "1"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "operations",
+            "key": "Current Ops:",
+            "value": "Waiting on daylight and remainder of loads for rig up."
+          },
+          {
+            "block": "operations",
+            "key": "Planned Ops:",
+            "value": "Continue unloading equipment."
+          },
+          {
+            "block": "operations",
+            "key": "Toolpusher:",
+            "value": ""
+          },
+          {
+            "block": "operations",
+            "key": "Supervisors:",
+            "value": "Randy Baldwin"
+          },
+          {
+            "block": "operations",
+            "key": "Tel No.:",
+            "value": ""
+          },
+          {
+            "block": "operations",
+            "key": "Comments:",
+            "value": "3 loads of the rig arrived on Feb 28."
+          }
+        ],
+        "complete": false,
+        "blanks_listed": true
+      }
+    },
+    "dg-forge-daily-report": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T14:44:55.918Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "Header",
+            "key": "Report No:",
+            "value": "1"
+          },
+          {
+            "block": "Header",
+            "key": "Report For",
+            "value": "01-Mar-19"
+          },
+          {
+            "block": "Header",
+            "key": "Well ID:",
+            "value": "Forge 68-32"
+          },
+          {
+            "block": "Header",
+            "key": "Well Name:",
+            "value": "68-32"
+          },
+          {
+            "block": "Header",
+            "key": "Job ID:",
+            "value": "Original"
+          },
+          {
+            "block": "Header",
+            "key": "Sect:",
+            "value": "26"
+          },
+          {
+            "block": "Header",
+            "key": "Town:",
+            "value": "26S"
+          },
+          {
+            "block": "Header",
+            "key": "Rng:",
+            "value": "9W"
+          },
+          {
+            "block": "Header",
+            "key": "County:",
+            "value": "Beaver"
+          },
+          {
+            "block": "Header",
+            "key": "State:",
+            "value": "UT"
+          },
+          {
+            "block": "Well",
+            "key": "Operator:",
+            "value": "University of Utah"
+          },
+          {
+            "block": "Well",
+            "key": "Rig:",
+            "value": "#10031"
+          },
+          {
+            "block": "Well",
+            "key": "Spud Date:",
+            "value": "09-Mar-19"
+          },
+          {
+            "block": "Well",
+            "key": "Measured Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "Well",
+            "key": "Wellbore:",
+            "value": "Original Wellbore"
+          },
+          {
+            "block": "Well",
+            "key": "Vertical Depth (ft):",
+            "value": "0"
+          },
+          {
+            "block": "Well",
+            "key": "RKB Elevation (ft):",
+            "value": "0.00"
+          },
+          {
+            "block": "Well",
+            "key": "Proposed TD (ft):",
+            "value": "1000"
+          },
+          {
+            "block": "Well",
+            "key": "Next Casing:",
+            "value": "14.000 at 60"
+          },
+          {
+            "block": "Well",
+            "key": "Hole Made (ft) / Hrs:",
+            "value": "0 / 0.0"
+          },
+          {
+            "block": "Well",
+            "key": "Drilling Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "Well",
+            "key": "Flat Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "Well",
+            "key": "Total Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "Well",
+            "key": "Days On Location:",
+            "value": "1"
+          },
+          {
+            "block": "Well",
+            "key": "Current Ops:",
+            "value": "Waiting on daylight and remainder of loads for rig up."
+          },
+          {
+            "block": "Well",
+            "key": "Planned Ops:",
+            "value": "Continue unloading equipment."
+          },
+          {
+            "block": "Well",
+            "key": "Supervisors:",
+            "value": "Randy Baldwin"
+          },
+          {
+            "block": "Well",
+            "key": "Comments:",
+            "value": "3 loads of the rig arrived on Feb 28."
+          },
+          {
+            "block": "Cost",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---"
+          },
+          {
+            "block": "Cost",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "Cost",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "Cost",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "Cost",
+            "key": "Well Cost ($):",
+            "value": "---"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "From",
+            "value": "6:00"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "To",
+            "value": "18:00"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "Elapsed",
+            "value": "12.00"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "End MD(ft)",
+            "value": "0"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "Code",
+            "value": "1-39"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "Operations Description",
+            "value": "Rollins graded road to rig. Spotted 2 each 500 bbl baker tanks. Unloaded 45 joints of 5-1/2\" 17# casing and 21 joints of 9-5/8\" 36# casing on 58 pad."
+          },
+          {
+            "block": "Operations Summary",
+            "key": "From",
+            "value": "18:00"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "To",
+            "value": "0:00"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "Elapsed",
+            "value": "6.00"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "End MD(ft)",
+            "value": "0"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "Code",
+            "value": "2-99"
+          },
+          {
+            "block": "Operations Summary",
+            "key": "Operations Description",
+            "value": "Waiting on day ligth"
+          },
+          {
+            "block": "Bit/BHA Information",
+            "key": "",
+            "value": "No Bit Information for this report."
+          },
+          {
+            "block": "Bit/BHA Information",
+            "key": "BHA",
+            "value": "None"
+          },
+          {
+            "block": "Mud Reports",
+            "key": "",
+            "value": "No Mud Records for this report."
+          },
+          {
+            "block": "Drilling Parameters",
+            "key": "",
+            "value": "No Drilling Parameters Records for this report."
+          },
+          {
+            "block": "Mud Log",
+            "key": "",
+            "value": "No Mud Log Information for this report."
+          },
+          {
+            "block": "Inventory",
+            "key": "",
+            "value": "No Inventory Records for this report."
+          },
+          {
+            "block": "Safety Information",
+            "key": "Oper:",
+            "value": "1"
+          },
+          {
+            "block": "Safety Information",
+            "key": "Cont:",
+            "value": "0"
+          },
+          {
+            "block": "Safety Information",
+            "key": "Serv:",
+            "value": "0"
+          },
+          {
+            "block": "Safety Information",
+            "key": "Othr:",
+            "value": "1"
+          },
+          {
+            "block": "Safety Information",
+            "key": "Total Personnel:",
+            "value": "2"
+          },
+          {
+            "block": "Safety Information",
+            "key": "Hours:",
+            "value": "0"
+          },
+          {
+            "block": "Environment",
+            "key": "Cum. Water Hauled:",
+            "value": "0.000 acre-ft"
+          },
+          {
+            "block": "Rig/Weather Information",
+            "key": "",
+            "value": "No Rig Information for this report."
+          },
+          {
+            "block": "Rig/Weather Information",
+            "key": "",
+            "value": "No Weather Information for this report."
+          }
+        ],
+        "complete": false,
+        "blanks_listed": false
+      }
+    },
+    "pg-eowr-68-32-p18": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T14:15:33.617Z",
+      "ground_truth": {
+        "phrases": [
+          {
+            "page": 18,
+            "phrases": [
+              "Report For 02-Mar-19 2 Report No: Sect: 26 Town: 26S Rng: 9W County: Beaver State: UT"
+            ]
+          }
+        ]
+      }
+    },
+    "an-forge68-activity-detail": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T07:20:15.827Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 55,
+        "num_cols": 9,
+        "grid": [
+          [
+            "Rpt. No.",
+            "Date",
+            "Time",
+            "To",
+            "Hrs",
+            "End MD",
+            "Ops Code",
+            "Activity Description",
+            "Non-Prod."
+          ],
+          [
+            "1",
+            "01-Mar-19",
+            "06:00",
+            "18:00",
+            "12",
+            "0",
+            "1-39",
+            "Rollins graded road to rig. Spotted 2 each 500 bbl baker tanks. Unloaded 45 joints of 5-1/2\" 17# casing and 21 joints of 9-5/8\" 36# casing on 58 pad.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on day ligth",
+            ""
+          ],
+          [
+            "2",
+            "02-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on day light",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "18:00",
+            "12",
+            "0",
+            "1-39",
+            "Received and unloaded 4 more loads of the rig",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "3",
+            "03-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "18:00",
+            "12",
+            "0",
+            "1-39",
+            "Waiting on rest of the rig from Colorado.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "4",
+            "04-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "19:00",
+            "13",
+            "0",
+            "1-39",
+            "3 Hydroresource hands arrived. Rollins graded dirt road. Received and unloaded an additional 45 joints of 5-1/2\" 17# casing. Total of approx 4,000 ft of 5-1/2\" and approx 800 ft 9-5/8\" casings. Received and unloaded 120 ft of 14\" 0.375\" thick conductor pipe. Rollins put 160 bbls of water in each of the baker tanks on each location. Conductor drilling rig arrived on location at 19:00 hrs.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "19:00",
+            "00:00",
+            "5",
+            "0",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "5",
+            "05-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "0",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "18:00",
+            "12",
+            "68.7",
+            "1-39",
+            "Received 4 more rig loads. Drilled 24\" hole to 63 ft ground level on both pads. Installed 14\",3/8\" wall thickness casing to 63 ft ground level. 70 ft KB. Cement with tremie pipe and concrete pump truck to surface with 6.5 cu yards on both pads.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "6",
+            "06-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on Daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "18:00",
+            "12",
+            "68.7",
+            "1-39",
+            "Spotted rig sub base over well. Backed up rig onto sub base. Raised rig legs. Raised derrick. Spotted dog house, generator house, storage connex, fuel tank, light plants and mud pits.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "7",
+            "07-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "18:00",
+            "12",
+            "68.7",
+            "1-39",
+            "Weld on well head. Installed rotating head. Installed shaker and gas buster. Spotted mud pump and pipe handler. Rigged up rig floor. Received 2 loads of water.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "8",
+            "08-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "18:00",
+            "12",
+            "68.7",
+            "1-39",
+            "Spotted mud pit. Fabricated new pump discharge and suction lines. Rigged up lights, hand rails, fuel lines, and electrical lines. Filled pit with water.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "18:00",
+            "00:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "9",
+            "09-Mar-19",
+            "00:00",
+            "06:00",
+            "6",
+            "68.7",
+            "2-99",
+            "Waiting on daylight.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "12:30",
+            "6.5",
+            "68.7",
+            "1-01",
+            "Rigged up. Prepared to spud.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "12:30",
+            "13:00",
+            "0.5",
+            "68.7",
+            "4-98",
+            "Held Pre-Spud safety meeting.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "13:00",
+            "20:00",
+            "7",
+            "537",
+            "3-2-1",
+            "Rotary drilled 8-3/4\" hole from 69 ft to 537 ft with full returns. ROP=60 ft/hr. WOB= 1k. RPM=60. SPM=60. SPP=500 psi. GPM=420",
+            ""
+          ],
+          [
+            "",
+            "",
+            "20:00",
+            "21:30",
+            "1.5",
+            "537",
+            "8-8",
+            "Worked on light plant generator. Light plant overheated and shut down.",
+            "X"
+          ],
+          [
+            "",
+            "",
+            "21:30",
+            "00:00",
+            "2.5",
+            "636",
+            "3-2-1",
+            "Rotary drilled 8-3/4\" hole from 537 ft to 636 ft with full returns. ROP=60 ft/hr. WOB= 1k. RPM=65. SPM=60. SPP=500 psi. GPM=420.",
+            ""
+          ],
+          [
+            "10",
+            "10-Mar-19",
+            "00:00",
+            "15:00",
+            "15",
+            "1000",
+            "3-2-1",
+            "Time drilled 8-3/4\" hole from 636' to 1,000' with full returns. ROP=28 ft/hr. WOB= 1k. RPM=65. SPM=60. SPP=500 psi. GPM=420. Survey @ 776' Inc 0.6*, 986', Inc 1.8*.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "15:00",
+            "20:00",
+            "5",
+            "1000",
+            "4-5-1",
+            "Circulated hole. Dug displacement ditch for cement job.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "20:00",
+            "21:00",
+            "1",
+            "1000",
+            "4-27",
+            "Wiper trip to 600'. No tight or over pull spots on trip.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "21:00",
+            "00:00",
+            "3",
+            "1000",
+            "4-5-1",
+            "Circulated while load casing on trailer.",
+            ""
+          ],
+          [
+            "11",
+            "11-Mar-19",
+            "00:00",
+            "01:00",
+            "1",
+            "1000",
+            "10-5-1",
+            "Circulated while load 5-1/2\" casing on trailer.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "01:00",
+            "02:00",
+            "1",
+            "1000",
+            "11-6-3",
+            "RIH with drill pipe to 996'.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "02:00",
+            "05:00",
+            "3",
+            "1000",
+            "11-5-1",
+            "Circulated hole clean for 5-1/2\" casing. Washed and clean out 4' of soft fill and circulated hole with full returns.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "05:00",
+            "06:00",
+            "1",
+            "1000",
+            "10-6-4",
+            "Pulled out of the hole with drill pipe.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "07:30",
+            "1.5",
+            "1000",
+            "3-6-2",
+            "Pulled of the hole with the BHA, break out bit and crossovers subs and lay down.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "07:30",
+            "09:00",
+            "1.5",
+            "1000",
+            "4-12-1",
+            "Prepare rig floor to run casing. Move out drill pipe and DCs. Set in casing trailer.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "09:00",
+            "09:15",
+            "0.25",
+            "1000",
+            "4-98",
+            "Held safety meeting to run 5-1/2\" casing to 978' .",
+            ""
+          ],
+          [
+            "",
+            "",
+            "09:15",
+            "12:30",
+            "3.25",
+            "1000",
+            "4-12-1",
+            "Drifted and ran 5-1/2\" casing to 978'.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "12:30",
+            "13:00",
+            "0.5",
+            "1000",
+            "4-56",
+            "Rig up to cement casing. Held safety meeting. Rigged up cementing lines.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "13:00",
+            "15:00",
+            "2",
+            "1000",
+            "CMTP",
+            "Performed primary cement job. Pumped 20 bbls of 8.33 ppg @ 4.0 bpm cement flush with green dye. Pumped 81.6 bbls of 15.8 ppg Portland cement @ 3.5 bpm. Cleared cement from cement line with 8.33 ppg fresh water. Pumped displacement water and casing wiper plug with 21.6 bbls of 8.33 ppg fresh water@ 3.0 bpm. Bumped plug with 1,400 psi. Float held and release psi. CIP @ 14:40 hrs. Rigged down cementers.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "15:00",
+            "00:00",
+            "9",
+            "1000",
+            "6-13",
+            "Waited on cement. Check top of cement @ 20:00 hrs. Cement at 30' from RKB. Moved pipe handling equipment, mud pits, water tank.",
+            ""
+          ],
+          [
+            "12",
+            "12-Mar-19",
+            "00:00",
+            "00:30",
+            "0.5",
+            "1000",
+            "6-35",
+            "Cutoff 5-1/2\" casing at above rotating head. Laid down cut off section.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "00:30",
+            "02:30",
+            "2",
+            "1000",
+            "1-01",
+            "Ready mast and lay over mast. Rig down and load out rig floor. Jack down mast section and move out.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "02:30",
+            "03:30",
+            "1",
+            "1000",
+            "6-35",
+            "Cut off conductor pipe and remove rotating head. Ran wire line and found top of cement at 24' from ground level.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "03:30",
+            "06:00",
+            "2.5",
+            "1000",
+            "1-01",
+            "Clean up location with back hoe.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "06:00",
+            "09:00",
+            "3",
+            "1000",
+            "6-35",
+            "Prepared 5-1/2\" casing for well head. Weld on well head and 2\" side outlet valve.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "09:00",
+            "10:00",
+            "1",
+            "1000",
+            "3-58",
+            "Run wire line to 928' tagged up.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "10:00",
+            "10:30",
+            "0.5",
+            "1000",
+            "6-35",
+            "Install well head cap and 2\" valve to secure well.",
+            ""
+          ],
+          [
+            "",
+            "",
+            "10:30",
+            "00:00",
+            "13.5",
+            "1000",
+            "1-01",
+            "Continue to move rig equipment to 78-32 well site. Set in mud pits, water tank, spot mask section jack up and raise mast. Set in floor section. Doghouse/parts house combo house. Set in light plant. Set in mud pump. Rig up hoses and flow lines. Truck over mud from Baker tanks to mud pits.",
+            ""
+          ],
+          [
+            "13",
+            "26-Mar-19",
+            "00:00",
+            "08:00",
+            "8",
+            "1000",
+            "SEPTRT",
+            "Prior to 3/26 operation ran 1.5\" PVC to wiper plug and blew 5.5\" dry",
+            ""
+          ],
+          [
+            "",
+            "",
+            "08:00",
+            "16:00",
+            "8",
+            "1000",
+            "SEPTRT",
+            "Dump 1 each 50# sack of swimming pool sand in dry well, changed instrument springs due to tight fit, Ran instrument in well using deploying spools sent to project, once instrument tagged bottom dump 1 each 50# bag of swimming pool sand, relaxed cables in well bore, removed them from spools, installed water proof cap assembly with cables threaded through supply line NOTE: installed zip ties every 50'",
+            ""
+          ]
+        ]
+      }
+    },
+    "tl-eowr-68-32-p35-string-components": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-07T14:07:04.125Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 5,
+        "num_cols": 9,
+        "grid": [
+          [
+            "No. Items",
+            "Item Type",
+            "Length (ft)",
+            "O.D.(ins)",
+            "I.D. (ins)",
+            "Weight (lbs)",
+            "Grade",
+            "Connection",
+            "Torque (ft lbs)"
+          ],
+          [
+            "1",
+            "SHOE",
+            "2.00",
+            "6.000",
+            "4.892",
+            "",
+            "",
+            "BUTT",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "44.58",
+            "5.500",
+            "4.892",
+            "17.0",
+            "K-55",
+            "BUTT",
+            ""
+          ],
+          [
+            "1",
+            "FLOAT",
+            "1.05",
+            "6.000",
+            "4.892",
+            "",
+            "",
+            "BUTT",
+            ""
+          ],
+          [
+            "21",
+            "JOINT",
+            "933.22",
+            "5.500",
+            "4.892",
+            "17.0",
+            "K-55",
+            "BUTT",
+            ""
+          ]
+        ]
+      }
+    },
+    "dg-akutan-directional-survey": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T07:28:47.433Z",
+      "ground_truth": {
+        "header_rows": 2,
+        "num_rows": 19,
+        "num_cols": 10,
+        "grid": [
+          [
+            "Survey Type",
+            "Meas. Depth (ft)",
+            "Inc. (deg)",
+            "Azimuth (deg)",
+            "TVD (ft)",
+            "Coordinates",
+            "",
+            "Closure (ft)",
+            "Vertical Section (ft)",
+            "Dog Leg Severity (deg/100)"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "N-S (ft)",
+            "E-W (ft)",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Well Bore: Original Well Bore Plane of Vertical Section: 0",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "** TieIn",
+            "0.0",
+            "0.00",
+            "0",
+            "0.0",
+            "0.0",
+            "0.0",
+            "",
+            "0.0",
+            ""
+          ],
+          [
+            "TOTCO",
+            "100.0",
+            "0.50",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "129.0",
+            "0.50",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "200.0",
+            "0.75",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "300.0",
+            "0.25",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "400.0",
+            "0.25",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "500.0",
+            "0.25",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "600.0",
+            "1.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "700.0",
+            "1.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "800.0",
+            "1.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "900.0",
+            "0.75",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "1,100.0",
+            "1.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "1,300.0",
+            "1.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "1,500.0",
+            "1.75",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "1,700.0",
+            "1.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "TOTCO",
+            "1,900.0",
+            "2.00",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    "dg-akutan-bit-summary": {
+      "status": "approved",
+      "edited": true,
+      "note": "Nozzles - 1/32 has 8 empty sub-columns in PDF, collapsed to 1 empty column",
+      "reviewed_at": "2026-12-08T07:31:20.089Z",
+      "ground_truth": {
+        "header_rows": 2,
+        "num_rows": 11,
+        "num_cols": 26,
+        "grid": [
+          [
+            "No",
+            "Run",
+            "Dia",
+            "Manuf",
+            "Mode",
+            "Serial No",
+            "Nozzles - 1/32",
+            "TF",
+            "Date/Time",
+            "Depth - ft",
+            "",
+            "Hole Mad",
+            "Hr",
+            "RO",
+            "WO",
+            "RP",
+            "Flo",
+            "MW",
+            "Gradin",
+            "",
+            "",
+            "",
+            "",
+            "Gg",
+            "Oth",
+            "Pull"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "In",
+            "Ou",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "In",
+            "Out",
+            "Major",
+            "Loc",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Well ID: AK-3 Well Name: AK-3",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "4.835",
+            "ADT",
+            "6AO",
+            "6B5437",
+            "",
+            "",
+            "18-Aug-16 12:00",
+            "0",
+            "49",
+            "49",
+            "4.0",
+            "12.3",
+            "",
+            "",
+            "",
+            "9.00",
+            "1",
+            "1",
+            "NO",
+            "A",
+            "0",
+            "0",
+            "NO",
+            "TD"
+          ],
+          [
+            "2",
+            "1",
+            "10.750",
+            "MAJOR",
+            "Hole Opener",
+            "",
+            "",
+            "",
+            "18-Aug-16 16:30",
+            "4",
+            "42",
+            "38",
+            "7.5",
+            "5.1",
+            "5000",
+            "65",
+            "35",
+            "9.20",
+            "1",
+            "1",
+            "NO",
+            "A",
+            "E",
+            "0",
+            "NO",
+            "TD"
+          ],
+          [
+            "3",
+            "1",
+            "4.835",
+            "ADT",
+            "8 AM",
+            "6B2837",
+            "",
+            "",
+            "19-Aug-16 21:30",
+            "49",
+            "176",
+            "127",
+            "14.5",
+            "8.8",
+            "3000",
+            "425",
+            "18",
+            "8.60",
+            "2",
+            "1",
+            "NO",
+            "A",
+            "N",
+            "0",
+            "NO",
+            "HP"
+          ],
+          [
+            "4",
+            "1",
+            "7.500",
+            "MAJOR",
+            "Hole opener",
+            "",
+            "",
+            "",
+            "23-Aug-16 13:00",
+            "40",
+            "225",
+            "185",
+            "20.0",
+            "9.3",
+            "2500",
+            "175",
+            "35",
+            "9.40",
+            "1",
+            "1",
+            "NO",
+            "A",
+            "E",
+            "0",
+            "NO",
+            "TD"
+          ],
+          [
+            "5",
+            "1",
+            "4.835",
+            "ADT",
+            "8 AM",
+            "6B2838",
+            "",
+            "0.000",
+            "26-Aug-16 19:30",
+            "225",
+            "805",
+            "580",
+            "56.5",
+            "10.3",
+            "1500",
+            "425",
+            "18",
+            "8.50",
+            "4",
+            "4",
+            "NO",
+            "A",
+            "0",
+            "0",
+            "NO",
+            "TD"
+          ],
+          [
+            "6",
+            "1",
+            "3.825",
+            "ADT",
+            "8 AM",
+            "6B3977",
+            "",
+            "",
+            "30-Aug-16 16:00",
+            "680",
+            "1300",
+            "620",
+            "44.5",
+            "16.4",
+            "1500",
+            "525",
+            "18",
+            "8.40",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "7",
+            "1",
+            "3.825",
+            "ADT",
+            "8 AM",
+            "6B3981",
+            "",
+            "",
+            "01-Sep-16 18:30",
+            "1300",
+            "1919",
+            "619",
+            "50.5",
+            "12.3",
+            "1500",
+            "525",
+            "18",
+            "8.40",
+            "8",
+            "8",
+            "RG",
+            "A",
+            "",
+            "0",
+            "NO",
+            "PP"
+          ],
+          [
+            "8",
+            "1",
+            "3.825",
+            "ADT",
+            "8 AM",
+            "6B3763",
+            "",
+            "0.000",
+            "04-Sep-16 13:00",
+            "1919",
+            "1955",
+            "36",
+            "3.0",
+            "12.0",
+            "1500",
+            "525",
+            "18",
+            "8.40",
+            "1",
+            "1",
+            "NO",
+            "A",
+            "",
+            "0",
+            "NO",
+            "TD"
+          ]
+        ]
+      }
+    },
+    "dg-akutan-casing": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T07:27:08.198Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 3,
+        "num_cols": 9,
+        "grid": [
+          [
+            "No. Items",
+            "Item Type",
+            "Length (ft)",
+            "O.D.(ins)",
+            "I.D. (ins)",
+            "Weight (lbs)",
+            "Grade",
+            "Connection",
+            "Torque (ft lbs)"
+          ],
+          [
+            "1",
+            "JOINT",
+            "21.00",
+            "8.650",
+            "8.000",
+            "",
+            "OTHER",
+            "WELD",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "20.20",
+            "8.650",
+            "8.000",
+            "",
+            "OTHER",
+            "WELD",
+            ""
+          ]
+        ]
+      }
+    },
+    "an-akutan-liner-components": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T08:11:41.344Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 43,
+        "num_cols": 9,
+        "grid": [
+          [
+            "No. Items",
+            "Item Type",
+            "Length (ft)",
+            "O.D.(ins)",
+            "I.D. (ins)",
+            "Weight (lbs)",
+            "Grade",
+            "Connection",
+            "Torque (ft lbs)"
+          ],
+          [
+            "1",
+            "PERF",
+            "150.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "10.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "4",
+            "PERF",
+            "40.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ],
+          [
+            "1",
+            "JOINT",
+            "50.00",
+            "3.500",
+            "3.060",
+            "7.7",
+            "HQ",
+            "HRQ",
+            ""
+          ]
+        ]
+      }
+    },
+    "dg-akutan-cement": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T08:11:14.815Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 13,
+        "num_cols": 4,
+        "grid": [
+          [
+            "Cement Job Information",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Start Date/Time:",
+            "29-Aug-16 22:30",
+            "Well Bore:",
+            "Original Well Bore"
+          ],
+          [
+            "Job Type:",
+            "SECONDARY",
+            "String OD (ins):",
+            "4.500"
+          ],
+          [
+            "Well Section:",
+            "PROD",
+            "String Type:",
+            "FULL"
+          ],
+          [
+            "Cementing Co:",
+            "MAJOR",
+            "Cementing Engineer:",
+            ""
+          ],
+          [
+            "Secondary Job Details",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Remedial Type:",
+            "ZONE",
+            "No. of Attempts:",
+            "2"
+          ],
+          [
+            "Breakdown Pressure (psi):",
+            "100",
+            "Breakdown Rate (bbls/min):",
+            ""
+          ],
+          [
+            "Init. Injectn Pressure (psi):",
+            "170",
+            "Initial Injectn Rate(bbls/min):",
+            ""
+          ],
+          [
+            "Final Injectn Pressure (psi):",
+            "150",
+            "Final Injectn Rate (bbls/min):",
+            ""
+          ],
+          [
+            "Init. Shut In Pressure (psi):",
+            "120",
+            "",
+            ""
+          ],
+          [
+            "Hold Pressure (psi):",
+            "150",
+            "Hold Time:",
+            ""
+          ],
+          [
+            "Bleed Back Volume (bbls):",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    "dg-akutan-mud": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T08:10:43.518Z",
+      "ground_truth": {
+        "header_rows": 0,
+        "num_rows": 24,
+        "num_cols": 4,
+        "grid": [
+          [
+            "Date/Time:",
+            "18-Aug-16 12:00",
+            "Oil/Water Ratio:",
+            "/"
+          ],
+          [
+            "Engineer:",
+            "",
+            "Company:",
+            ""
+          ],
+          [
+            "Location:",
+            "",
+            "Solids %:",
+            ""
+          ],
+          [
+            "Sample Depth (ft):",
+            "0",
+            "Water %:",
+            ""
+          ],
+          [
+            "Mud Type:",
+            "",
+            "Oil %:",
+            ""
+          ],
+          [
+            "Density (lbs/gal):",
+            "90.00",
+            "Sand %:",
+            ""
+          ],
+          [
+            "Funnel Vis (secs/qt):",
+            "52",
+            "Low G.S. %:",
+            ""
+          ],
+          [
+            "PV (centipoises):",
+            "",
+            "High G.S. %:",
+            ""
+          ],
+          [
+            "YP (lbs/100sq ft):",
+            "",
+            "LCM %:",
+            ""
+          ],
+          [
+            "Gels - 10secs:",
+            "",
+            "Mud Alkalinity Pm:",
+            ""
+          ],
+          [
+            "10mins:",
+            "",
+            "Filtrate Alkalinity Pf:",
+            ""
+          ],
+          [
+            "30mins:",
+            "",
+            "Filtrate Alkalinity Mf:",
+            ""
+          ],
+          [
+            "Mud Temp In (degF):",
+            "",
+            "Calcium:",
+            ""
+          ],
+          [
+            "Mud Temp Out (degF):",
+            "",
+            "Chlorides:",
+            ""
+          ],
+          [
+            "Filtrate:",
+            "",
+            "Calcium Chloride:",
+            ""
+          ],
+          [
+            "HTHP Filtrate:",
+            "",
+            "C03:",
+            ""
+          ],
+          [
+            "Cake (1/32 in):",
+            "",
+            "Elec. Stability:",
+            ""
+          ],
+          [
+            "Mud pH:",
+            "",
+            "CEC:",
+            ""
+          ],
+          [
+            "Filtrate pH:",
+            "",
+            "Lime Content:",
+            ""
+          ],
+          [
+            "Rheology - 600/300 rpm:",
+            "",
+            "Active Vol (bbls):",
+            ""
+          ],
+          [
+            "200/100 rpm:",
+            "",
+            "Reserve Vol (bbls):",
+            ""
+          ],
+          [
+            "6/3 rpm:",
+            "",
+            "Daily Mud Loss (bbls):",
+            ""
+          ],
+          [
+            "",
+            "",
+            "Cumulative Mud Loss (bbls):",
+            ""
+          ],
+          [
+            "Comments:",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    "an-forge16a-td-coordinates": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T08:09:53.307Z",
+      "ground_truth": {
+        "header_rows": 1,
+        "num_rows": 6,
+        "num_cols": 3,
+        "grid": [
+          [
+            "Item",
+            "Plan",
+            "Actual"
+          ],
+          [
+            "TVD from rotary table elevation",
+            "8,557.79 ft",
+            "8,560.61 ft"
+          ],
+          [
+            "Northing",
+            "1,032.02 ft",
+            "-1,047.44 ft"
+          ],
+          [
+            "Easting",
+            "3,851.55 ft",
+            "3,936.54 ft"
+          ],
+          [
+            "Well Plan Azimuth",
+            "3,987.42 ft",
+            "4,073.51 ft"
+          ],
+          [
+            "Measured Depth",
+            "10,938.00 ft",
+            "10,987.00 ft"
+          ]
+        ]
+      }
+    },
+    "an-forge78-daily-header-2": {
+      "status": "approved",
+      "edited": false,
+      "note": "",
+      "reviewed_at": "2026-12-08T14:47:07.004Z",
+      "ground_truth": {
+        "pairs": [
+          {
+            "block": "identity",
+            "key": "Well ID:",
+            "value": "Forge 78-32"
+          },
+          {
+            "block": "identity",
+            "key": "Job ID:",
+            "value": "Original"
+          },
+          {
+            "block": "identity",
+            "key": "Well Name:",
+            "value": "78-32"
+          },
+          {
+            "block": "identity",
+            "key": "Sect:",
+            "value": "26"
+          },
+          {
+            "block": "identity",
+            "key": "Town:",
+            "value": "26S"
+          },
+          {
+            "block": "identity",
+            "key": "Rng:",
+            "value": "9W"
+          },
+          {
+            "block": "identity",
+            "key": "County:",
+            "value": "Beaver"
+          },
+          {
+            "block": "identity",
+            "key": "State:",
+            "value": "UT"
+          },
+          {
+            "block": "identity",
+            "key": "Report No:",
+            "value": "2"
+          },
+          {
+            "block": "identity",
+            "key": "Report For",
+            "value": "14-Mar-19"
+          },
+          {
+            "block": "well",
+            "key": "Operator:",
+            "value": "University of Utah"
+          },
+          {
+            "block": "well",
+            "key": "Rig:",
+            "value": "#10031"
+          },
+          {
+            "block": "well",
+            "key": "Spud Date:",
+            "value": "13-Mar-19"
+          },
+          {
+            "block": "well",
+            "key": "Daily Cost / Mud ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Measured Depth (ft):",
+            "value": "716"
+          },
+          {
+            "block": "well",
+            "key": "Working Interest:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Wellbore:",
+            "value": "Original Wellbore"
+          },
+          {
+            "block": "well",
+            "key": "Vertical Depth (ft):",
+            "value": "716"
+          },
+          {
+            "block": "well",
+            "key": "Last Casing:",
+            "value": "9.625 at 704"
+          },
+          {
+            "block": "well",
+            "key": "RKB Elevation (ft):",
+            "value": "5.70"
+          },
+          {
+            "block": "well",
+            "key": "Proposed TD (ft):",
+            "value": "3000"
+          },
+          {
+            "block": "well",
+            "key": "Next Casing:",
+            "value": "5.500 at 3,000"
+          },
+          {
+            "block": "well",
+            "key": "Hole Made (ft) / Hrs:",
+            "value": "16 / 0.5"
+          },
+          {
+            "block": "well",
+            "key": "Last BOP Test:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Average ROP (ft/hr):",
+            "value": "32.0"
+          },
+          {
+            "block": "well",
+            "key": "Next BOP Test:",
+            "value": ""
+          },
+          {
+            "block": "well",
+            "key": "Well Cost ($):",
+            "value": "---"
+          },
+          {
+            "block": "well",
+            "key": "Drilling Days (act./plan):",
+            "value": "2/0"
+          },
+          {
+            "block": "well",
+            "key": "Flat Days (act./plan):",
+            "value": "0/0"
+          },
+          {
+            "block": "well",
+            "key": "Total Days (act./plan):",
+            "value": "2/0"
+          },
+          {
+            "block": "well",
+            "key": "Days On Location:",
+            "value": "2"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 1",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE No.",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "AFE ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost row 2",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Totals:",
+            "value": "---"
+          },
+          {
+            "block": "cost totals",
+            "key": "Actual ($)",
+            "value": "---"
+          },
+          {
+            "block": "operations",
+            "key": "Current Ops:",
+            "value": "Cutoff 9 5/8\" casing and laid down. Lay over mast. Cut off conductor pipe with rotating head. Cutoff and Dress 9.625\" casing. Weld ..."
+          },
+          {
+            "block": "operations",
+            "key": "Planned Ops:",
+            "value": "Complete Nipple up. Function and test BOP's Make up 8 3/4\" assembly, Clean out cement. Test shoe track. Drill 8.75\" new hole. ..."
+          },
+          {
+            "block": "operations",
+            "key": "Toolpusher:",
+            "value": "Tyler Curtis, Kollin Mellott"
+          },
+          {
+            "block": "operations",
+            "key": "Supervisors:",
+            "value": "Virgil Welch, Roger Almond"
+          },
+          {
+            "block": "operations",
+            "key": "Tel No.:",
+            "value": ""
+          },
+          {
+            "block": "operations",
+            "key": "Comments:",
+            "value": ""
+          }
+        ],
+        "complete": false,
+        "blanks_listed": true
+      }
+    }
+  }
+}

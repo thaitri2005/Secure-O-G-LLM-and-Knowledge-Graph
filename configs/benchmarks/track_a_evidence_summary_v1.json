@@ -1,0 +1,2826 @@
+{
+  "schema_version": "track_a_evidence/1",
+  "git_head": "55a938b24afdb504a59801d6c2cd24e0698a0ad0",
+  "gold_cases": 406,
+  "gold_verification_status": {
+    "human_verified": 42,
+    "silver_reference": 364
+  },
+  "ablation": {
+    "stages": [
+      {
+        "id": "C0_raw_docling",
+        "description": "Cached fast TableFormer; K1 packaging and document IDs only",
+        "gold_scores": {
+          "form_kv": {
+            "denominator": 206,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "keyed_cells": {
+            "denominator": 12,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "page_phrases": {
+            "denominator": 107,
+            "numerator": 96,
+            "value": 0.897196261682243
+          },
+          "table_grid": {
+            "denominator": 401,
+            "numerator": 178,
+            "value": 0.44389027431421446
+          },
+          "table_join": {
+            "denominator": 14,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "sha256sums_sha256": "197b151103dbd2a18a2b21f297c8803b06942935d00e3d68054b258e363836ac",
+        "gold_coverage": {
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 13
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          },
+          "by_stratum": {
+            "cost_sensitive": {
+              "EVALUATED": 3
+            },
+            "multipage_table": {
+              "EVALUATED": 17,
+              "NOT_IN_RELEASE": 2
+            },
+            "native_table": {
+              "EVALUATED": 3,
+              "NOT_IN_RELEASE": 44
+            },
+            "ocr_scan": {
+              "NOT_IN_RELEASE": 16
+            },
+            "page_text": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 309
+            },
+            "rimbase_form": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 1
+            },
+            "rotated_table": {
+              "EVALUATED": 1
+            }
+          },
+          "evaluated": 34,
+          "not_evaluated": {},
+          "not_in_release": 372,
+          "total": 406
+        },
+        "track_b": {
+          "chunks": 1335,
+          "chunks_with_context": 0,
+          "context_coverage_pct": 0.0,
+          "daily_chunks": 898,
+          "daily_chunks_with_context": 0,
+          "daily_context_coverage_pct": 0.0,
+          "drilling_events": 0,
+          "event_builder": {
+            "added from the non-productive report": 28,
+            "from operations tables": 0,
+            "non-productive events": 28,
+            "rows skipped": 459
+          },
+          "events": 28,
+          "forms": 0,
+          "npt_events": 28,
+          "tables": 288
+        },
+        "context_coverage_display": "0.00"
+      },
+      {
+        "id": "C1_upright_casing",
+        "description": "Upright PDF reading in the casing rule",
+        "gold_scores": {
+          "form_kv": {
+            "denominator": 206,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "keyed_cells": {
+            "denominator": 12,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "page_phrases": {
+            "denominator": 107,
+            "numerator": 96,
+            "value": 0.897196261682243
+          },
+          "table_grid": {
+            "denominator": 401,
+            "numerator": 196,
+            "value": 0.48877805486284287
+          },
+          "table_join": {
+            "denominator": 14,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "sha256sums_sha256": "6436d1d04ad9ffaee165b1ff0e1c3143158e94608820d296e5769d246f1d0098",
+        "gold_coverage": {
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 13
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          },
+          "by_stratum": {
+            "cost_sensitive": {
+              "EVALUATED": 3
+            },
+            "multipage_table": {
+              "EVALUATED": 17,
+              "NOT_IN_RELEASE": 2
+            },
+            "native_table": {
+              "EVALUATED": 3,
+              "NOT_IN_RELEASE": 44
+            },
+            "ocr_scan": {
+              "NOT_IN_RELEASE": 16
+            },
+            "page_text": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 309
+            },
+            "rimbase_form": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 1
+            },
+            "rotated_table": {
+              "EVALUATED": 1
+            }
+          },
+          "evaluated": 34,
+          "not_evaluated": {},
+          "not_in_release": 372,
+          "total": 406
+        },
+        "track_b": {
+          "chunks": 1342,
+          "chunks_with_context": 0,
+          "context_coverage_pct": 0.0,
+          "daily_chunks": 904,
+          "daily_chunks_with_context": 0,
+          "daily_context_coverage_pct": 0.0,
+          "drilling_events": 0,
+          "event_builder": {
+            "added from the non-productive report": 28,
+            "from operations tables": 0,
+            "non-productive events": 28,
+            "rows skipped": 459
+          },
+          "events": 28,
+          "forms": 0,
+          "npt_events": 28,
+          "tables": 295
+        },
+        "context_coverage_display": "0.00"
+      },
+      {
+        "id": "C2_multipage_join",
+        "description": "Multi-page continuation and configured split-row handling",
+        "gold_scores": {
+          "form_kv": {
+            "denominator": 206,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "keyed_cells": {
+            "denominator": 12,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "page_phrases": {
+            "denominator": 107,
+            "numerator": 96,
+            "value": 0.897196261682243
+          },
+          "table_grid": {
+            "denominator": 401,
+            "numerator": 280,
+            "value": 0.6982543640897756
+          },
+          "table_join": {
+            "denominator": 14,
+            "numerator": 13,
+            "value": 0.9285714285714286
+          }
+        },
+        "sha256sums_sha256": "f8002d54db316d9bdf21e24b61cc5b6e3526198401efb3b34b721b54e37ce07a",
+        "gold_coverage": {
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 13
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          },
+          "by_stratum": {
+            "cost_sensitive": {
+              "EVALUATED": 3
+            },
+            "multipage_table": {
+              "EVALUATED": 17,
+              "NOT_IN_RELEASE": 2
+            },
+            "native_table": {
+              "EVALUATED": 3,
+              "NOT_IN_RELEASE": 44
+            },
+            "ocr_scan": {
+              "NOT_IN_RELEASE": 16
+            },
+            "page_text": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 309
+            },
+            "rimbase_form": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 1
+            },
+            "rotated_table": {
+              "EVALUATED": 1
+            }
+          },
+          "evaluated": 34,
+          "not_evaluated": {},
+          "not_in_release": 372,
+          "total": 406
+        },
+        "track_b": {
+          "chunks": 1342,
+          "chunks_with_context": 0,
+          "context_coverage_pct": 0.0,
+          "daily_chunks": 904,
+          "daily_chunks_with_context": 0,
+          "daily_context_coverage_pct": 0.0,
+          "drilling_events": 0,
+          "event_builder": {
+            "added from the non-productive report": 28,
+            "from operations tables": 0,
+            "non-productive events": 28,
+            "rows skipped": 459
+          },
+          "events": 28,
+          "forms": 0,
+          "npt_events": 28,
+          "tables": 282
+        },
+        "context_coverage_display": "0.00"
+      },
+      {
+        "id": "C3_domain_table_repairs",
+        "description": "Remaining table rules and geometry/numeric repair switches at production values",
+        "gold_scores": {
+          "form_kv": {
+            "denominator": 206,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "keyed_cells": {
+            "denominator": 12,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "page_phrases": {
+            "denominator": 107,
+            "numerator": 96,
+            "value": 0.897196261682243
+          },
+          "table_grid": {
+            "denominator": 401,
+            "numerator": 280,
+            "value": 0.6982543640897756
+          },
+          "table_join": {
+            "denominator": 14,
+            "numerator": 14,
+            "value": 1.0
+          }
+        },
+        "sha256sums_sha256": "76fdb6bec15b8ae9a1e468ce003e06e3ae87177a0e11181ba4826b51ffa9787c",
+        "gold_coverage": {
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 13
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          },
+          "by_stratum": {
+            "cost_sensitive": {
+              "EVALUATED": 3
+            },
+            "multipage_table": {
+              "EVALUATED": 17,
+              "NOT_IN_RELEASE": 2
+            },
+            "native_table": {
+              "EVALUATED": 3,
+              "NOT_IN_RELEASE": 44
+            },
+            "ocr_scan": {
+              "NOT_IN_RELEASE": 16
+            },
+            "page_text": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 309
+            },
+            "rimbase_form": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 1
+            },
+            "rotated_table": {
+              "EVALUATED": 1
+            }
+          },
+          "evaluated": 34,
+          "not_evaluated": {},
+          "not_in_release": 372,
+          "total": 406
+        },
+        "track_b": {
+          "chunks": 1347,
+          "chunks_with_context": 0,
+          "context_coverage_pct": 0.0,
+          "daily_chunks": 909,
+          "daily_chunks_with_context": 0,
+          "daily_context_coverage_pct": 0.0,
+          "drilling_events": 0,
+          "event_builder": {
+            "added from the non-productive report": 28,
+            "from operations tables": 0,
+            "non-productive events": 28,
+            "rows skipped": 481
+          },
+          "events": 28,
+          "forms": 0,
+          "npt_events": 28,
+          "tables": 288
+        },
+        "context_coverage_display": "0.00"
+      },
+      {
+        "id": "C4_full_track_a",
+        "description": "Full committed K1 profile, including its form and context settings",
+        "gold_scores": {
+          "form_kv": {
+            "denominator": 206,
+            "numerator": 206,
+            "value": 1.0
+          },
+          "keyed_cells": {
+            "denominator": 12,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "page_phrases": {
+            "denominator": 107,
+            "numerator": 97,
+            "value": 0.9065420560747663
+          },
+          "table_grid": {
+            "denominator": 401,
+            "numerator": 280,
+            "value": 0.6982543640897756
+          },
+          "table_join": {
+            "denominator": 14,
+            "numerator": 14,
+            "value": 1.0
+          }
+        },
+        "sha256sums_sha256": "a0df9bbb7df7ec1f182d2a3ef1f91083049a5aba83d699133d24f64380050cad",
+        "gold_coverage": {
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 13
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          },
+          "by_stratum": {
+            "cost_sensitive": {
+              "EVALUATED": 3
+            },
+            "multipage_table": {
+              "EVALUATED": 17,
+              "NOT_IN_RELEASE": 2
+            },
+            "native_table": {
+              "EVALUATED": 3,
+              "NOT_IN_RELEASE": 44
+            },
+            "ocr_scan": {
+              "NOT_IN_RELEASE": 16
+            },
+            "page_text": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 309
+            },
+            "rimbase_form": {
+              "EVALUATED": 5,
+              "NOT_IN_RELEASE": 1
+            },
+            "rotated_table": {
+              "EVALUATED": 1
+            }
+          },
+          "evaluated": 34,
+          "not_evaluated": {},
+          "not_in_release": 372,
+          "total": 406
+        },
+        "track_b": {
+          "chunks": 1474,
+          "chunks_with_context": 1023,
+          "context_coverage_pct": 69.40298507462687,
+          "daily_chunks": 1023,
+          "daily_chunks_with_context": 1023,
+          "daily_context_coverage_pct": 100.0,
+          "drilling_events": 161,
+          "event_builder": {
+            "from operations tables": 161,
+            "non-productive events": 28
+          },
+          "events": 161,
+          "forms": 127,
+          "npt_events": 28,
+          "tables": 288
+        },
+        "context_coverage_display": "69.40"
+      }
+    ],
+    "full_comparison": {
+      "identical": true,
+      "identical_files": 17,
+      "files_total": 17,
+      "sha256sums_equal": true
+    },
+    "permit_rapidocr": {
+      "critical_count": 33,
+      "critical_matches": 27,
+      "source_sha256": "57f7311db4231ad2e91fa435ae2eea2b51d8d17b99f9c749d5de969013c07d5c"
+    }
+  },
+  "pdfium_only": {
+    "readers": {
+      "base": {
+        "pdfium": "5.14.0",
+        "pymupdf": "2.0"
+      },
+      "pdfium": {
+        "pdfium": "5.14.0"
+      }
+    },
+    "blocked_imports": [
+      "fitz",
+      "pymupdf"
+    ],
+    "comparison": {
+      "identical_files": 6,
+      "files_total": 17,
+      "different_files": [
+        "SHA256SUMS",
+        "chunks.jsonl",
+        "legacy_chunk_ids.json",
+        "manifest.json",
+        "pages.jsonl",
+        "parents.jsonl",
+        "tables.jsonl",
+        "text/f62efbee00767a3e7.txt",
+        "text/f95be3fe8e669bc39.txt",
+        "text/fa9246ba468a5dc8e.txt",
+        "text/ff5e766b8670b35da.txt"
+      ]
+    },
+    "tables": {
+      "base": 288,
+      "duplicate_ids_base": 0,
+      "duplicate_ids_other": 0,
+      "ids_only_in_base": 3,
+      "ids_only_in_other": 39,
+      "other": 324,
+      "records_changed": 5,
+      "same_order": false
+    },
+    "chunks": {
+      "base": 1474,
+      "duplicate_ids_base": 0,
+      "duplicate_ids_other": 0,
+      "ids_only_in_base": 4,
+      "ids_only_in_other": 40,
+      "other": 1510,
+      "records_changed": 720,
+      "same_order": false
+    },
+    "same_id_chunks_with_changed_text": 12,
+    "same_id_chunks_with_changed_end_offset": 720,
+    "changed_join_cases": [
+      "jn-eowr-56-32-p25-26"
+    ],
+    "gold_metrics": {
+      "form_kv": {
+        "base": {
+          "denominator": 206,
+          "numerator": 206,
+          "value": 1.0
+        },
+        "delta_exact": "0",
+        "delta_percentage_points": 0.0,
+        "pdfium": {
+          "denominator": 206,
+          "numerator": 206,
+          "value": 1.0
+        }
+      },
+      "keyed_cells": {
+        "base": {
+          "denominator": 12,
+          "numerator": 0,
+          "value": 0.0
+        },
+        "delta_exact": "0",
+        "delta_percentage_points": 0.0,
+        "pdfium": {
+          "denominator": 12,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "page_phrases": {
+        "base": {
+          "denominator": 107,
+          "numerator": 97,
+          "value": 0.9065420560747663
+        },
+        "delta_exact": "0",
+        "delta_percentage_points": 0.0,
+        "pdfium": {
+          "denominator": 107,
+          "numerator": 97,
+          "value": 0.9065420560747663
+        }
+      },
+      "table_grid": {
+        "base": {
+          "denominator": 401,
+          "numerator": 280,
+          "value": 0.6982543640897756
+        },
+        "delta_exact": "0",
+        "delta_percentage_points": 0.0,
+        "pdfium": {
+          "denominator": 401,
+          "numerator": 280,
+          "value": 0.6982543640897756
+        }
+      },
+      "table_join": {
+        "base": {
+          "denominator": 14,
+          "numerator": 14,
+          "value": 1.0
+        },
+        "delta_exact": "-1/14",
+        "delta_percentage_points": -7.142857142857143,
+        "pdfium": {
+          "denominator": 14,
+          "numerator": 13,
+          "value": 0.9285714285714286
+        }
+      }
+    }
+  },
+  "demo_v2": {
+    "reader_versions": {
+      "pdfium": "5.14.0",
+      "pymupdf": "2.0"
+    },
+    "counts": {
+      "chunks": 1474,
+      "files": 8,
+      "forms": 127,
+      "pages": 302,
+      "parents": 1168,
+      "tables": 288
+    },
+    "sha256sums_sha256": "a0df9bbb7df7ec1f182d2a3ef1f91083049a5aba83d699133d24f64380050cad"
+  },
+  "demo_v3": {
+    "identity": "bfc25cacf31b9eddbd7ccfe099ae8e8547bf131fd6ed66b8f41c9e16216eea23",
+    "sha256sums_sha256": "9f2f8f486b38ff1bcb8b2d1cb178403c0eae81c05afe382e1c8c093bbe6cac00",
+    "gold_sha256": "7cf2448946b6e3f36654dfe926b90c37d66f517070b3de3a7643342cf53ee4fc",
+    "coverage": {
+      "total": 406,
+      "evaluated": 34,
+      "not_in_release": 372,
+      "not_evaluated": {},
+      "by_group": {
+        "demo_release": {
+          "EVALUATED": 34
+        },
+        "local_not_in_demo": {
+          "NOT_IN_RELEASE": 13
+        },
+        "preserved_holdout": {
+          "NOT_IN_RELEASE": 359
+        }
+      }
+    },
+    "validation": {
+      "status": "pass",
+      "counts": {
+        "chunks": 1470,
+        "files": 8,
+        "forms": 127,
+        "pages": 302,
+        "parents": 1170,
+        "tables": 289
+      },
+      "page_rebuild_matches": 302,
+      "page_rebuild_total": 302,
+      "errors": []
+    },
+    "previously_passing": 25,
+    "regressions": [],
+    "gold_baseline": {
+      "form_kv": {
+        "denominator": 206,
+        "numerator": 206,
+        "value": 1.0
+      },
+      "keyed_cells": {
+        "denominator": 12,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "page_phrases": {
+        "denominator": 107,
+        "numerator": 97,
+        "value": 0.9065420560747663
+      },
+      "table_grid": {
+        "denominator": 401,
+        "numerator": 280,
+        "value": 0.6982543640897756
+      },
+      "table_join": {
+        "denominator": 14,
+        "numerator": 14,
+        "value": 1.0
+      }
+    },
+    "gold_candidate": {
+      "form_kv": {
+        "denominator": 206,
+        "numerator": 206,
+        "value": 1.0
+      },
+      "keyed_cells": {
+        "denominator": 12,
+        "numerator": 12,
+        "value": 1.0
+      },
+      "page_phrases": {
+        "denominator": 107,
+        "numerator": 97,
+        "value": 0.9065420560747663
+      },
+      "table_grid": {
+        "denominator": 401,
+        "numerator": 401,
+        "value": 1.0
+      },
+      "table_join": {
+        "denominator": 14,
+        "numerator": 14,
+        "value": 1.0
+      }
+    },
+    "drops_baseline": {
+      "cases": 1,
+      "caveat_part": "verified source-grid caveats matched by document, page and region",
+      "rows": 54,
+      "silent_cases": 1
+    },
+    "drops_baseline_guarded": {
+      "cases": 1,
+      "caveat_part": "verified source-grid caveats matched by document, page and region",
+      "rows": 54,
+      "silent_cases": 0
+    },
+    "drops_candidate": {
+      "cases": 0,
+      "caveat_part": "verified source-grid caveats matched by document, page and region",
+      "rows": 0,
+      "silent_cases": 0
+    },
+    "track_b_baseline": {
+      "chunks": 1474,
+      "chunks_with_context": 1023,
+      "context_coverage_pct": 69.40298507462687,
+      "daily_chunks": 1023,
+      "daily_chunks_with_context": 1023,
+      "daily_context_coverage_pct": 100.0,
+      "drilling_events": 161,
+      "event_builder": {
+        "from operations tables": 161,
+        "non-productive events": 28
+      },
+      "events": 161,
+      "forms": 127,
+      "npt_events": 28,
+      "tables": 288
+    },
+    "track_b_candidate": {
+      "chunks": 1470,
+      "chunks_with_context": 1026,
+      "context_coverage_pct": 69.79591836734694,
+      "daily_chunks": 1026,
+      "daily_chunks_with_context": 1026,
+      "daily_context_coverage_pct": 100.0,
+      "drilling_events": 161,
+      "event_builder": {
+        "from operations tables": 161,
+        "non-productive events": 28
+      },
+      "events": 161,
+      "forms": 127,
+      "npt_events": 28,
+      "tables": 289
+    },
+    "triage_baseline_guarded": {
+      "all": {
+        "FN": 6,
+        "FP": 0,
+        "TN": 25,
+        "TP": 2,
+        "f1": {
+          "reason": null,
+          "value": 0.4
+        },
+        "n": 33,
+        "precision": {
+          "denominator": 2,
+          "numerator": 2,
+          "reason": null,
+          "value": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 2,
+          "reason": null,
+          "value": 0.25
+        }
+      },
+      "human_verified": {
+        "FN": 6,
+        "FP": 0,
+        "TN": 25,
+        "TP": 2,
+        "f1": {
+          "reason": null,
+          "value": 0.4
+        },
+        "label": "vs human gold",
+        "n": 33,
+        "precision": {
+          "denominator": 2,
+          "numerator": 2,
+          "reason": null,
+          "value": 1.0
+        },
+        "recall": {
+          "denominator": 8,
+          "numerator": 2,
+          "reason": null,
+          "value": 0.25
+        }
+      },
+      "silver_reference": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 0,
+        "f1": {
+          "reason": "undefined_component",
+          "value": null
+        },
+        "label": "vs silver reference",
+        "n": 0,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "reason": "no_flagged_cases",
+          "value": null
+        },
+        "recall": {
+          "denominator": 0,
+          "numerator": 0,
+          "reason": "no_defective_cases",
+          "value": null
+        }
+      }
+    },
+    "exit_codes": {
+      "baseline_eval": 1,
+      "candidate_eval": 1,
+      "graphrag_compat": 0,
+      "guarded_baseline_eval": 1,
+      "qa": 0
+    },
+    "multipage_rows_dropped": 0,
+    "multipage_rows_total": 101,
+    "gates": {
+      "a4-gold-silent-record-drop": {
+        "baseline": {
+          "basis": "measured: baseline 1 case (54 rows) on silver gold",
+          "blocking": true,
+          "comparator": "==",
+          "id": "a4-gold-silent-record-drop",
+          "metric": "completeness.gold_record_drops.silent_cases",
+          "status": "NOT MET (measured)",
+          "threshold": 0,
+          "value": 1
+        },
+        "candidate": {
+          "basis": "measured: baseline 1 case (54 rows) on silver gold",
+          "blocking": true,
+          "comparator": "==",
+          "id": "a4-gold-silent-record-drop",
+          "metric": "completeness.gold_record_drops.silent_cases",
+          "status": "MET (measured)",
+          "threshold": 0,
+          "value": 0
+        }
+      },
+      "b-cost-keyed": {
+        "baseline": {
+          "basis": "measured: baseline 0/12 (appx 28 Cost/AFE table not extracted as a table); no regression is vacuous at 0",
+          "blocking": true,
+          "comparator": ">=",
+          "id": "b-cost-keyed",
+          "metric": "agg.demo_release.cost_sensitive.keyed_exact",
+          "status": "MET (measured)",
+          "threshold": 0.0,
+          "value": 0.0
+        },
+        "candidate": {
+          "basis": "measured: baseline 0/12 (appx 28 Cost/AFE table not extracted as a table); no regression is vacuous at 0",
+          "blocking": true,
+          "comparator": ">=",
+          "id": "b-cost-keyed",
+          "metric": "agg.demo_release.cost_sensitive.keyed_exact",
+          "status": "MET (measured)",
+          "threshold": 0.0,
+          "value": 1.0
+        }
+      },
+      "b-multipage-row-drop": {
+        "baseline": {
+          "basis": "measured: baseline 54/101; no regression (the level itself is a known defect)",
+          "blocking": true,
+          "comparator": "<=",
+          "id": "b-multipage-row-drop",
+          "metric": "agg.demo_release.multipage_table.row_drop",
+          "status": "MET (measured)",
+          "threshold": 0.5348,
+          "value": 0.5347
+        },
+        "candidate": {
+          "basis": "measured: baseline 54/101; no regression (the level itself is a known defect)",
+          "blocking": true,
+          "comparator": "<=",
+          "id": "b-multipage-row-drop",
+          "metric": "agg.demo_release.multipage_table.row_drop",
+          "status": "MET (measured)",
+          "threshold": 0.5348,
+          "value": 0.0
+        }
+      },
+      "b-page-text-recall": {
+        "baseline": {
+          "basis": "measured: baseline 88/97; no regression",
+          "blocking": true,
+          "comparator": ">=",
+          "id": "b-page-text-recall",
+          "metric": "agg.demo_release.page_text.phrase_recall",
+          "status": "NOT MET (measured)",
+          "threshold": 0.9072,
+          "value": 0.9065
+        },
+        "candidate": {
+          "basis": "measured: baseline 88/97; no regression",
+          "blocking": true,
+          "comparator": ">=",
+          "id": "b-page-text-recall",
+          "metric": "agg.demo_release.page_text.phrase_recall",
+          "status": "NOT MET (measured)",
+          "threshold": 0.9072,
+          "value": 0.9065
+        }
+      },
+      "e4-triage-human-recall": {
+        "baseline": {
+          "basis": "PROPOSED; recall of review flags on defective human_verified cases (owner decision R3-6)",
+          "blocking": false,
+          "comparator": ">=",
+          "id": "e4-triage-human-recall",
+          "metric": "triage.human_verified.recall",
+          "status": "NOT MET (measured)",
+          "threshold": 0.5,
+          "value": 0.0
+        },
+        "candidate": {
+          "basis": "PROPOSED; recall of review flags on defective human_verified cases (owner decision R3-6)",
+          "blocking": false,
+          "comparator": ">=",
+          "id": "e4-triage-human-recall",
+          "metric": "triage.human_verified.recall",
+          "status": "NOT MET (measured)",
+          "threshold": 0.5,
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "local_holdout": {
+    "expected_documents": 8,
+    "completed_documents": 8,
+    "conversion_deadline_seconds": 1500.0,
+    "documents": [
+      {
+        "source_key": "ak3_appx_33",
+        "bytes": 81325,
+        "source_sha256": "6322f5c539c556f0936774f4530b7c92758145187a9488620f534e827ca6fa1d",
+        "pages": 1,
+        "status": "ok",
+        "conversion_seconds": 53.421,
+        "error_detail": null
+      },
+      {
+        "source_key": "ak3_appx_01",
+        "bytes": 81430,
+        "source_sha256": "30e20d504b187f0ddfa254f2d02c681cf09b1d1ffba9eef1bc790ff90b12781e",
+        "pages": 1,
+        "status": "ok",
+        "conversion_seconds": 18.624,
+        "error_detail": null
+      },
+      {
+        "source_key": "ak3_appx_37",
+        "bytes": 84564,
+        "source_sha256": "2e742792d3d2aa1d316b88ebca81d71dd265fd5c5c0c5251cf6c472160a35a17",
+        "pages": 1,
+        "status": "ok",
+        "conversion_seconds": 19.023,
+        "error_detail": null
+      },
+      {
+        "source_key": "ak3_appx_36",
+        "bytes": 89667,
+        "source_sha256": "b8b918b878adf689d11c2c35b691d99fdb2cc34e37b0818894b3b36acb210c2d",
+        "pages": 2,
+        "status": "ok",
+        "conversion_seconds": 21.98,
+        "error_detail": null
+      },
+      {
+        "source_key": "ak3_appx_32",
+        "bytes": 110728,
+        "source_sha256": "f94a27b97910e3e246dc0f93a42cf47143df4742ab8fd28d9d67bfe4c92758b2",
+        "pages": 1,
+        "status": "ok",
+        "conversion_seconds": 19.7,
+        "error_detail": null
+      },
+      {
+        "source_key": "ak3_appx_44",
+        "bytes": 262834,
+        "source_sha256": "e2b3126ffaad0b455a351a7a8cb55e5f3cc59744658dce79901c8d661898ee29",
+        "pages": 77,
+        "status": "ok",
+        "conversion_seconds": 154.407,
+        "error_detail": null
+      },
+      {
+        "source_key": "ds_16a78_32",
+        "bytes": 10992572,
+        "source_sha256": "2b1886f8fceb8c83cbbb524bc27beaeb2e832116b4496bdf53cfa26bc65cdceb",
+        "pages": 74,
+        "status": "ok",
+        "conversion_seconds": 207.061,
+        "error_detail": null
+      },
+      {
+        "source_key": "eowr_78_32",
+        "bytes": 16746906,
+        "source_sha256": "7dc4d3e9ab9ba396039105c4b89475c9f34fb00525cd49fbe652317add3efa46",
+        "pages": 96,
+        "status": "ok",
+        "conversion_seconds": 283.457,
+        "error_detail": null
+      }
+    ],
+    "external_not_in_raw": [
+      "oc-e53-forge-temperature-track",
+      "oc-e53-mobil-gamma-ray-calibration",
+      "oc-e53-mobil-logging-run",
+      "oc-e53-ozalpha-approval-matrix",
+      "oc-e56-chitwood-neutron-calibration"
+    ],
+    "external_not_in_raw_count": 5,
+    "profiles": {
+      "v2": {
+        "k1_config_sha256": "ef2ac7b593b477c71d29cb71b6d7b5ffc40f988244306de104cd5ca3202e298a",
+        "conversion_fingerprint": "e99d077b7d5ffcb5",
+        "corpus_config_sha256": "99984ddc1ee8e8c8d88da5805b224648cb3d416354654277b5a34048ead501bc",
+        "release": "20261206T170809Z-22b9fffb702e",
+        "build_outcomes": {
+          "ok": 8
+        },
+        "case_outcomes": {
+          "FAIL": 3,
+          "PASS": 3,
+          "PARTIAL": 2
+        },
+        "cases": {
+          "an-akutan-liner-components": {
+            "kind": "table_grid",
+            "status": "FAIL",
+            "scorer_status": "EVALUATED",
+            "reason": "TABLE_NOT_FOUND",
+            "primary_metric": {
+              "numerator": 0,
+              "denominator": 210
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": false,
+              "gold": [
+                43,
+                9
+              ],
+              "pred": [
+                0,
+                0
+              ]
+            },
+            "header_alignment": {
+              "numerator": 0,
+              "denominator": 9
+            },
+            "record_drop": {
+              "numerator": 42,
+              "denominator": 42
+            }
+          },
+          "an-forge16a-td-coordinates": {
+            "kind": "table_grid",
+            "status": "PASS",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 10,
+              "denominator": 10
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                6,
+                3
+              ],
+              "pred": [
+                6,
+                3
+              ]
+            },
+            "header_alignment": {
+              "numerator": 3,
+              "denominator": 3
+            },
+            "record_drop": {
+              "numerator": 0,
+              "denominator": 5
+            }
+          },
+          "an-forge78-daily-header-2": {
+            "kind": "form_kv",
+            "status": "PASS",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 45,
+              "denominator": 45
+            },
+            "counted": true,
+            "reference_source": "human_render"
+          },
+          "dg-akutan-bit-summary": {
+            "kind": "table_grid",
+            "status": "PARTIAL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 3,
+              "denominator": 118
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": false,
+              "gold": [
+                11,
+                26
+              ],
+              "pred": [
+                10,
+                21
+              ]
+            },
+            "header_alignment": {
+              "numerator": 0,
+              "denominator": 26
+            },
+            "record_drop": {
+              "numerator": 8,
+              "denominator": 9
+            }
+          },
+          "dg-akutan-casing": {
+            "kind": "table_grid",
+            "status": "PASS",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 8,
+              "denominator": 8
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                3,
+                9
+              ],
+              "pred": [
+                3,
+                9
+              ]
+            },
+            "header_alignment": {
+              "numerator": 9,
+              "denominator": 9
+            },
+            "record_drop": {
+              "numerator": 0,
+              "denominator": 2
+            }
+          },
+          "dg-akutan-cement": {
+            "kind": "table_grid",
+            "status": "FAIL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 0,
+              "denominator": 7
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                13,
+                4
+              ],
+              "pred": [
+                13,
+                4
+              ]
+            },
+            "header_alignment": {
+              "numerator": 3,
+              "denominator": 4
+            },
+            "record_drop": {
+              "numerator": 0,
+              "denominator": 12
+            }
+          },
+          "dg-akutan-directional-survey": {
+            "kind": "table_grid",
+            "status": "PARTIAL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 37,
+              "denominator": 37
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                19,
+                10
+              ],
+              "pred": [
+                19,
+                10
+              ]
+            },
+            "header_alignment": {
+              "numerator": 7,
+              "denominator": 10
+            },
+            "record_drop": {
+              "numerator": 2,
+              "denominator": 17
+            }
+          },
+          "dg-akutan-mud": {
+            "kind": "table_grid",
+            "status": "FAIL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 0,
+              "denominator": 3
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": false,
+              "gold": [
+                24,
+                4
+              ],
+              "pred": [
+                22,
+                4
+              ]
+            },
+            "header_alignment": {
+              "numerator": 0,
+              "denominator": 0
+            },
+            "record_drop": {
+              "numerator": 6,
+              "denominator": 24
+            }
+          }
+        },
+        "coverage": {
+          "total": 406,
+          "evaluated": 8,
+          "not_in_release": 398,
+          "not_evaluated": {},
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 8,
+              "NOT_IN_RELEASE": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 5
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          }
+        },
+        "gold_sha256": "7cf2448946b6e3f36654dfe926b90c37d66f517070b3de3a7643342cf53ee4fc",
+        "validation": {
+          "counts": {
+            "files": 8,
+            "pages": 253,
+            "tables": 198,
+            "forms": 16,
+            "parents": 654,
+            "chunks": 811
+          },
+          "errors": [],
+          "status": "pass",
+          "page_rebuild_matches": 253,
+          "page_rebuild_total": 253
+        },
+        "completeness": {
+          "silent_empty_pages": 3,
+          "gold_record_drops": {
+            "cases": 4,
+            "caveat_part": "verified source-grid caveats matched by document, page and region",
+            "rows": 58,
+            "silent_cases": 4
+          }
+        },
+        "judges": [
+          {
+            "judge": "qa_sidecar",
+            "reason": "not given",
+            "status": "NOT EVALUATED"
+          }
+        ]
+      },
+      "v3": {
+        "k1_config_sha256": "ac12e77a65f439c35ed82f15ac7699f724814a944d5ee4dcfb84f1915e055dd4",
+        "conversion_fingerprint": "e99d077b7d5ffcb5",
+        "corpus_config_sha256": "99984ddc1ee8e8c8d88da5805b224648cb3d416354654277b5a34048ead501bc",
+        "release": "20261206T171209Z-e7c8b72345bc",
+        "build_outcomes": {
+          "cached_ok": 8
+        },
+        "case_outcomes": {
+          "FAIL": 3,
+          "PASS": 3,
+          "PARTIAL": 2
+        },
+        "cases": {
+          "an-akutan-liner-components": {
+            "kind": "table_grid",
+            "status": "FAIL",
+            "scorer_status": "EVALUATED",
+            "reason": "TABLE_NOT_FOUND",
+            "primary_metric": {
+              "numerator": 0,
+              "denominator": 210
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": false,
+              "gold": [
+                43,
+                9
+              ],
+              "pred": [
+                0,
+                0
+              ]
+            },
+            "header_alignment": {
+              "numerator": 0,
+              "denominator": 9
+            },
+            "record_drop": {
+              "numerator": 42,
+              "denominator": 42
+            }
+          },
+          "an-forge16a-td-coordinates": {
+            "kind": "table_grid",
+            "status": "PASS",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 10,
+              "denominator": 10
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                6,
+                3
+              ],
+              "pred": [
+                6,
+                3
+              ]
+            },
+            "header_alignment": {
+              "numerator": 3,
+              "denominator": 3
+            },
+            "record_drop": {
+              "numerator": 0,
+              "denominator": 5
+            }
+          },
+          "an-forge78-daily-header-2": {
+            "kind": "form_kv",
+            "status": "PASS",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 45,
+              "denominator": 45
+            },
+            "counted": true,
+            "reference_source": "human_render"
+          },
+          "dg-akutan-bit-summary": {
+            "kind": "table_grid",
+            "status": "PARTIAL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 3,
+              "denominator": 118
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": false,
+              "gold": [
+                11,
+                26
+              ],
+              "pred": [
+                10,
+                21
+              ]
+            },
+            "header_alignment": {
+              "numerator": 0,
+              "denominator": 26
+            },
+            "record_drop": {
+              "numerator": 8,
+              "denominator": 9
+            }
+          },
+          "dg-akutan-casing": {
+            "kind": "table_grid",
+            "status": "PASS",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 8,
+              "denominator": 8
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                3,
+                9
+              ],
+              "pred": [
+                3,
+                9
+              ]
+            },
+            "header_alignment": {
+              "numerator": 9,
+              "denominator": 9
+            },
+            "record_drop": {
+              "numerator": 0,
+              "denominator": 2
+            }
+          },
+          "dg-akutan-cement": {
+            "kind": "table_grid",
+            "status": "FAIL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 0,
+              "denominator": 7
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                13,
+                4
+              ],
+              "pred": [
+                13,
+                4
+              ]
+            },
+            "header_alignment": {
+              "numerator": 3,
+              "denominator": 4
+            },
+            "record_drop": {
+              "numerator": 0,
+              "denominator": 12
+            }
+          },
+          "dg-akutan-directional-survey": {
+            "kind": "table_grid",
+            "status": "PARTIAL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 37,
+              "denominator": 37
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": true,
+              "gold": [
+                19,
+                10
+              ],
+              "pred": [
+                19,
+                10
+              ]
+            },
+            "header_alignment": {
+              "numerator": 7,
+              "denominator": 10
+            },
+            "record_drop": {
+              "numerator": 2,
+              "denominator": 17
+            }
+          },
+          "dg-akutan-mud": {
+            "kind": "table_grid",
+            "status": "FAIL",
+            "scorer_status": "EVALUATED",
+            "reason": null,
+            "primary_metric": {
+              "numerator": 0,
+              "denominator": 3
+            },
+            "counted": true,
+            "reference_source": "human_render",
+            "dimensions": {
+              "exact": false,
+              "gold": [
+                24,
+                4
+              ],
+              "pred": [
+                22,
+                4
+              ]
+            },
+            "header_alignment": {
+              "numerator": 0,
+              "denominator": 0
+            },
+            "record_drop": {
+              "numerator": 6,
+              "denominator": 24
+            }
+          }
+        },
+        "coverage": {
+          "total": 406,
+          "evaluated": 8,
+          "not_in_release": 398,
+          "not_evaluated": {},
+          "by_group": {
+            "demo_release": {
+              "EVALUATED": 8,
+              "NOT_IN_RELEASE": 34
+            },
+            "local_not_in_demo": {
+              "NOT_IN_RELEASE": 5
+            },
+            "preserved_holdout": {
+              "NOT_IN_RELEASE": 359
+            }
+          }
+        },
+        "gold_sha256": "7cf2448946b6e3f36654dfe926b90c37d66f517070b3de3a7643342cf53ee4fc",
+        "validation": {
+          "counts": {
+            "files": 8,
+            "pages": 253,
+            "tables": 198,
+            "forms": 16,
+            "parents": 654,
+            "chunks": 811
+          },
+          "errors": [],
+          "status": "pass",
+          "page_rebuild_matches": 253,
+          "page_rebuild_total": 253
+        },
+        "completeness": {
+          "silent_empty_pages": 3,
+          "gold_record_drops": {
+            "cases": 4,
+            "caveat_part": "verified source-grid caveats matched by document, page and region",
+            "rows": 58,
+            "silent_cases": 4
+          }
+        },
+        "judges": [
+          {
+            "judge": "qa_sidecar",
+            "reason": "not given",
+            "status": "NOT EVALUATED"
+          },
+          {
+            "judge": "cross_reader",
+            "label": "calibration vs human gold",
+            "result": {
+              "FN": 3,
+              "FP": 0,
+              "TN": 3,
+              "TP": 2,
+              "f1": {
+                "reason": null,
+                "value": 0.5714
+              },
+              "kappa": {
+                "abstained": 0,
+                "kappa": 0.3333,
+                "n": 8,
+                "p_e": 0.4375,
+                "p_o": 0.625,
+                "reason": null
+              },
+              "n": 8,
+              "precision": {
+                "denominator": 2,
+                "numerator": 2,
+                "reason": null,
+                "value": 1.0
+              },
+              "recall": {
+                "denominator": 5,
+                "numerator": 2,
+                "reason": null,
+                "value": 0.4
+              },
+              "specificity": {
+                "denominator": 3,
+                "numerator": 3,
+                "reason": null,
+                "value": 1.0
+              }
+            },
+            "status": "computed",
+            "verification_status": "human_verified",
+            "warnings": []
+          },
+          {
+            "judge": "cross_reader",
+            "label": "calibration vs silver reference",
+            "result": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 0,
+              "TP": 0,
+              "f1": {
+                "reason": "undefined_component",
+                "value": null
+              },
+              "kappa": {
+                "abstained": 0,
+                "kappa": null,
+                "n": 0,
+                "p_e": null,
+                "p_o": null,
+                "reason": "no_items"
+              },
+              "n": 0,
+              "precision": {
+                "denominator": 0,
+                "numerator": 0,
+                "reason": "no_flagged_cases",
+                "value": null
+              },
+              "recall": {
+                "denominator": 0,
+                "numerator": 0,
+                "reason": "no_defective_cases",
+                "value": null
+              },
+              "specificity": {
+                "denominator": 0,
+                "numerator": 0,
+                "reason": "no_ok_cases",
+                "value": null
+              }
+            },
+            "status": "computed",
+            "verification_status": "silver_reference",
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "identical_k1_record_files": [
+      "files",
+      "pages",
+      "chunks",
+      "parents",
+      "tables",
+      "forms"
+    ],
+    "combined": {
+      "coverage": {
+        "total": 406,
+        "evaluated": 42,
+        "not_in_release": 364,
+        "not_evaluated": {},
+        "by_group": {
+          "demo_release": {
+            "EVALUATED": 34
+          },
+          "local_not_in_demo": {
+            "EVALUATED": 8,
+            "NOT_IN_RELEASE": 5
+          },
+          "preserved_holdout": {
+            "NOT_IN_RELEASE": 359
+          }
+        }
+      },
+      "judges": [
+        {
+          "judge": "qa_sidecar",
+          "label": "calibration vs human gold",
+          "result": {
+            "FN": 5,
+            "FP": 2,
+            "TN": 25,
+            "TP": 1,
+            "f1": {
+              "reason": null,
+              "value": 0.2222
+            },
+            "kappa": {
+              "abstained": 8,
+              "kappa": 0.1149,
+              "n": 33,
+              "p_e": 0.7603,
+              "p_o": 0.7879,
+              "reason": null
+            },
+            "n": 33,
+            "precision": {
+              "denominator": 3,
+              "numerator": 1,
+              "reason": null,
+              "value": 0.3333
+            },
+            "recall": {
+              "denominator": 6,
+              "numerator": 1,
+              "reason": null,
+              "value": 0.1667
+            },
+            "specificity": {
+              "denominator": 27,
+              "numerator": 25,
+              "reason": null,
+              "value": 0.9259
+            }
+          },
+          "status": "computed",
+          "verification_status": "human_verified"
+        },
+        {
+          "judge": "qa_sidecar",
+          "label": "calibration vs silver reference",
+          "result": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 0,
+            "TP": 0,
+            "f1": {
+              "reason": "undefined_component",
+              "value": null
+            },
+            "kappa": {
+              "abstained": 0,
+              "kappa": null,
+              "n": 0,
+              "p_e": null,
+              "p_o": null,
+              "reason": "no_items"
+            },
+            "n": 0,
+            "precision": {
+              "denominator": 0,
+              "numerator": 0,
+              "reason": "no_flagged_cases",
+              "value": null
+            },
+            "recall": {
+              "denominator": 0,
+              "numerator": 0,
+              "reason": "no_defective_cases",
+              "value": null
+            },
+            "specificity": {
+              "denominator": 0,
+              "numerator": 0,
+              "reason": "no_ok_cases",
+              "value": null
+            }
+          },
+          "status": "computed",
+          "verification_status": "silver_reference"
+        },
+        {
+          "judge": "cross_reader",
+          "label": "calibration vs human gold",
+          "result": {
+            "FN": 3,
+            "FP": 1,
+            "TN": 14,
+            "TP": 3,
+            "f1": {
+              "reason": null,
+              "value": 0.6
+            },
+            "kappa": {
+              "abstained": 20,
+              "kappa": 0.4815,
+              "n": 21,
+              "p_e": 0.6327,
+              "p_o": 0.8095,
+              "reason": null
+            },
+            "n": 21,
+            "precision": {
+              "denominator": 4,
+              "numerator": 3,
+              "reason": null,
+              "value": 0.75
+            },
+            "recall": {
+              "denominator": 6,
+              "numerator": 3,
+              "reason": null,
+              "value": 0.5
+            },
+            "specificity": {
+              "denominator": 15,
+              "numerator": 14,
+              "reason": null,
+              "value": 0.9333
+            }
+          },
+          "status": "computed",
+          "verification_status": "human_verified",
+          "warnings": []
+        },
+        {
+          "judge": "cross_reader",
+          "label": "calibration vs silver reference",
+          "result": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 0,
+            "TP": 0,
+            "f1": {
+              "reason": "undefined_component",
+              "value": null
+            },
+            "kappa": {
+              "abstained": 0,
+              "kappa": null,
+              "n": 0,
+              "p_e": null,
+              "p_o": null,
+              "reason": "no_items"
+            },
+            "n": 0,
+            "precision": {
+              "denominator": 0,
+              "numerator": 0,
+              "reason": "no_flagged_cases",
+              "value": null
+            },
+            "recall": {
+              "denominator": 0,
+              "numerator": 0,
+              "reason": "no_defective_cases",
+              "value": null
+            },
+            "specificity": {
+              "denominator": 0,
+              "numerator": 0,
+              "reason": "no_ok_cases",
+              "value": null
+            }
+          },
+          "status": "computed",
+          "verification_status": "silver_reference",
+          "warnings": []
+        }
+      ],
+      "gate_outcomes": {
+        "MET (measured)": 22,
+        "NOT MET (measured)": 3,
+        "NOT MEASURED": 6
+      },
+      "unmet_gates": [
+        {
+          "basis": "measured: baseline 88/97; no regression",
+          "blocking": true,
+          "comparator": ">=",
+          "id": "b-page-text-recall",
+          "metric": "agg.demo_release.page_text.phrase_recall",
+          "status": "NOT MET (measured)",
+          "threshold": 0.9072,
+          "value": 0.9065
+        },
+        {
+          "basis": "no basis for a threshold; the brief asks quality=review for low-confidence OCR; baseline 5/190",
+          "blocking": false,
+          "comparator": ">=",
+          "id": "e3-ocr-origin-review",
+          "metric": "uncertainty.e3_ocr_origin_review",
+          "status": "NOT MET (measured)",
+          "threshold": 1.0,
+          "value": 0.0263
+        },
+        {
+          "basis": "PROPOSED; recall of review flags on defective human_verified cases (owner decision R3-6)",
+          "blocking": false,
+          "comparator": ">=",
+          "id": "e4-triage-human-recall",
+          "metric": "triage.human_verified.recall",
+          "status": "NOT MET (measured)",
+          "threshold": 0.5,
+          "value": 0.0
+        }
+      ]
+    },
+    "sidecars": {
+      "status": "VERIFIED",
+      "k1_files": [
+        "provenance_caveats.jsonl",
+        "security_metadata.jsonl",
+        "template_decisions.json"
+      ],
+      "standalone_equal_files": [
+        "provenance_caveats.jsonl",
+        "security_metadata.jsonl"
+      ],
+      "security_rows": 1940,
+      "template_documents": 8
+    },
+    "exit_codes": {
+      "v2": 0,
+      "v3": 0,
+      "combined_v3": 1
+    }
+  },
+  "judge_calibration": {
+    "coverage": {
+      "total": 406,
+      "evaluated": 34,
+      "not_in_release": 372,
+      "not_evaluated": {},
+      "by_group": {
+        "demo_release": {
+          "EVALUATED": 34
+        },
+        "local_not_in_demo": {
+          "NOT_IN_RELEASE": 13
+        },
+        "preserved_holdout": {
+          "NOT_IN_RELEASE": 359
+        }
+      }
+    },
+    "gold_sha256": "7cf2448946b6e3f36654dfe926b90c37d66f517070b3de3a7643342cf53ee4fc",
+    "judges": [
+      {
+        "judge": "qa_sidecar",
+        "label": "calibration vs human gold",
+        "result": {
+          "FN": 5,
+          "FP": 2,
+          "TN": 25,
+          "TP": 1,
+          "f1": {
+            "reason": null,
+            "value": 0.2222
+          },
+          "kappa": {
+            "abstained": 0,
+            "kappa": 0.1149,
+            "n": 33,
+            "p_e": 0.7603,
+            "p_o": 0.7879,
+            "reason": null
+          },
+          "n": 33,
+          "precision": {
+            "denominator": 3,
+            "numerator": 1,
+            "reason": null,
+            "value": 0.3333
+          },
+          "recall": {
+            "denominator": 6,
+            "numerator": 1,
+            "reason": null,
+            "value": 0.1667
+          },
+          "specificity": {
+            "denominator": 27,
+            "numerator": 25,
+            "reason": null,
+            "value": 0.9259
+          }
+        },
+        "status": "computed",
+        "verification_status": "human_verified"
+      },
+      {
+        "judge": "qa_sidecar",
+        "label": "calibration vs silver reference",
+        "result": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "TP": 0,
+          "f1": {
+            "reason": "undefined_component",
+            "value": null
+          },
+          "kappa": {
+            "abstained": 0,
+            "kappa": null,
+            "n": 0,
+            "p_e": null,
+            "p_o": null,
+            "reason": "no_items"
+          },
+          "n": 0,
+          "precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "reason": "no_flagged_cases",
+            "value": null
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0,
+            "reason": "no_defective_cases",
+            "value": null
+          },
+          "specificity": {
+            "denominator": 0,
+            "numerator": 0,
+            "reason": "no_ok_cases",
+            "value": null
+          }
+        },
+        "status": "computed",
+        "verification_status": "silver_reference"
+      },
+      {
+        "judge": "cross_reader",
+        "label": "calibration vs human gold",
+        "result": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 11,
+          "TP": 1,
+          "f1": {
+            "reason": null,
+            "value": 0.6667
+          },
+          "kappa": {
+            "abstained": 20,
+            "kappa": 0.6286,
+            "n": 13,
+            "p_e": 0.7929,
+            "p_o": 0.9231,
+            "reason": null
+          },
+          "n": 13,
+          "precision": {
+            "denominator": 2,
+            "numerator": 1,
+            "reason": null,
+            "value": 0.5
+          },
+          "recall": {
+            "denominator": 1,
+            "numerator": 1,
+            "reason": null,
+            "value": 1.0
+          },
+          "specificity": {
+            "denominator": 12,
+            "numerator": 11,
+            "reason": null,
+            "value": 0.9167
+          }
+        },
+        "status": "computed",
+        "verification_status": "human_verified",
+        "warnings": []
+      },
+      {
+        "judge": "cross_reader",
+        "label": "calibration vs silver reference",
+        "result": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "TP": 0,
+          "f1": {
+            "reason": "undefined_component",
+            "value": null
+          },
+          "kappa": {
+            "abstained": 0,
+            "kappa": null,
+            "n": 0,
+            "p_e": null,
+            "p_o": null,
+            "reason": "no_items"
+          },
+          "n": 0,
+          "precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "reason": "no_flagged_cases",
+            "value": null
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0,
+            "reason": "no_defective_cases",
+            "value": null
+          },
+          "specificity": {
+            "denominator": 0,
+            "numerator": 0,
+            "reason": "no_ok_cases",
+            "value": null
+          }
+        },
+        "status": "computed",
+        "verification_status": "silver_reference",
+        "warnings": []
+      }
+    ]
+  },
+  "scale_projection": {
+    "documents": 100000,
+    "pages_per_document": 20,
+    "pages": 2000000,
+    "routed_share": 0.5298013245033113,
+    "assumptions": {
+      "pipeline_s_per_page": 4.04064782317881,
+      "cross_reader_s_per_page": 0.020757028145718677,
+      "vlm_s_per_page": 6,
+      "human_s_per_page": 45,
+      "critical_share_of_routed": 0.1,
+      "pipeline_ram_gib": 4,
+      "cross_reader_ram_gib": 0.13846969604492188,
+      "vlm_host_ram_gib": 8,
+      "vlm_vram_gib": 16,
+      "cpu_hour_usd": 0.05,
+      "gpu_hour_usd": 1.2,
+      "human_hour_usd": 35,
+      "basis": {
+        "docling_seconds_per_page": 2.6,
+        "docling_source": "docs/experiments/TRACK_A_PROGRESS.md:58-66 (historical fresh conversion median)",
+        "cached_k1_seconds_per_page": 1.4406478231788102,
+        "cached_k1_measured_peak_ram_gib": 0.7066268920898438,
+        "cached_k1_source": "data/interim/eval/demo-v3/export_timing.json",
+        "cross_reader_source": "data/interim/eval/judge-v1/release_stats.json (one sequential process)",
+        "pipeline_ram_gib": "Planning allocation for fresh conversion. Cached K1 working set was measured separately.",
+        "gpu_and_human": "Illustrative throughput, memory, critical escalation and unit pricing assumptions. No rented GPU or engineer-hour benchmark was run.",
+        "provenance_cpu": "Measured standalone provenance and security metadata generation.",
+        "provenance_measured": {
+          "seconds": 24.925826899998356,
+          "pages": 302,
+          "standalone_worker_peak_bytes": 148680704
+        }
+      },
+      "provenance_s_per_page": 0.08253585066224621
+    },
+    "modes": {
+      "human_review": {
+        "cpu_hours": 2244.80434621045,
+        "gpu_hours": 0.0,
+        "human_hours": 25000.0,
+        "gpu_pages": 0,
+        "human_pages": 2000000,
+        "peak_host_ram_gib_per_sequential_worker": 4,
+        "vram_gib_per_gpu_worker": 0,
+        "human_effort_reduction_pct": 0,
+        "estimated_cost_usd": 875112.2402173105
+      },
+      "vlm_review": {
+        "cpu_hours": 2244.80434621045,
+        "gpu_hours": 3333.3333333333335,
+        "human_hours": 0.0,
+        "gpu_pages": 2000000,
+        "human_pages": 0,
+        "peak_host_ram_gib_per_sequential_worker": 8,
+        "vram_gib_per_gpu_worker": 16,
+        "human_effort_reduction_pct": 100,
+        "estimated_cost_usd": 4112.240217310523
+      },
+      "hybrid": {
+        "cpu_hours": 2302.1892788815417,
+        "gpu_hours": 1766.0044150110375,
+        "human_hours": 1324.5033112582785,
+        "gpu_pages": 1059602.6490066226,
+        "human_pages": 105960.26490066227,
+        "peak_host_ram_gib_per_sequential_worker": 8,
+        "vram_gib_per_gpu_worker": 16,
+        "human_effort_reduction_pct": 94.70198675496688,
+        "estimated_cost_usd": 48591.930655997065
+      }
+    },
+    "judge": "cross_reader",
+    "verification_status": "human_verified",
+    "observations": {
+      "release_identity": "bfc25cacf31b9eddbd7ccfe099ae8e8547bf131fd6ed66b8f41c9e16216eea23",
+      "scope": "tables and forms",
+      "records": {
+        "ok": 373,
+        "abstain": 8,
+        "defective": 35
+      },
+      "pages": 302,
+      "reader_routed_pages": 45,
+      "caveat_pages": 125,
+      "hybrid_routed_pages": 160,
+      "elapsed_seconds": 6.268622500007041
+    },
+    "reliability": {
+      "flagged": 35,
+      "reviewed": 408,
+      "observed_flag_rate": 0.0857843137254902,
+      "observed_wilson_95": {
+        "low": 0.062326470256866176,
+        "high": 0.11696964747383416,
+        "reason": null
+      },
+      "sensitivity": 1.0,
+      "specificity": 0.9166666666666666,
+      "kappa": 0.6286,
+      "estimate": 0.002673796791443841,
+      "sensitivity_wilson_95": {
+        "low": 0.20654329147389294,
+        "high": 1.0,
+        "reason": null
+      },
+      "specificity_wilson_95": {
+        "low": 0.6461140782014047,
+        "high": 0.9851352905492264,
+        "reason": null
+      },
+      "status": "ESTIMATED",
+      "bootstrap_95": {
+        "low": 0.0,
+        "high": 0.10294117647058831,
+        "usable_draws": 14993,
+        "draws": 20000,
+        "seed": 41,
+        "calibration_half_count": 0.5
+      }
+    },
+    "estimate_pct_display": "0.27",
+    "bootstrap_pct_display": [
+      "0.00",
+      "10.29"
+    ],
+    "routed_pct_display": "53.0",
+    "worker_hours_display": {
+      "human_review": {
+        "cpu_hours": "2244.8",
+        "gpu_hours": "0.0",
+        "human_hours": "25000.0"
+      },
+      "vlm_review": {
+        "cpu_hours": "2244.8",
+        "gpu_hours": "3333.3",
+        "human_hours": "0.0"
+      },
+      "hybrid": {
+        "cpu_hours": "2302.2",
+        "gpu_hours": "1766.0",
+        "human_hours": "1324.5"
+      }
+    },
+    "hybrid_human_effort_display": "94.7"
+  },
+  "license_audit": {
+    "packages": [
+      {
+        "package": "docling",
+        "version": "2.141.0",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "2.141.0",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "docling-core",
+        "version": "2.103.1",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "2.103.1",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "docling-ibm-models",
+        "version": "4.0.4",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "4.0.4",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "docling-parse",
+        "version": "7.22.4",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "7.22.4",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "docling-slim",
+        "version": "2.141.0",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": null,
+        "lock_pin": "2.141.0",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "pypdfium2",
+        "version": "5.14.0",
+        "status": "installed",
+        "licence": "BSD-3-Clause, Apache-2.0, dependency licenses",
+        "licence_source": "License",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "5.14.0",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "rapidocr",
+        "version": "3.10.0",
+        "status": "installed",
+        "licence": "Apache-2.0",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "3.10.0",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "rapidocr-onnxruntime",
+        "version": "1.4.4",
+        "status": "installed",
+        "licence": "Apache-2.0",
+        "licence_source": "License",
+        "location_kind": "system Python site-packages",
+        "import_location_kind": "system Python site-packages",
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "onnxruntime",
+        "version": "1.24.4",
+        "status": "installed",
+        "licence": "MIT License",
+        "licence_source": "License",
+        "location_kind": "interpreter venv",
+        "import_location_kind": "interpreter venv",
+        "lock_pin": "1.31.1",
+        "flags": [
+          "version_differs_from_lock",
+          "multiple_copies"
+        ],
+        "other_copies": [
+          {
+            "version": "1.31.1",
+            "location_kind": "system Python site-packages"
+          }
+        ]
+      },
+      {
+        "package": "PyMuPDF",
+        "version": "2.0",
+        "status": "installed",
+        "licence": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+        "licence_source": "License",
+        "location_kind": "system Python site-packages",
+        "import_location_kind": "system Python site-packages",
+        "lock_pin": "1.28.2",
+        "flags": [
+          "version_differs_from_lock",
+          "copyleft_licence"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "pymupdf-layout",
+        "version": "2.0",
+        "status": "installed",
+        "licence": "UNKNOWN",
+        "licence_source": null,
+        "location_kind": "system Python site-packages",
+        "import_location_kind": null,
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "pymupdf4llm",
+        "version": "2.0",
+        "status": "installed",
+        "licence": "UNKNOWN",
+        "licence_source": null,
+        "location_kind": "system Python site-packages",
+        "import_location_kind": null,
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "pdfplumber",
+        "version": null,
+        "status": "NOT INSTALLED",
+        "licence": "UNKNOWN",
+        "licence_source": null,
+        "location_kind": null,
+        "import_location_kind": null,
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "camelot-py",
+        "version": null,
+        "status": "NOT INSTALLED",
+        "licence": "UNKNOWN",
+        "licence_source": null,
+        "location_kind": null,
+        "import_location_kind": null,
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "easyocr",
+        "version": "1.7.2",
+        "status": "installed",
+        "licence": "Apache License 2.0",
+        "licence_source": "License",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "1.7.2",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "vietocr",
+        "version": "0.3.13",
+        "status": "installed",
+        "licence": "MIT License",
+        "licence_source": "Classifier",
+        "location_kind": "interpreter venv",
+        "import_location_kind": "interpreter venv",
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "torch",
+        "version": "2.14.1",
+        "status": "installed",
+        "licence": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "2.14.1",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "torchvision",
+        "version": "0.29.1",
+        "status": "installed",
+        "licence": "BSD",
+        "licence_source": "License",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "0.29.1",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "transformers",
+        "version": "5.20.2",
+        "status": "installed",
+        "licence": "Apache 2.0 License",
+        "licence_source": "License",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "5.20.2",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "huggingface-hub",
+        "version": "1.33.0",
+        "status": "installed",
+        "licence": "Apache-2.0",
+        "licence_source": "License",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "1.33.0",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "opencv-python",
+        "version": "5.0.0.93",
+        "status": "installed",
+        "licence": "Apache 2.0",
+        "licence_source": "License",
+        "location_kind": "system Python site-packages",
+        "import_location_kind": "main .venv",
+        "lock_pin": null,
+        "flags": [
+          "not_in_lock"
+        ],
+        "other_copies": []
+      },
+      {
+        "package": "opencv-python-headless",
+        "version": "5.0.0.93",
+        "status": "installed",
+        "licence": "Apache 2.0",
+        "licence_source": "License",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "5.0.0.93",
+        "flags": [],
+        "other_copies": []
+      },
+      {
+        "package": "pypdf",
+        "version": "6.1.1",
+        "status": "installed",
+        "licence": "BSD-3-Clause",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "6.1.1",
+        "flags": [
+          "multiple_copies"
+        ],
+        "other_copies": [
+          {
+            "version": "6.18.0",
+            "location_kind": "system Python site-packages"
+          }
+        ]
+      },
+      {
+        "package": "jsonschema",
+        "version": "4.26.0",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "4.26.0",
+        "flags": [
+          "multiple_copies"
+        ],
+        "other_copies": [
+          {
+            "version": "4.26.0",
+            "location_kind": "system Python site-packages"
+          }
+        ]
+      },
+      {
+        "package": "filelock",
+        "version": "4.2.4",
+        "status": "installed",
+        "licence": "MIT",
+        "licence_source": "License-Expression",
+        "location_kind": "main .venv",
+        "import_location_kind": "main .venv",
+        "lock_pin": "4.2.4",
+        "flags": [
+          "multiple_copies"
+        ],
+        "other_copies": [
+          {
+            "version": "4.2.6",
+            "location_kind": "system Python site-packages"
+          }
+        ]
+      }
+    ],
+    "ocr_models": [
+      {
+        "file": "craft_mlt_25k.pth",
+        "engine": "easyocr",
+        "bytes": 83152330,
+        "sha256": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+        "licence": "UNKNOWN"
+      },
+      {
+        "file": "english_g2.pth",
+        "engine": "easyocr",
+        "bytes": 15143997,
+        "sha256": "e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8",
+        "licence": "UNKNOWN"
+      },
+      {
+        "file": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+        "engine": "rapidocr (PP-OCR files)",
+        "bytes": 585532,
+        "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "licence": "UNKNOWN"
+      },
+      {
+        "file": "PP-OCRv6_det_small.onnx",
+        "engine": "rapidocr (PP-OCR files)",
+        "bytes": 9929594,
+        "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "licence": "UNKNOWN"
+      },
+      {
+        "file": "PP-OCRv6_rec_small.onnx",
+        "engine": "rapidocr (PP-OCR files)",
+        "bytes": 21234383,
+        "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "licence": "UNKNOWN"
+      },
+      {
+        "file": "base.yml",
+        "engine": "vietocr",
+        "bytes": 1809,
+        "sha256": "9c8283fadb950f06f5d3400475f80d5355700ff315c9c48b7875e6ea66647d1c",
+        "licence": "Apache-2.0"
+      },
+      {
+        "file": "vgg-transformer.yml",
+        "engine": "vietocr",
+        "bytes": 505,
+        "sha256": "0df9feee197754c7381871e5dfd07c6f3e292a4853eece6f1af240923e57c907",
+        "licence": "Apache-2.0"
+      },
+      {
+        "file": "vgg_transformer.pth",
+        "engine": "vietocr",
+        "bytes": 151815373,
+        "sha256": "380512193a8b6cbf6fad80deacdc9b6939d10d473d199892fc6408d13775ea59",
+        "licence": "Apache-2.0"
+      }
+    ],
+    "docling_weights": [
+      {
+        "repository": "docling-project/docling-layout-heron",
+        "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+        "licence": "apache-2.0",
+        "status": "found",
+        "weights": [
+          {
+            "file": "model.safetensors",
+            "bytes": 171658996
+          }
+        ]
+      },
+      {
+        "repository": "docling-project/docling-models",
+        "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+        "licence": "cdla-permissive-2.0",
+        "status": "found",
+        "weights": [
+          {
+            "file": "model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+            "bytes": 212758388
+          },
+          {
+            "file": "model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+            "bytes": 145453276
+          }
+        ]
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "configs/benchmarks/track_a_gold_v1.json": "7cf2448946b6e3f36654dfe926b90c37d66f517070b3de3a7643342cf53ee4fc",
+    "data/interim/eval/ablation-v1/ablation_summary.json": "1fbbed27a374ae2833ede0a2e6bcf6db124c7129d2a3d7c6c126361f228e5940",
+    "data/interim/eval/ablation-v1/permit_rapidocr.json": "78cc826fa07d0d1fbf644467b5ba0a60636ef639af687a83dd57c6694f2b77ac",
+    "data/interim/eval/ablation-v1/spotcheck.html": "227c4807cf69c103cad6c899465b239730d40ca24a98e8af7e74fc65437111cc",
+    "data/interim/eval/demo-v3/comparison.json": "18ad07c39ebddaba7ae9a16621345edddf20602e2cc17a7fa869ec2acd033f52",
+    "data/interim/eval/demo-v3/report.json": "908a500ea2ef321e8385025930767cb3653b0430ff4d7772fe57ae5898a4a692",
+    "data/interim/eval/demo-v3/validation.json": "98098b01ca73cde09dbc970245677a39348fa137fdfee800666c3e6a648c5157",
+    "data/interim/eval/judge-v1/report.json": "029b7a8f14d59eba2d63454c1ecb69546ba580afd6309a37c4ff971d59ecd259",
+    "data/interim/eval/judge-v1/scale_projection_100k.json": "3a6d013cf05aa3458e2a3d4f7afbd440d8ca07b369c07267cfb496cbb33ecabc",
+    "data/interim/eval/local-non-demo/build_v2.json": "e899c6482845fe3b223cdc35a77fd14055a57ac5e8fd4d12ed423f7d200c7cb8",
+    "data/interim/eval/local-non-demo/build_v3.json": "7a75e3c9a8550651d4792f2834c045ce87f2f63667765473d33bb69755a5e48a",
+    "data/interim/eval/local-non-demo/evaluation_status.json": "cdc9f569eb11d0b8c3f4081ef5fb835e1798696e39c3e62b2197afaa649de043",
+    "data/interim/eval/local-non-demo/gates_combined_v3.json": "84207bcedebe7f7df6f58934bf9fabd2fc1b7785e1454c92cb7b1eb18a044523",
+    "data/interim/eval/local-non-demo/report_combined_v3.json": "62dbd311cb281a714a124a5972712050851897fff87631faf444a93300a936fc",
+    "data/interim/eval/local-non-demo/report_v2.json": "02e5dc4bc741193666ef05980988581100e60c00bd87ef31d28205a024af9211",
+    "data/interim/eval/local-non-demo/report_v3.json": "e41402e88fd6d897afcf84a2fd3b2af36cd0e98c8dc879045b31ff6d03365f1b",
+    "data/interim/eval/local-non-demo/sidecars_verification_v3.json": "40e73744bd764c519dd53bf6458792a3aed460d361ff2aee79bb749bbd336a62",
+    "data/interim/eval/local-non-demo/spotcheck_unseen.html": "44afc9439dfd961b5ae751c24eb78f34eccb749452dff82436f7f4ed838e75be",
+    "data/interim/eval/local-non-demo/validation_v2.json": "884c2e97cfe3db1a2392196742c130c86e67d5e00437807886bae01319ef4a0c",
+    "data/interim/eval/local-non-demo/validation_v3.json": "884c2e97cfe3db1a2392196742c130c86e67d5e00437807886bae01319ef4a0c",
+    "data/interim/eval/zero-agpl-v1/report.json": "8fed7670d8187bfd39c744c8bf7d505da29460cd401611fb7266fd764a34a261",
+    "data/interim/k1-eval/local-non-demo-v2/chunks.jsonl": "0639113b288dc46530d42c019de63eb31a792a52b5f957aa37344d4a1c6178fd",
+    "data/interim/k1-eval/local-non-demo-v2/files.jsonl": "d426ae78b53c82b902f7971e9b2442c5a13582857fba5de7b1bc44806cec7990",
+    "data/interim/k1-eval/local-non-demo-v2/forms.jsonl": "de8a7d2a812154ace60bba1c9c41bdbd1d4888011b242223a08dcb0b26ae4cf7",
+    "data/interim/k1-eval/local-non-demo-v2/pages.jsonl": "29637eeb11672f8e0c6f5823c509ccd1e4c033b73b9fc3a92398799286f32792",
+    "data/interim/k1-eval/local-non-demo-v2/parents.jsonl": "27e6f6675bdbe38805031300ed6edc564990865050732be7989f371a026748c9",
+    "data/interim/k1-eval/local-non-demo-v2/tables.jsonl": "e74daeca42dac61ff388890bc3dca0fd929a89caff67364e56a6a894bfeaf096",
+    "data/interim/k1-eval/local-non-demo-v3/chunks.jsonl": "0639113b288dc46530d42c019de63eb31a792a52b5f957aa37344d4a1c6178fd",
+    "data/interim/k1-eval/local-non-demo-v3/files.jsonl": "d426ae78b53c82b902f7971e9b2442c5a13582857fba5de7b1bc44806cec7990",
+    "data/interim/k1-eval/local-non-demo-v3/forms.jsonl": "de8a7d2a812154ace60bba1c9c41bdbd1d4888011b242223a08dcb0b26ae4cf7",
+    "data/interim/k1-eval/local-non-demo-v3/pages.jsonl": "29637eeb11672f8e0c6f5823c509ccd1e4c033b73b9fc3a92398799286f32792",
+    "data/interim/k1-eval/local-non-demo-v3/parents.jsonl": "27e6f6675bdbe38805031300ed6edc564990865050732be7989f371a026748c9",
+    "data/interim/k1-eval/local-non-demo-v3/tables.jsonl": "e74daeca42dac61ff388890bc3dca0fd929a89caff67364e56a6a894bfeaf096",
+    "data/interim/k1/demo-v2/SHA256SUMS": "a0df9bbb7df7ec1f182d2a3ef1f91083049a5aba83d699133d24f64380050cad",
+    "data/interim/k1/demo-v2/manifest.json": "c134b23b7b71ab5917839d14af6f4b9649638c125dea579d16dcbd95931f776d",
+    "data/interim/licenses/track_a_licenses.json": "71f65633124d4a62434f9f10ef9aedebd90e2409b6967479fed8c73cb823ebc6"
+  }
+}

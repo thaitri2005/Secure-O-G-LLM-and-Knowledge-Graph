@@ -21,14 +21,14 @@ stay separate:
 | INTEGRATED | Track B/C ran their own data path on it |
 | RESEARCH CLAIM SUPPORTED | Independent held-out evaluation with baseline, metrics and limitations |
 
-Reference status (owner decision R3-6, provisional): every gold case today is `silver_reference`. Annotation sets made
-by a single annotator with AI assistance, or without a named human reviewer, are silver. A WS1 search of the gold
-documentation found no named verifier, so the gold manifest holds 0 `human_verified` cases. Accuracy numbers below are
-therefore "accuracy vs silver reference", and every document they come from is development data (`design_set`).
+Under owner decision R3-6, a named human review qualifies gold as `human_verified`. Tran Quang Khai verified 42 local
+cases blind against the source PDF renders. The 34 demo and 8 local non-demo cases are development data (`design_set`).
+The other 364 cases retain `silver_reference` status. [Human review record](HUMAN_GOLD_REVIEW.md) ·
+[Evidence snapshot](../../../configs/benchmarks/track_a_evidence_summary_v1.json)
 
 ## 2. Gates
 
-Release measured: `data/interim/k1/demo-v2` = release `20261201T201941Z-a0df9bbb7df7`, package identity `8076e9d29c78`,
+Historical WS2 measurement against silver references. `data/interim/k1/demo-v2` = release `20261201T201941Z-a0df9bbb7df7`, package identity `8076e9d29c78`,
 `SHA256SUMS` sha256 `a0df9bbb7df7...` (17/17 files byte-identical to the read-only baseline copy
 `data/interim/k1-baseline-f2d7097`). Report: `data/interim/eval/ws2-demo-v2/report.json` (git-ignored), produced by
 
@@ -81,13 +81,17 @@ python scripts/evaluate_track_a_ingestion.py --gold configs/benchmarks/track_a_g
 Coverage of this run: 34 of 406 gold cases evaluated (all in the `demo_release` group); 13 `local_not_in_demo` cases and
 359 `preserved_holdout` references are `NOT_IN_RELEASE`. The `ocr_scan` stratum is NOT EVALUATED (no case PDF is local).
 
+The refreshed `demo-v2` and `demo-v3` scores are **VERIFIED · HUMAN_VERIFIED**. Both scored 97/107 on phrase recall
+(0.9065), below the existing blocking threshold of 0.9072. The candidate met `a4-gold-silent-record-drop` on the demo
+set. The separate local non-demo comparison also uses human-verified gold. [Candidate and local holdout measurements](EXTRACTION_AND_EVALUATION_EVIDENCE.md)
+
 ## 3. Gate definitions
 
 ### 3.1 (a) Completeness, TC-07
 
 Every page of every source file is in `pages.jsonl` (`page_count_gap = 0`), nothing is held back unless declared, and a
 page without any chunk is either explained (QA-ledger exclusion signal or fewer than `min_page_words` text-layer words)
-or counted as a silent drop. Gold record drops count rows of a silver multi-page/native table case that are absent from
+or counted as a silent drop. Gold record drops count rows of a gold multi-page/native table case that are absent from
 the matched K1 table; the "silent" part is the part without a provenance caveat. Evaluator v1 loads the caveats but does
 not match them to dropped rows, so every drop counts as silent (`caveat_part` in the report says so).
 
@@ -101,8 +105,8 @@ A-D03 (Docling fast TableFormer 85.1% mean data-cell accuracy on nine annotated 
 a different table set and a different pipeline version, so it is **not comparable** with the numbers above (design
 review R3-5). The 24 November validation report (`docs/reports/track-a-validation.md`: 1,011/1,052 table cells, 96.1%,
 on 24 Volve, FORGE and synthetic documents) is a separate baseline with its own scorer and reference; it is listed for
-context and not merged into these gates (R3-4). Silver references make these numbers consistency evidence, not
-accuracy against a human gold.
+context and not merged into these gates (R3-4). The historical WS2 accuracy numbers describe consistency against
+silver references. The refreshed extraction evidence reports accuracy against human-verified gold.
 
 ### 3.3 (c) Forms
 
@@ -138,9 +142,8 @@ printed sideways on a displayed page is not re-framed in K1 v1. The gate checks 
   "quality=review for low-confidence OCR and truncated prints" is therefore **NOT MET** in K1 itself; in v1 the routing
   channel for OCR-origin and truncated records is the caveat sidecar (e1). Engine-confidence routing: NOT MEASURED,
   backlog.
-- **(e4) Triage on human gold (advisory).** Recall of `quality = review` against gold `defective` cases, human-verified
-  only. NOT MEASURED (0 human_verified cases). On silver references: 0 of 8 defective cases flagged (recall 0.0), shown
-  in the report under the silver label.
+- **(e4) Triage on human gold (advisory).** Recall of review flags on defective `human_verified` cases. The refreshed
+  demo reports measured recall of 0.0 for both releases, below the proposed threshold of 0.5.
 
 ### 3.6 Release checks outside the evaluator
 
@@ -198,6 +201,6 @@ Until then the `preserved_holdout` group is NOT_IN_RELEASE and no generalisation
 - The local-not-in-demo evaluation release (AK-3 appendices 01, 32, 33, 36, 37, 44, the 78-32 EOWR and the 16A78-32
   drilling summary) did not finish converting within the cap on 2 December (0 of 8 documents after 91 minutes, the 96-page
   78-32 EOWR in progress): NOT EVALUATED.
-- Gates (e1) and (e2) are consistency checks; (e3) has no threshold basis; (e4) needs human gold.
+- Gates (e1) and (e2) are consistency checks. The threshold for (e3) has no empirical basis. Gate (e4) measures recall against human gold.
 - `eval_gold.gate_metrics` v1 does not export nested form F1, record-drop counts or e1 rates, so `--gates` prints
   NOT MEASURED for `a4`, `c2` and `e1-*`; their values above were read from `report.json`.

@@ -71,9 +71,9 @@ def caveats(rows, record_id: str, tag: str | None = None) -> list[dict]:
 
 
 class RulesTests(unittest.TestCase):
-    def test_default_rules_load_and_cover_the_seven_tags(self):
+    def test_default_rules_load_and_cover_all_eight_tags(self):
         self.assertEqual(set(RULES["codes"]), set(pc.TAGS))
-        self.assertEqual(len(pc.TAGS), 7)
+        self.assertEqual(len(pc.TAGS), 8)
 
     def test_invalid_rules_are_rejected(self):
         for change in (lambda r: r.pop("codes"), lambda r: r["codes"].pop("rotated_source"),

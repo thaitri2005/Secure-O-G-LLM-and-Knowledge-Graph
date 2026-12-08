@@ -8,7 +8,8 @@
     "multipage_stitch": "TABLE_MULTIPAGE_JOINED",
     "header_carried": "TABLE_HEADER_CARRIED",
     "join_uncertain": "TABLE_JOIN_UNCERTAIN",
-    "rotated_source": "SOURCE_ROTATED"
+    "rotated_source": "SOURCE_ROTATED",
+    "unclaimed_source_grid": "UNCLAIMED_SOURCE_GRID"
   },
   "annotations": {
     "manifest_pointer": ["config", "k1", "table_rules", "operations_summary", "schema", "annotation_kinds"],
@@ -27,7 +28,9 @@
   },
   "tables": {
     "joined_status": "joined",
-    "uncertain_status": "uncertain"
+    "uncertain_status": "uncertain",
+    "detect_unclaimed_grids": true,
+    "unclaimed_min_overlap": 0.9
   },
   "rotation": {
     "angles": [90, 180, 270],

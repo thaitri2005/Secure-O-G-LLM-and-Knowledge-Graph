@@ -53,6 +53,18 @@
       "type": "object", "additionalProperties": false, "required": ["join_reasons"],
       "properties": {"join_reasons": {"type": "array", "items": {"type": "string"}}}
     },
+    "evidence_unclaimed_source_grid": {
+      "type": "object", "additionalProperties": false,
+      "required": ["page", "bbox", "rows", "columns", "expected_parts", "rule"],
+      "properties": {
+        "page": {"$ref": "#/$defs/page"},
+        "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "rows": {"type": "integer", "minimum": 1},
+        "columns": {"type": "integer", "minimum": 2},
+        "expected_parts": {"type": "integer", "minimum": 1},
+        "rule": {"type": "string", "minLength": 1}
+      }
+    },
     "evidence_rotated_source": {
       "type": "object", "additionalProperties": false,
       "required": ["page", "origins", "pdf_rotate", "upright_turn", "frame", "to_upright", "record_rotation"],
@@ -91,7 +103,7 @@
         "required": ["tag", "code", "scope", "evidence"],
         "properties": {
           "tag": {"enum": ["truncated_source_print", "ocr_unverified", "quality_review", "multipage_stitch", "header_carried",
-                           "join_uncertain", "rotated_source"]},
+                           "join_uncertain", "rotated_source", "unclaimed_source_grid"]},
           "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
           "scope": {"enum": ["record", "partial"]},
           "evidence": {"type": "object"}
@@ -103,6 +115,7 @@
           {"if": {"properties": {"tag": {"const": "multipage_stitch"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_multipage_stitch"}}}},
           {"if": {"properties": {"tag": {"const": "header_carried"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_header_carried"}}}},
           {"if": {"properties": {"tag": {"const": "join_uncertain"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_join_uncertain"}}}},
+          {"if": {"properties": {"tag": {"const": "unclaimed_source_grid"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_unclaimed_source_grid"}}}},
           {"if": {"properties": {"tag": {"const": "rotated_source"}}}, "then": {"properties": {"evidence": {"$ref": "#/$defs/evidence_rotated_source"}}}}
         ]
       }

@@ -23,7 +23,7 @@ DEFAULT_RULES = REPO / "configs/corpus/provenance_caveats.json"
 RULES_SCHEMA_VERSION = "provenance-caveat-rules/1"
 ROW_SCHEMA_VERSION = "k1-provenance-caveats/1"
 TAGS = ("truncated_source_print", "ocr_unverified", "quality_review", "multipage_stitch", "header_carried",
-        "join_uncertain", "rotated_source")
+        "join_uncertain", "rotated_source", "unclaimed_source_grid")
 RECORD_TYPES = ("table", "form", "chunk")  # release order of design 1.2 (files, pages, parents carry no caveat rows)
 RULE_KEYS = {"schema_version", "description", "codes", "annotations", "ocr", "quality", "tables", "rotation"}
 
@@ -59,6 +59,10 @@ def validate_rules(rules: Any) -> dict:
         raise ValueError("provenance caveat rules: quality.review_values must be a list")
     if not all(isinstance(rules["tables"].get(k), str) for k in ("joined_status", "uncertain_status")):
         raise ValueError("provenance caveat rules: tables.joined_status and tables.uncertain_status needed")
+    if (type(rules["tables"].get("detect_unclaimed_grids", False)) is not bool
+            or not isinstance(rules["tables"].get("unclaimed_min_overlap", 0.9), (int, float))
+            or not 0 < rules["tables"].get("unclaimed_min_overlap", 0.9) <= 1):
+        raise ValueError("provenance caveat rules: invalid source grid detection settings")
     rotation = rules["rotation"]
     if not set(rotation.get("angles", [])) <= {90, 180, 270} or not rotation.get("angles"):
         raise ValueError("provenance caveat rules: rotation.angles must be a non-empty subset of 90/180/270")
@@ -174,6 +178,7 @@ def _rows(data: Mapping, rules: Mapping, pdf_signals: Mapping) -> tuple[list[dic
     _quality(data, rules, found, chunks_of_table, chunks_of_form)
     _joins(data, rules, found, chunks_of_table)
     rotation = _rotation(data, rules, found, pages, chunks_of_table, chunks_of_form, pdf_signals)
+    _unclaimed_grids(data, rules, found, pdf_signals)
 
     identity = manifest.get("identity")
     rows = []
@@ -426,6 +431,54 @@ def counts(rows: Iterable[Mapping]) -> dict:
 # ---------------------------------------------------------------------------------------------------- PDF signals
 
 
+def source_grids_on_page(layer: dict, page: int) -> list[dict]:
+    """Report proved source panels independently of the published tables."""
+    from .activity_detail import RULE as ACTIVITY_RULE, TITLE, upright_panel
+    from .financial_grids import FINANCIAL, RULE as FINANCIAL_RULE, financial_panels
+    from .ruled_panels import key
+    from .text_layer import physical_box
+
+    text = layer["text"]
+    panels = []
+    if TITLE in key(text) and (grid := upright_panel(layer, page)):
+        panels.append({"page": page, "bbox": physical_box(grid.bbox, layer), "rows": len(grid.rows),
+                       "columns": len(grid.header), "expected_parts": grid.sequence[1], "rule": ACTIVITY_RULE})
+    if FINANCIAL.search(text):
+        for item in financial_panels(layer):
+            panels.append({"page": page, "bbox": item["bbox"], "rows": len(item["grid"]) - 1,
+                           "columns": len(item["grid"][0]), "expected_parts": 1, "rule": FINANCIAL_RULE})
+    return panels
+
+
+def _unclaimed_grids(data: Mapping, rules: Mapping, found: _Caveats, signals: Mapping) -> None:
+    if not rules["tables"].get("detect_unclaimed_grids"):
+        return
+    minimum = rules["tables"].get("unclaimed_min_overlap", 0.9)
+    tables_on, chunks_on = {}, {}
+    for table in data["tables"]:
+        for part in table.get("parts") or ():
+            tables_on.setdefault((table["file_id"], part["page"]), []).append((table, part))
+    for chunk in data["chunks"]:
+        for page in _record_pages(chunk):
+            chunks_on.setdefault((chunk["file_id"], page), []).append(chunk)
+    for address, signal in signals.items():
+        for panel in signal.get("grid_candidates", ()):
+            if any(table["num_cols"] == panel["columns"] and len(table["pages"]) >= panel["expected_parts"]
+                   and table["num_rows"] - table["header_rows"] >= panel["rows"]
+                   and _overlap_over_smaller(part["bbox"], panel["bbox"]) >= minimum
+                   for table, part in tables_on.get(address, ())):
+                continue
+            choices = chunks_on.get(address, ())
+            if not choices:
+                continue
+            def affinity(chunk):
+                overlap = max((_overlap_over_smaller(region["bbox"], panel["bbox"]) for region in chunk.get("regions", ())
+                               if region["page"] == panel["page"]), default=0)
+                return overlap, chunk["chunk_id"]
+            chunk = max(choices, key=affinity)
+            found.add("chunk", chunk["chunk_id"], "unclaimed_source_grid", panel, "partial")
+
+
 def pdf_signals_for_release(data: Mapping, source_pdf, rules: Mapping) -> tuple[dict, dict]:
     """``{(file_id, page): {"pdf_rotate", "upright_turn"}}`` for every page of every file whose source PDF passes the
     sha256 check, plus ``{file_id: "evaluated" | reason}``. OCR-only pages get ``upright_turn: None`` (no text layer
@@ -450,9 +503,15 @@ def pdf_signals_for_release(data: Mapping, source_pdf, rules: Mapping) -> tuple[
                     rotations = {row["page"]: pdf[row["page"] - 1].get_rotation() for row in page_rows.get(file_id, [])}
                 for row in page_rows.get(file_id, []):
                     turn = None
+                    grids = []
                     if row.get("mode") != "ocr":
-                        turn = source_page(Path(path), row["page"], upright=True)["upright_turn"]
+                        layer = source_page(Path(path), row["page"], upright=True)
+                        turn = layer["upright_turn"]
+                        if rules["tables"].get("detect_unclaimed_grids"):
+                            grids = source_grids_on_page(layer, row["page"])
                     collected[(file_id, row["page"])] = {"pdf_rotate": rotations[row["page"]], "upright_turn": turn}
+                    if grids:
+                        collected[(file_id, row["page"])]["grid_candidates"] = grids
         except Exception as error:  # noqa: BLE001 - a reader failure is recorded, the file gets no PDF-derived caveat
             status[file_id] = f"not_evaluated: reader_error {file_id}: {type(error).__name__}"
             continue

@@ -369,6 +369,19 @@ def text_layer_case(entry: dict, pdf: Path, eval_cfg: dict, reader_version: str,
     return truth, extraction, bbox
 
 
+def check_verifier_doc(label: str, verified_by: str, documented_in: str) -> None:
+    doc = (REPO / documented_in).resolve()
+    try:
+        doc.relative_to(REPO.resolve())
+        text = doc.read_text(encoding="utf-8", errors="replace")
+        clean = verified_by.strip()
+        named = bool(clean) and re.search(rf"(?<!\w){re.escape(clean)}(?!\w)", text) is not None
+    except (ValueError, OSError):
+        named = False
+    if not named:  # R3-6 point 3: the repo file must name the verifier as a distinct name
+        raise BuildError(f"{label}: documented_in {documented_in!r} does not name verified_by {verified_by!r}")
+
+
 # ----------------------------------------------------------------------------------------------------- builder
 class Builder:
     def __init__(self, spec_path: Path, raw: Path | None, existing: dict | None):
@@ -441,19 +454,19 @@ class Builder:
         base = dict(self.spec["annotation_classes"][name])
         for override in self.spec.get("verification_overrides", []):
             if override["source_class"] == name:  # flip path of R3-6 point 5: one spec line per source class
-                doc = (REPO / override["documented_in"]).resolve()
-                try:
-                    doc.relative_to(REPO.resolve())
-                    named = override["verified_by"].strip() and override["verified_by"] in doc.read_text(
-                        encoding="utf-8", errors="replace")
-                except (ValueError, OSError):
-                    named = False
-                if not named:  # R3-6 point 3: the repo file must name the verifier as written
-                    raise BuildError(f"verification_overrides {name}: documented_in {override['documented_in']!r} "
-                                     f"does not name verified_by {override['verified_by']!r}")
+                check_verifier_doc(f"verification_overrides {name}", override["verified_by"],
+                                   override["documented_in"])
                 base.update({"annotation_basis": "named_human_verification", "verified_by": override["verified_by"],
                              "documented_in": override["documented_in"], "reference_reader": "human_render"})
         return base
+
+    def case_override(self, case_id: str) -> dict | None:
+        for override in self.spec.get("case_verification_overrides", []):
+            if override["case_id"] == case_id:
+                check_verifier_doc(f"case_verification_overrides {case_id}", override["verified_by"],
+                                   override["documented_in"])
+                return override
+        return None
 
     def add_case(self, *, case_id: str, source_key: str, pages: list[int], stratum: str, kind: str, class_name: str,
                  k1_reader: str, caveat: str, source: dict, ground_truth: dict | None = None,
@@ -462,7 +475,15 @@ class Builder:
         if source_key not in self.sources:
             raise BuildError(f"{case_id}: unknown source_key {source_key!r}")
         klass = self.cls(class_name)
-        reader = reference_reader or klass["reference_reader"]
+        per_case = self.case_override(case_id)
+        if per_case is not None:
+            klass = dict(klass, annotation_basis="named_human_verification", verified_by=per_case["verified_by"],
+                         documented_in=per_case["documented_in"], reference_reader="human_render")
+            reader = "human_render"
+            if per_case.get("note"):
+                caveat = f"{caveat} | human_review: {per_case['note']}"
+        else:
+            reader = reference_reader or klass["reference_reader"]
         verified = klass["annotation_basis"] == "named_human_verification"
         case: dict[str, Any] = {
             "case_id": case_id, "doc_id": source_key,
@@ -936,6 +957,8 @@ class Builder:
                 raise BuildError(f"source {key}: purpose gold but cited by no case")
             if src["purposes"] == ["rbac_holdout"] and key in cited:
                 raise BuildError(f"source {key}: rbac_holdout-only source is cited by a case")
+        human_count = sum(1 for c in self.cases if c["verification_status"] == "human_verified")
+        verifier_search = dict(self.spec["named_verifier_search"], human_verified_cases=human_count)
         manifest = {
             "schema_version": "track_a_gold/1", "name": self.spec["name"], "frozen": self.spec["frozen"],
             "verification_policy": self.spec["verification_policy"], "owner_decisions": self.spec["owner_decisions"],
@@ -943,7 +966,7 @@ class Builder:
             "spec": {"file": rel(self.spec_path), "sha256": sha256_lf(self.spec_path),
                      "eval_config": self.spec["eval_config"], "eval_config_sha256": sha256_lf(REPO / self.spec["eval_config"]),
                      "pdf_fields": "verified_from_raw" if self.raw is not None else "copied_from_existing_manifest"},
-            "named_verifier_search": self.spec["named_verifier_search"],
+            "named_verifier_search": verifier_search,
             "sources": dict(sorted(self.sources.items())),
             "strata": self.strata(),
             "linked_evaluations": self.spec["linked_evaluations"],

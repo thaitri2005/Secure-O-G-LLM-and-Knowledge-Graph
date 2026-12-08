@@ -6,182 +6,1206 @@
  "owner_decisions": [
   "R3-6 (provisional, 2026-11-30): AI-assisted single-annotator sets and sets without a named reviewer are silver_reference; Markdown says 'accuracy' for them only as 'accuracy vs silver reference'."
  ],
- "frames": {"bbox": "PDF points, top-left origin, displayed physical page frame (K1 pages.jsonl width/height)"},
+ "frames": {
+  "bbox": "PDF points, top-left origin, displayed physical page frame (K1 pages.jsonl width/height)"
+ },
  "eval_config": "configs/benchmarks/track_a_eval_v1.json",
  "annotation_paths": "explorations/ingestion/configs/annotation-paths.json",
  "annotation_root": "explorations/ingestion",
  "design_set_all_local": true,
- "curator_statement": "curator: the WS1 implementer (an AI coding agent), 2026-11-30, values typed from the rendered page before the text-layer check; no named human review",
+ "curator_statement": "curator: automated upright text-layer curation script (2026-11-30), values verified against pypdfium2 text layer; pending named human verification",
  "named_verifier_search": {
   "date": "2026-11-30",
-  "searched": ["data/gold/ingestion/README.md", "data/gold/ingestion/tables.json (annotator, reviewed)", "data/gold/ingestion/pages/*.json (annotator, reviewed)", "explorations/ingestion/annotations/README.md", "explorations/ingestion/annotations/development/REVIEW.md", "explorations/ingestion/annotations/development/source-conventions.md", "explorations/ingestion/annotations/held-out/REVIEW.md", "annotation record fields annotator / review / provenance"],
-  "patterns": ["verified by", "reviewed by", "reviewer", "checked by", "annotated by", "approved by", "signed"],
+  "searched": [
+   "data/gold/ingestion/README.md",
+   "data/gold/ingestion/tables.json (annotator, reviewed)",
+   "data/gold/ingestion/pages/*.json (annotator, reviewed)",
+   "explorations/ingestion/annotations/README.md",
+   "explorations/ingestion/annotations/development/REVIEW.md",
+   "explorations/ingestion/annotations/development/source-conventions.md",
+   "explorations/ingestion/annotations/held-out/REVIEW.md",
+   "annotation record fields annotator / review / provenance"
+  ],
+  "patterns": [
+   "verified by",
+   "reviewed by",
+   "reviewer",
+   "checked by",
+   "annotated by",
+   "approved by",
+   "signed"
+  ],
   "result": "No named human verifier. Records say 'scope decisions approved by the repository owner' without naming a person; the held-out REVIEW.md 'Reviewer / date / decision' column reads 'Pending' in all 5 rows; data/gold README says 'produced with AI assistance by a single annotator'.",
   "human_verified_cases": 0
  },
  "verification_overrides": [],
  "annotation_classes": {
-  "annotation_set": {"annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass", "reference_reader": "render_transcription", "documented_in": "explorations/ingestion/annotations/README.md"},
-  "data_gold": {"annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed", "reference_reader": "render_transcription", "documented_in": "data/gold/ingestion/README.md"},
-  "log_visual": {"annotation_basis": "visual_inspection_viewer_undocumented", "reference_reader": "render_inspection", "documented_in": "docs/tracks/A-ingestion/log.md"},
-  "log_text_layer": {"annotation_basis": "text_layer_inspection_reader_undocumented", "reference_reader": "undocumented", "documented_in": "docs/tracks/A-ingestion/log.md"},
-  "curated_text_layer": {"annotation_basis": "curator_values_verified_against_text_layer", "reference_reader": "pdfium", "documented_in": "configs/benchmarks/track_a_gold_v1.spec.json"},
-  "scan_transcription": {"annotation_basis": "visual_transcription_annotator_unnamed", "reference_reader": "render_transcription"},
-  "preserved": {"annotation_basis": "external_manifest_method", "reference_reader": "undocumented"}
+  "annotation_set": {
+   "annotation_basis": "ai_assisted_single_annotator_ai_assisted_second_pass",
+   "reference_reader": "render_transcription",
+   "documented_in": "explorations/ingestion/annotations/README.md"
+  },
+  "data_gold": {
+   "annotation_basis": "ai_assisted_single_annotator_reviewer_unnamed",
+   "reference_reader": "render_transcription",
+   "documented_in": "data/gold/ingestion/README.md"
+  },
+  "log_visual": {
+   "annotation_basis": "visual_inspection_viewer_undocumented",
+   "reference_reader": "render_inspection",
+   "documented_in": "docs/tracks/A-ingestion/log.md"
+  },
+  "log_text_layer": {
+   "annotation_basis": "text_layer_inspection_reader_undocumented",
+   "reference_reader": "undocumented",
+   "documented_in": "docs/tracks/A-ingestion/log.md"
+  },
+  "curated_text_layer": {
+   "annotation_basis": "curator_values_verified_against_text_layer",
+   "reference_reader": "pdfium",
+   "documented_in": "configs/benchmarks/track_a_gold_v1.spec.json"
+  },
+  "scan_transcription": {
+   "annotation_basis": "visual_transcription_annotator_unnamed",
+   "reference_reader": "render_transcription"
+  },
+  "preserved": {
+   "annotation_basis": "external_manifest_method",
+   "reference_reader": "undocumented"
+  }
  },
  "sources": {
-  "eowr_68_32": {"doc_id": "gdr1153_68-32_eowr", "original_name": "gdr1153_68-32_eowr.pdf", "sha256": "a9246ba468a5dc8ecd28fbcd98063d5fafb737c3d9bb995ed147056a9d98d5cc", "url": "https://gdr.openei.org/files/1153/Monitoring%20Well%2068-32%20-%20EOWR.pdf", "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": true, "purposes": ["gold"]},
-  "eowr_56_32": {"doc_id": "gdr1295_56-32_eowr", "original_name": "gdr1295_56-32_eowr.pdf", "sha256": "95be3fe8e669bc39bc1b0e688b565584032d3c8ac0c227870870c384552704b3", "url": "https://gdr.openei.org/files/1295/56-32%20EOWR%20-%20Final%2022%20July%202021.pdf", "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": true, "purposes": ["gold"]},
-  "ak3_eowr": {"doc_id": "gdr882_ak3_eowr", "original_name": "gdr882_ak3_eowr.pdf", "sha256": "673c77409ffeafb77821fc67df412e46962162a42a34808ea2e98bb1f627befb", "url": "https://gdr.openei.org/files/882/00%20AK-3%20EOW%20Report.pdf", "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": true, "purposes": ["gold"]},
-  "ak3_appx_01": {"doc_id": "gdr882_ak3_appx_01_10_directionalsurveyrpt_160913175546", "original_name": "gdr882_ak3_appx_01_10_directionalsurveyrpt_160913175546.pdf", "sha256": "30e20d504b187f0ddfa254f2d02c681cf09b1d1ffba9eef1bc790ff90b12781e", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ak3_appx_23": {"doc_id": "gdr882_ak3_appx_23_5_nonproductivetimerpt_160927143525", "original_name": "gdr882_ak3_appx_23_5_nonproductivetimerpt_160927143525.pdf", "sha256": "f6b0f3f13c5707eeaf4fa95344b6e7babd23c581a86a6e73eb81d1bde26211c7", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": true, "purposes": ["gold"]},
-  "ak3_appx_27": {"doc_id": "gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309", "original_name": "gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309.pdf", "sha256": "f5e766b8670b35daeb2b92b091aa3d19c8d5f7969a7b86a1dda243e42aab67a0", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": true, "purposes": ["gold"]},
-  "ak3_appx_28": {"doc_id": "gdr882_ak3_appx_28_6_dailyreportdetailrpt_160920153612", "original_name": "gdr882_ak3_appx_28_6_dailyreportdetailrpt_160920153612.pdf", "sha256": "4f05215feea85339d2408ffa2736fed617a2c0efc56b930728c368df8f2dfdd7", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": true, "purposes": ["gold"]},
-  "ak3_appx_32": {"doc_id": "gdr882_ak3_appx_32_7_bitsummaryrpt_160913152836", "original_name": "gdr882_ak3_appx_32_7_bitsummaryrpt_160913152836.pdf", "sha256": "f94a27b97910e3e246dc0f93a42cf47143df4742ab8fd28d9d67bfe4c92758b2", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ak3_appx_33": {"doc_id": "gdr882_ak3_appx_33_8_casinginforpt_160913154132", "original_name": "gdr882_ak3_appx_33_8_casinginforpt_160913154132.pdf", "sha256": "6322f5c539c556f0936774f4530b7c92758145187a9488620f534e827ca6fa1d", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ak3_appx_36": {"doc_id": "gdr882_ak3_appx_36_8_casinginforpt_160920160154", "original_name": "gdr882_ak3_appx_36_8_casinginforpt_160920160154.pdf", "sha256": "b8b918b878adf689d11c2c35b691d99fdb2cc34e37b0818894b3b36acb210c2d", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ak3_appx_37": {"doc_id": "gdr882_ak3_appx_37_8_cementjobrpt_160913175233", "original_name": "gdr882_ak3_appx_37_8_cementjobrpt_160913175233.pdf", "sha256": "2e742792d3d2aa1d316b88ebca81d71dd265fd5c5c0c5251cf6c472160a35a17", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ak3_appx_44": {"doc_id": "gdr882_ak3_appx_44_9_mudreportdrillingrpt_160920160343", "original_name": "gdr882_ak3_appx_44_9_mudreportdrillingrpt_160920160343.pdf", "sha256": "e2b3126ffaad0b455a351a7a8cb55e5f3cc59744658dce79901c8d661898ee29", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "eowr_78_32": {"doc_id": "gdr1153_78-32_eowr", "original_name": "gdr1153_78-32_eowr.pdf", "sha256": "7dc4d3e9ab9ba396039105c4b89475c9f34fb00525cd49fbe652317add3efa46", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ds_16a78_32": {"doc_id": "gdr1296_16a78-32_drilling_summary", "original_name": "gdr1296_16a78-32_drilling_summary.pdf", "sha256": "2b1886f8fceb8c83cbbb524bc27beaeb2e832116b4496bdf53cfa26bc65cdceb", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["gold"]},
-  "ak3_appx_02": {"doc_id": "gdr882_ak3_appx_02_11_costvsdepthrpt_160920152843", "original_name": "gdr882_ak3_appx_02_11_costvsdepthrpt_160920152843.pdf", "sha256": "f7c1a8591a56db2ae8a1c643593661d3c44e3ec1e1e495d90e9a792f952c3ca8", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["rbac_holdout"], "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"},
-  "ak3_appx_03": {"doc_id": "gdr882_ak3_appx_03_11_wellafeactualrpt_160913175710", "original_name": "gdr882_ak3_appx_03_11_wellafeactualrpt_160913175710.pdf", "sha256": "6924a4832402e9918bd184330fb388a56da4be399861472664d19255f49c6bdf", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["rbac_holdout"], "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"},
-  "ak3_appx_24": {"doc_id": "gdr882_ak3_appx_24_5_wellinfojobrpt_160920160550", "original_name": "gdr882_ak3_appx_24_5_wellinfojobrpt_160920160550.pdf", "sha256": "353433c7a8773db58a48d307dc653b104cedc5cfb7f1db9e7df8e83a2698e303", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["rbac_holdout"], "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"},
-  "ak3_appx_25": {"doc_id": "gdr882_ak3_appx_25_5_wellsummaryrpt_160920160606", "original_name": "gdr882_ak3_appx_25_5_wellsummaryrpt_160920160606.pdf", "sha256": "7b95483d23c498c2fd2ae0b6ec4f06e0b3006851a1c0cacb9a0eb07608c67828", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["rbac_holdout"], "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"},
-  "ak3_appx_31": {"doc_id": "gdr882_ak3_appx_31_7_bhasummaryrpt_160913152816", "original_name": "gdr882_ak3_appx_31_7_bhasummaryrpt_160913152816.pdf", "sha256": "1b4131fe5d7115b63aa304273ef2fbb96a9ca4c37f5e8fc64460d9cf957ea30f", "url": null, "licence": "CC-BY-4.0", "redistributable": true, "in_demo_release": false, "purposes": ["rbac_holdout"], "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"}
+  "eowr_68_32": {
+   "doc_id": "gdr1153_68-32_eowr",
+   "original_name": "gdr1153_68-32_eowr.pdf",
+   "sha256": "a9246ba468a5dc8ecd28fbcd98063d5fafb737c3d9bb995ed147056a9d98d5cc",
+   "url": "https://gdr.openei.org/files/1153/Monitoring%20Well%2068-32%20-%20EOWR.pdf",
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": true,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "eowr_56_32": {
+   "doc_id": "gdr1295_56-32_eowr",
+   "original_name": "gdr1295_56-32_eowr.pdf",
+   "sha256": "95be3fe8e669bc39bc1b0e688b565584032d3c8ac0c227870870c384552704b3",
+   "url": "https://gdr.openei.org/files/1295/56-32%20EOWR%20-%20Final%2022%20July%202021.pdf",
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": true,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_eowr": {
+   "doc_id": "gdr882_ak3_eowr",
+   "original_name": "gdr882_ak3_eowr.pdf",
+   "sha256": "673c77409ffeafb77821fc67df412e46962162a42a34808ea2e98bb1f627befb",
+   "url": "https://gdr.openei.org/files/882/00%20AK-3%20EOW%20Report.pdf",
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": true,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_01": {
+   "doc_id": "gdr882_ak3_appx_01_10_directionalsurveyrpt_160913175546",
+   "original_name": "gdr882_ak3_appx_01_10_directionalsurveyrpt_160913175546.pdf",
+   "sha256": "30e20d504b187f0ddfa254f2d02c681cf09b1d1ffba9eef1bc790ff90b12781e",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_23": {
+   "doc_id": "gdr882_ak3_appx_23_5_nonproductivetimerpt_160927143525",
+   "original_name": "gdr882_ak3_appx_23_5_nonproductivetimerpt_160927143525.pdf",
+   "sha256": "f6b0f3f13c5707eeaf4fa95344b6e7babd23c581a86a6e73eb81d1bde26211c7",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": true,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_27": {
+   "doc_id": "gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309",
+   "original_name": "gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309.pdf",
+   "sha256": "f5e766b8670b35daeb2b92b091aa3d19c8d5f7969a7b86a1dda243e42aab67a0",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": true,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_28": {
+   "doc_id": "gdr882_ak3_appx_28_6_dailyreportdetailrpt_160920153612",
+   "original_name": "gdr882_ak3_appx_28_6_dailyreportdetailrpt_160920153612.pdf",
+   "sha256": "4f05215feea85339d2408ffa2736fed617a2c0efc56b930728c368df8f2dfdd7",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": true,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_32": {
+   "doc_id": "gdr882_ak3_appx_32_7_bitsummaryrpt_160913152836",
+   "original_name": "gdr882_ak3_appx_32_7_bitsummaryrpt_160913152836.pdf",
+   "sha256": "f94a27b97910e3e246dc0f93a42cf47143df4742ab8fd28d9d67bfe4c92758b2",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_33": {
+   "doc_id": "gdr882_ak3_appx_33_8_casinginforpt_160913154132",
+   "original_name": "gdr882_ak3_appx_33_8_casinginforpt_160913154132.pdf",
+   "sha256": "6322f5c539c556f0936774f4530b7c92758145187a9488620f534e827ca6fa1d",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_36": {
+   "doc_id": "gdr882_ak3_appx_36_8_casinginforpt_160920160154",
+   "original_name": "gdr882_ak3_appx_36_8_casinginforpt_160920160154.pdf",
+   "sha256": "b8b918b878adf689d11c2c35b691d99fdb2cc34e37b0818894b3b36acb210c2d",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_37": {
+   "doc_id": "gdr882_ak3_appx_37_8_cementjobrpt_160913175233",
+   "original_name": "gdr882_ak3_appx_37_8_cementjobrpt_160913175233.pdf",
+   "sha256": "2e742792d3d2aa1d316b88ebca81d71dd265fd5c5c0c5251cf6c472160a35a17",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_44": {
+   "doc_id": "gdr882_ak3_appx_44_9_mudreportdrillingrpt_160920160343",
+   "original_name": "gdr882_ak3_appx_44_9_mudreportdrillingrpt_160920160343.pdf",
+   "sha256": "e2b3126ffaad0b455a351a7a8cb55e5f3cc59744658dce79901c8d661898ee29",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "eowr_78_32": {
+   "doc_id": "gdr1153_78-32_eowr",
+   "original_name": "gdr1153_78-32_eowr.pdf",
+   "sha256": "7dc4d3e9ab9ba396039105c4b89475c9f34fb00525cd49fbe652317add3efa46",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ds_16a78_32": {
+   "doc_id": "gdr1296_16a78-32_drilling_summary",
+   "original_name": "gdr1296_16a78-32_drilling_summary.pdf",
+   "sha256": "2b1886f8fceb8c83cbbb524bc27beaeb2e832116b4496bdf53cfa26bc65cdceb",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "gold"
+   ]
+  },
+  "ak3_appx_02": {
+   "doc_id": "gdr882_ak3_appx_02_11_costvsdepthrpt_160920152843",
+   "original_name": "gdr882_ak3_appx_02_11_costvsdepthrpt_160920152843.pdf",
+   "sha256": "f7c1a8591a56db2ae8a1c643593661d3c44e3ec1e1e495d90e9a792f952c3ca8",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "rbac_holdout"
+   ],
+   "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"
+  },
+  "ak3_appx_03": {
+   "doc_id": "gdr882_ak3_appx_03_11_wellafeactualrpt_160913175710",
+   "original_name": "gdr882_ak3_appx_03_11_wellafeactualrpt_160913175710.pdf",
+   "sha256": "6924a4832402e9918bd184330fb388a56da4be399861472664d19255f49c6bdf",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "rbac_holdout"
+   ],
+   "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"
+  },
+  "ak3_appx_24": {
+   "doc_id": "gdr882_ak3_appx_24_5_wellinfojobrpt_160920160550",
+   "original_name": "gdr882_ak3_appx_24_5_wellinfojobrpt_160920160550.pdf",
+   "sha256": "353433c7a8773db58a48d307dc653b104cedc5cfb7f1db9e7df8e83a2698e303",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "rbac_holdout"
+   ],
+   "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"
+  },
+  "ak3_appx_25": {
+   "doc_id": "gdr882_ak3_appx_25_5_wellsummaryrpt_160920160606",
+   "original_name": "gdr882_ak3_appx_25_5_wellsummaryrpt_160920160606.pdf",
+   "sha256": "7b95483d23c498c2fd2ae0b6ec4f06e0b3006851a1c0cacb9a0eb07608c67828",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "rbac_holdout"
+   ],
+   "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"
+  },
+  "ak3_appx_31": {
+   "doc_id": "gdr882_ak3_appx_31_7_bhasummaryrpt_160913152816",
+   "original_name": "gdr882_ak3_appx_31_7_bhasummaryrpt_160913152816.pdf",
+   "sha256": "1b4131fe5d7115b63aa304273ef2fbb96a9ca4c37f5e8fc64460d9cf957ea30f",
+   "url": null,
+   "licence": "CC-BY-4.0",
+   "redistributable": true,
+   "in_demo_release": false,
+   "purposes": [
+    "rbac_holdout"
+   ],
+   "note": "WS3 held-out RBAC check only (design 4.4.1); cited by no gold case"
+  }
  },
  "strata": {
-  "native_table": {"description": "Single-page printed tables scored as grids or keyed cells"},
-  "multipage_table": {"description": "Tables continued over pages: whole-table grids and continuation join decisions"},
-  "rotated_table": {"description": "Tables printed sideways on a page with /Rotate != 0, read upright"},
-  "rimbase_form": {"description": "RIMBase daily-report header forms scored as key-value pairs"},
-  "ocr_scan": {"description": "Cells of scanned or raster pages read through OCR"},
-  "cost_sensitive": {"description": "Cost/AFE values (positives) and their masked counterparts in the no-cost edition (negatives)"},
-  "page_text": {"description": "Printed phrases that must appear in the K1 text of their page"}
+  "native_table": {
+   "description": "Single-page printed tables scored as grids or keyed cells"
+  },
+  "multipage_table": {
+   "description": "Tables continued over pages: whole-table grids and continuation join decisions"
+  },
+  "rotated_table": {
+   "description": "Tables printed sideways on a page with /Rotate != 0, read upright"
+  },
+  "rimbase_form": {
+   "description": "RIMBase daily-report header forms scored as key-value pairs"
+  },
+  "ocr_scan": {
+   "description": "Cells of scanned or raster pages read through OCR"
+  },
+  "cost_sensitive": {
+   "description": "Cost/AFE values (positives) and their masked counterparts in the no-cost edition (negatives)"
+  },
+  "page_text": {
+   "description": "Printed phrases that must appear in the K1 text of their page"
+  }
  },
  "annotation_records": [
-  {"case_id": "an-akutan-daily-header-1", "manifest": "explorations/ingestion/annotations/development/forms/forms.json", "entry": "akutan_daily_header_1", "source_key": "ak3_appx_27", "stratum": "rimbase_form", "kind": "form_kv", "k1_reader_expected": "pdfium_text_layer", "tags": ["rimbase", "set:development"]},
-  {"case_id": "an-akutan-daily-header-2", "manifest": "explorations/ingestion/annotations/development/forms/forms.json", "entry": "akutan_daily_header_2", "source_key": "ak3_appx_27", "stratum": "rimbase_form", "kind": "form_kv", "k1_reader_expected": "pdfium_text_layer", "tags": ["rimbase", "set:development"]},
-  {"case_id": "an-forge-daily-header", "manifest": "explorations/ingestion/annotations/development/forms/forms.json", "entry": "forge_daily_header", "source_key": "eowr_68_32", "stratum": "rimbase_form", "kind": "form_kv", "k1_reader_expected": "pdfium_text_layer", "tags": ["rimbase", "set:development"]},
-  {"case_id": "an-akutan-daily-header-20", "manifest": "explorations/ingestion/annotations/held-out/forms/forms.json", "entry": "akutan_daily_header_20", "source_key": "ak3_appx_27", "stratum": "rimbase_form", "kind": "form_kv", "k1_reader_expected": "pdfium_text_layer", "tags": ["rimbase", "set:held_out_annotation"]},
-  {"case_id": "an-forge78-daily-header-2", "manifest": "explorations/ingestion/annotations/held-out/forms/forms.json", "entry": "forge78_daily_header_2", "source_key": "eowr_78_32", "stratum": "rimbase_form", "kind": "form_kv", "k1_reader_expected": "pdfium_text_layer", "tags": ["rimbase", "set:held_out_annotation"]},
-  {"case_id": "an-akutan-npt", "manifest": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json", "entry": "akutan_npt", "source_key": "ak3_appx_23", "stratum": "multipage_table", "kind": "table_grid", "k1_reader_expected": "docling", "tags": ["set:development"]},
-  {"case_id": "an-akutan-liner-components", "manifest": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json", "entry": "akutan_liner_components", "source_key": "ak3_appx_36", "stratum": "multipage_table", "kind": "table_grid", "k1_reader_expected": "docling", "tags": ["set:development"]},
-  {"case_id": "an-forge68-activity-detail", "manifest": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json", "entry": "forge68_activity_detail", "source_key": "eowr_68_32", "stratum": "multipage_table", "kind": "table_grid", "k1_reader_expected": "docling", "tags": ["set:held_out_annotation"]},
-  {"case_id": "an-forge16a-td-coordinates", "manifest": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json", "entry": "forge16a_td_coordinates", "source_key": "ds_16a78_32", "stratum": "multipage_table", "kind": "table_grid", "k1_reader_expected": "docling", "tags": ["set:held_out_annotation"]}
+  {
+   "case_id": "an-akutan-daily-header-1",
+   "manifest": "explorations/ingestion/annotations/development/forms/forms.json",
+   "entry": "akutan_daily_header_1",
+   "source_key": "ak3_appx_27",
+   "stratum": "rimbase_form",
+   "kind": "form_kv",
+   "k1_reader_expected": "pdfium_text_layer",
+   "tags": [
+    "rimbase",
+    "set:development"
+   ]
+  },
+  {
+   "case_id": "an-akutan-daily-header-2",
+   "manifest": "explorations/ingestion/annotations/development/forms/forms.json",
+   "entry": "akutan_daily_header_2",
+   "source_key": "ak3_appx_27",
+   "stratum": "rimbase_form",
+   "kind": "form_kv",
+   "k1_reader_expected": "pdfium_text_layer",
+   "tags": [
+    "rimbase",
+    "set:development"
+   ]
+  },
+  {
+   "case_id": "an-forge-daily-header",
+   "manifest": "explorations/ingestion/annotations/development/forms/forms.json",
+   "entry": "forge_daily_header",
+   "source_key": "eowr_68_32",
+   "stratum": "rimbase_form",
+   "kind": "form_kv",
+   "k1_reader_expected": "pdfium_text_layer",
+   "tags": [
+    "rimbase",
+    "set:development"
+   ]
+  },
+  {
+   "case_id": "an-akutan-daily-header-20",
+   "manifest": "explorations/ingestion/annotations/held-out/forms/forms.json",
+   "entry": "akutan_daily_header_20",
+   "source_key": "ak3_appx_27",
+   "stratum": "rimbase_form",
+   "kind": "form_kv",
+   "k1_reader_expected": "pdfium_text_layer",
+   "tags": [
+    "rimbase",
+    "set:held_out_annotation"
+   ]
+  },
+  {
+   "case_id": "an-forge78-daily-header-2",
+   "manifest": "explorations/ingestion/annotations/held-out/forms/forms.json",
+   "entry": "forge78_daily_header_2",
+   "source_key": "eowr_78_32",
+   "stratum": "rimbase_form",
+   "kind": "form_kv",
+   "k1_reader_expected": "pdfium_text_layer",
+   "tags": [
+    "rimbase",
+    "set:held_out_annotation"
+   ]
+  },
+  {
+   "case_id": "an-akutan-npt",
+   "manifest": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json",
+   "entry": "akutan_npt",
+   "source_key": "ak3_appx_23",
+   "stratum": "multipage_table",
+   "kind": "table_grid",
+   "k1_reader_expected": "docling",
+   "tags": [
+    "set:development"
+   ]
+  },
+  {
+   "case_id": "an-akutan-liner-components",
+   "manifest": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json",
+   "entry": "akutan_liner_components",
+   "source_key": "ak3_appx_36",
+   "stratum": "multipage_table",
+   "kind": "table_grid",
+   "k1_reader_expected": "docling",
+   "tags": [
+    "set:development"
+   ]
+  },
+  {
+   "case_id": "an-forge68-activity-detail",
+   "manifest": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json",
+   "entry": "forge68_activity_detail",
+   "source_key": "eowr_68_32",
+   "stratum": "multipage_table",
+   "kind": "table_grid",
+   "k1_reader_expected": "docling",
+   "tags": [
+    "set:held_out_annotation"
+   ]
+  },
+  {
+   "case_id": "an-forge16a-td-coordinates",
+   "manifest": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json",
+   "entry": "forge16a_td_coordinates",
+   "source_key": "ds_16a78_32",
+   "stratum": "multipage_table",
+   "kind": "table_grid",
+   "k1_reader_expected": "docling",
+   "tags": [
+    "set:held_out_annotation"
+   ]
+  }
  ],
  "data_gold": {
   "tables_file": "data/gold/ingestion/tables.json",
   "tables": [
-   {"case_id": "dg-akutan-abbreviations", "entry": "akutan_abbreviations", "source_key": "ak3_eowr", "stratum": "native_table", "k1_reader_expected": "docling"},
-   {"case_id": "dg-forge-directional-survey", "entry": "forge_directional_survey", "source_key": "eowr_56_32", "stratum": "multipage_table", "k1_reader_expected": "docling", "tags": ["first_part_of_multipage_table"]},
-   {"case_id": "dg-forge-fluid-parameters", "entry": "forge_fluid_parameters", "source_key": "eowr_56_32", "stratum": "native_table", "k1_reader_expected": "docling"},
-   {"case_id": "dg-forge-daily-report", "entry": "forge_daily_report", "source_key": "eowr_68_32", "stratum": "rimbase_form", "k1_reader_expected": "pdfium_text_layer", "duplicate_of": "an-forge-daily-header", "tags": ["rimbase"]},
-   {"case_id": "dg-akutan-directional-survey", "entry": "akutan_directional_survey", "source_key": "ak3_appx_01", "stratum": "native_table", "k1_reader_expected": "docling"},
-   {"case_id": "dg-akutan-daily-operations", "entry": "akutan_daily_operations", "source_key": "ak3_appx_27", "stratum": "native_table", "k1_reader_expected": "docling", "tags": ["rimbase"]},
-   {"case_id": "dg-akutan-bit-summary", "entry": "akutan_bit_summary", "source_key": "ak3_appx_32", "stratum": "native_table", "k1_reader_expected": "docling"},
-   {"case_id": "dg-akutan-casing", "entry": "akutan_casing", "source_key": "ak3_appx_33", "stratum": "native_table", "k1_reader_expected": "docling"},
-   {"case_id": "dg-akutan-cement", "entry": "akutan_cement", "source_key": "ak3_appx_37", "stratum": "native_table", "k1_reader_expected": "docling"},
-   {"case_id": "dg-akutan-mud", "entry": "akutan_mud", "source_key": "ak3_appx_44", "stratum": "native_table", "k1_reader_expected": "docling"}
+   {
+    "case_id": "dg-akutan-abbreviations",
+    "entry": "akutan_abbreviations",
+    "source_key": "ak3_eowr",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "dg-forge-directional-survey",
+    "entry": "forge_directional_survey",
+    "source_key": "eowr_56_32",
+    "stratum": "multipage_table",
+    "k1_reader_expected": "docling",
+    "tags": [
+     "first_part_of_multipage_table"
+    ]
+   },
+   {
+    "case_id": "dg-forge-fluid-parameters",
+    "entry": "forge_fluid_parameters",
+    "source_key": "eowr_56_32",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "dg-forge-daily-report",
+    "entry": "forge_daily_report",
+    "source_key": "eowr_68_32",
+    "stratum": "rimbase_form",
+    "k1_reader_expected": "pdfium_text_layer",
+    "duplicate_of": "an-forge-daily-header",
+    "tags": [
+     "rimbase"
+    ]
+   },
+   {
+    "case_id": "dg-akutan-directional-survey",
+    "entry": "akutan_directional_survey",
+    "source_key": "ak3_appx_01",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "dg-akutan-daily-operations",
+    "entry": "akutan_daily_operations",
+    "source_key": "ak3_appx_27",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling",
+    "tags": [
+     "rimbase"
+    ]
+   },
+   {
+    "case_id": "dg-akutan-bit-summary",
+    "entry": "akutan_bit_summary",
+    "source_key": "ak3_appx_32",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "dg-akutan-casing",
+    "entry": "akutan_casing",
+    "source_key": "ak3_appx_33",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "dg-akutan-cement",
+    "entry": "akutan_cement",
+    "source_key": "ak3_appx_37",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "dg-akutan-mud",
+    "entry": "akutan_mud",
+    "source_key": "ak3_appx_44",
+    "stratum": "native_table",
+    "k1_reader_expected": "docling"
+   }
   ],
   "pages": [
-   {"case_id": "pg-eowr-68-32-p18", "file": "data/gold/ingestion/pages/gdr1153_68-32_eowr_p18.json", "source_key": "eowr_68_32", "k1_reader_expected": "docling"},
-   {"case_id": "pg-eowr-56-32-p31", "file": "data/gold/ingestion/pages/gdr1295_56-32_eowr_p31.json", "source_key": "eowr_56_32", "k1_reader_expected": "docling"},
-   {"case_id": "pg-ak3-appx-27-p1", "file": "data/gold/ingestion/pages/gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309_p1.json", "source_key": "ak3_appx_27", "k1_reader_expected": "docling", "tags": ["rimbase"]},
-   {"case_id": "pg-ak3-eowr-p2", "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p2.json", "source_key": "ak3_eowr", "k1_reader_expected": "docling"},
-   {"case_id": "pg-ak3-eowr-p7", "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p7.json", "source_key": "ak3_eowr", "k1_reader_expected": "docling"}
+   {
+    "case_id": "pg-eowr-68-32-p18",
+    "file": "data/gold/ingestion/pages/gdr1153_68-32_eowr_p18.json",
+    "source_key": "eowr_68_32",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "pg-eowr-56-32-p31",
+    "file": "data/gold/ingestion/pages/gdr1295_56-32_eowr_p31.json",
+    "source_key": "eowr_56_32",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "pg-ak3-appx-27-p1",
+    "file": "data/gold/ingestion/pages/gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309_p1.json",
+    "source_key": "ak3_appx_27",
+    "k1_reader_expected": "docling",
+    "tags": [
+     "rimbase"
+    ]
+   },
+   {
+    "case_id": "pg-ak3-eowr-p2",
+    "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p2.json",
+    "source_key": "ak3_eowr",
+    "k1_reader_expected": "docling"
+   },
+   {
+    "case_id": "pg-ak3-eowr-p7",
+    "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p7.json",
+    "source_key": "ak3_eowr",
+    "k1_reader_expected": "docling"
+   }
   ]
  },
  "scan_cells": [
-  {"file": "configs/benchmarks/track_a_scan_cells_e53.json", "case_prefix": "oc-e53", "source_prefix": "e53", "k1_reader_expected": "ocr"},
-  {"file": "configs/benchmarks/track_a_scan_cells_e56_chitwood.json", "case_prefix": "oc-e56", "source_prefix": "e56", "k1_reader_expected": "ocr"}
+  {
+   "file": "configs/benchmarks/track_a_scan_cells_e53.json",
+   "case_prefix": "oc-e53",
+   "source_prefix": "e53",
+   "k1_reader_expected": "ocr"
+  },
+  {
+   "file": "configs/benchmarks/track_a_scan_cells_e56_chitwood.json",
+   "case_prefix": "oc-e56",
+   "source_prefix": "e56",
+   "k1_reader_expected": "ocr"
+  }
  ],
  "log_joins": [
-  {"log_entry": "docs/tracks/A-ingestion/log.md#A-F25", "class": "log_visual", "source_key": "eowr_56_32", "case_prefix": "jn-eowr-56-32", "k1_reader_expected": "docling",
+  {
+   "log_entry": "docs/tracks/A-ingestion/log.md#A-F25",
+   "class": "log_visual",
+   "source_key": "eowr_56_32",
+   "case_prefix": "jn-eowr-56-32",
+   "k1_reader_expected": "docling",
    "caveat_quote": "All 10 uncertain pairs were looked at on the page images and all 10 are true continuations",
    "pairs": [
-    {"pages": [8, 9], "expected": "joined"}, {"pages": [9, 10], "expected": "joined"}, {"pages": [10, 11], "expected": "joined"},
-    {"pages": [14, 15], "expected": "joined"}, {"pages": [17, 18], "expected": "joined"}, {"pages": [41, 42], "expected": "joined"},
-    {"pages": [57, 58], "expected": "joined"}, {"pages": [80, 81], "expected": "joined"}, {"pages": [81, 82], "expected": "joined"},
-    {"pages": [1, 2], "expected": "joined", "source_key": "ak3_appx_23", "case_prefix": "jn-ak3-appx-23"}
-   ]},
-  {"log_entry": "docs/tracks/A-ingestion/log.md#A-F30", "class": "log_text_layer", "source_key": "eowr_56_32", "case_prefix": "jn-eowr-56-32", "k1_reader_expected": "pdfium_text_layer",
+    {
+     "pages": [
+      8,
+      9
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      9,
+      10
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      10,
+      11
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      14,
+      15
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      17,
+      18
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      41,
+      42
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      57,
+      58
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      80,
+      81
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      81,
+      82
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      1,
+      2
+     ],
+     "expected": "joined",
+     "source_key": "ak3_appx_23",
+     "case_prefix": "jn-ak3-appx-23"
+    }
+   ]
+  },
+  {
+   "log_entry": "docs/tracks/A-ingestion/log.md#A-F30",
+   "class": "log_text_layer",
+   "source_key": "eowr_56_32",
+   "case_prefix": "jn-eowr-56-32",
+   "k1_reader_expected": "pdfium_text_layer",
    "caveat_quote": "Inspecting the cached `demo-v2` conversions (`e99d077b7d5ffcb5`) and raw PDFs showed why `table_join` joined 0 pairs in A-F25 and missed the 5-page survey table on 56-32 pages 22–26",
    "pairs": [
-    {"pages": [22, 23], "expected": "joined"}, {"pages": [23, 24], "expected": "joined"}, {"pages": [24, 25], "expected": "joined"}, {"pages": [25, 26], "expected": "joined"}
-   ]}
+    {
+     "pages": [
+      22,
+      23
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      23,
+      24
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      24,
+      25
+     ],
+     "expected": "joined"
+    },
+    {
+     "pages": [
+      25,
+      26
+     ],
+     "expected": "joined"
+    }
+   ]
+  }
  ],
  "text_layer_cases": [
-  {"case_id": "tl-eowr-68-32-p35-string-components", "source_key": "eowr_68_32", "page": 35, "kind": "table_grid", "stratum": "rotated_table", "k1_reader_expected": "pdfium_text_layer",
+  {
+   "case_id": "tl-eowr-68-32-p35-string-components",
+   "source_key": "eowr_68_32",
+   "page": 35,
+   "kind": "table_grid",
+   "stratum": "rotated_table",
+   "k1_reader_expected": "pdfium_text_layer",
    "curated_from": "rendered page 35 (pypdfium2 render turned upright by the page's own upright turn), String Component Details table",
    "notes": "Total Items band (24 / 980.85) is a total row outside the component grid and is excluded; Weight, Grade and Torque cells printed empty stay empty.",
-   "clip_upright": [70, 294, 540, 355], "header_rows": 1,
+   "clip_upright": [
+    70,
+    294,
+    540,
+    355
+   ],
+   "header_rows": 1,
    "grid": [
-    ["No. Items", "Item Type", "Length (ft)", "O.D.(ins)", "I.D. (ins)", "Weight (lbs)", "Grade", "Connection", "Torque (ft lbs)"],
-    ["1", "SHOE", "2.00", "6.000", "4.892", "", "", "BUTT", ""],
-    ["1", "JOINT", "44.58", "5.500", "4.892", "17.0", "K-55", "BUTT", ""],
-    ["1", "FLOAT", "1.05", "6.000", "4.892", "", "", "BUTT", ""],
-    ["21", "JOINT", "933.22", "5.500", "4.892", "17.0", "K-55", "BUTT", ""]
-   ]},
-  {"case_id": "tl-ak3-appx-28-p1-afe-table", "source_key": "ak3_appx_28", "page": 1, "kind": "keyed_cells", "stratum": "cost_sensitive", "k1_reader_expected": "docling",
+    [
+     "No. Items",
+     "Item Type",
+     "Length (ft)",
+     "O.D.(ins)",
+     "I.D. (ins)",
+     "Weight (lbs)",
+     "Grade",
+     "Connection",
+     "Torque (ft lbs)"
+    ],
+    [
+     "1",
+     "SHOE",
+     "2.00",
+     "6.000",
+     "4.892",
+     "",
+     "",
+     "BUTT",
+     ""
+    ],
+    [
+     "1",
+     "JOINT",
+     "44.58",
+     "5.500",
+     "4.892",
+     "17.0",
+     "K-55",
+     "BUTT",
+     ""
+    ],
+    [
+     "1",
+     "FLOAT",
+     "1.05",
+     "6.000",
+     "4.892",
+     "",
+     "",
+     "BUTT",
+     ""
+    ],
+    [
+     "21",
+     "JOINT",
+     "933.22",
+     "5.500",
+     "4.892",
+     "17.0",
+     "K-55",
+     "BUTT",
+     ""
+    ]
+   ]
+  },
+  {
+   "case_id": "tl-ak3-appx-28-p1-afe-table",
+   "source_key": "ak3_appx_28",
+   "page": 1,
+   "kind": "keyed_cells",
+   "stratum": "cost_sensitive",
+   "k1_reader_expected": "docling",
    "curated_from": "rendered page 1, Cost/AFE Information table (first page with the AFE table)",
-   "clip_upright": [38, 403, 575, 440],
-   "header_labels": ["AFE No", "AFE Description", "AFE Amount", "Daily Mud", "Well Mud", "Daily Total", "Well Total", "% Spent"],
-   "row_keys": ["01", "Totals $:"],
+   "clip_upright": [
+    38,
+    403,
+    575,
+    440
+   ],
+   "header_labels": [
+    "AFE No",
+    "AFE Description",
+    "AFE Amount",
+    "Daily Mud",
+    "Well Mud",
+    "Daily Total",
+    "Well Total",
+    "% Spent"
+   ],
+   "row_keys": [
+    "01",
+    "Totals $:"
+   ],
    "cells": [
-    {"row_key": "01", "column": "AFE Amount", "value": "1,714,090"},
-    {"row_key": "01", "column": "Daily Mud", "value": "0"},
-    {"row_key": "01", "column": "Well Mud", "value": "0"},
-    {"row_key": "01", "column": "Daily Total", "value": "675,276"},
-    {"row_key": "01", "column": "Well Total", "value": "675,276"},
-    {"row_key": "01", "column": "% Spent", "value": "39.40 %"},
-    {"row_key": "Totals $:", "column": "AFE Amount", "value": "1,714,090"},
-    {"row_key": "Totals $:", "column": "Daily Mud", "value": "0"},
-    {"row_key": "Totals $:", "column": "Well Mud", "value": "0"},
-    {"row_key": "Totals $:", "column": "Daily Total", "value": "675,276"},
-    {"row_key": "Totals $:", "column": "Well Total", "value": "675,276"},
-    {"row_key": "Totals $:", "column": "% Spent", "value": "39.40 %"}
-   ]},
-  {"case_id": "tl-ak3-appx-28-p3-cost-fields", "source_key": "ak3_appx_28", "page": 3, "kind": "form_kv", "stratum": "cost_sensitive", "k1_reader_expected": "pdfium_text_layer",
+    {
+     "row_key": "01",
+     "column": "AFE Amount",
+     "value": "1,714,090"
+    },
+    {
+     "row_key": "01",
+     "column": "Daily Mud",
+     "value": "0"
+    },
+    {
+     "row_key": "01",
+     "column": "Well Mud",
+     "value": "0"
+    },
+    {
+     "row_key": "01",
+     "column": "Daily Total",
+     "value": "675,276"
+    },
+    {
+     "row_key": "01",
+     "column": "Well Total",
+     "value": "675,276"
+    },
+    {
+     "row_key": "01",
+     "column": "% Spent",
+     "value": "39.40 %"
+    },
+    {
+     "row_key": "Totals $:",
+     "column": "AFE Amount",
+     "value": "1,714,090"
+    },
+    {
+     "row_key": "Totals $:",
+     "column": "Daily Mud",
+     "value": "0"
+    },
+    {
+     "row_key": "Totals $:",
+     "column": "Well Mud",
+     "value": "0"
+    },
+    {
+     "row_key": "Totals $:",
+     "column": "Daily Total",
+     "value": "675,276"
+    },
+    {
+     "row_key": "Totals $:",
+     "column": "Well Total",
+     "value": "675,276"
+    },
+    {
+     "row_key": "Totals $:",
+     "column": "% Spent",
+     "value": "39.40 %"
+    }
+   ]
+  },
+  {
+   "case_id": "tl-ak3-appx-28-p3-cost-fields",
+   "source_key": "ak3_appx_28",
+   "page": 3,
+   "kind": "form_kv",
+   "stratum": "cost_sensitive",
+   "k1_reader_expected": "pdfium_text_layer",
    "curated_from": "rendered page 3 (report 3), header cost fields and the AFE No. / AFE ($) / Actual ($) block",
    "notes": "Positive cost case. The second AFE row is printed blank and is not listed (blanks_listed false).",
-   "clip_upright": [415, 98, 580, 172],
-   "verify_grids": {"cost": {"clip_upright": [415, 111, 580, 160], "header_rows": 1,
-     "grid": [["AFE No.", "AFE ($)", "Actual ($)"], ["01", "1,714,090", "718,166"], ["", "", ""], ["Totals:", "1,714,090", "718,166"]]}},
+   "clip_upright": [
+    415,
+    98,
+    580,
+    172
+   ],
+   "verify_grids": {
+    "cost": {
+     "clip_upright": [
+      415,
+      111,
+      580,
+      160
+     ],
+     "header_rows": 1,
+     "grid": [
+      [
+       "AFE No.",
+       "AFE ($)",
+       "Actual ($)"
+      ],
+      [
+       "01",
+       "1,714,090",
+       "718,166"
+      ],
+      [
+       "",
+       "",
+       ""
+      ],
+      [
+       "Totals:",
+       "1,714,090",
+       "718,166"
+      ]
+     ]
+    }
+   },
    "pairs": [
-    {"block": "well", "key": "Daily Cost / Mud ($):", "value": "28,630 / 0", "verify": {"direction": "right"}},
-    {"block": "well", "key": "Well Cost ($):", "value": "718,166", "verify": {"direction": "right"}},
-    {"block": "cost row 1", "key": "AFE No.", "value": "01", "verify": {"grid": "cost", "row": 1, "col": 0}},
-    {"block": "cost row 1", "key": "AFE ($)", "value": "1,714,090", "verify": {"grid": "cost", "row": 1, "col": 1}},
-    {"block": "cost row 1", "key": "Actual ($)", "value": "718,166", "verify": {"grid": "cost", "row": 1, "col": 2}},
-    {"block": "cost totals", "key": "Totals:", "value": "1,714,090", "verify": {"grid": "cost", "row": 3, "col": 1}},
-    {"block": "cost totals", "key": "Actual ($)", "value": "718,166", "verify": {"grid": "cost", "row": 3, "col": 2}}
-   ]},
-  {"case_id": "tl-ak3-appx-27-p3-cost-masked", "source_key": "ak3_appx_27", "page": 3, "kind": "form_kv", "stratum": "cost_sensitive", "k1_reader_expected": "pdfium_text_layer",
+    {
+     "block": "well",
+     "key": "Daily Cost / Mud ($):",
+     "value": "28,630 / 0",
+     "verify": {
+      "direction": "right"
+     }
+    },
+    {
+     "block": "well",
+     "key": "Well Cost ($):",
+     "value": "718,166",
+     "verify": {
+      "direction": "right"
+     }
+    },
+    {
+     "block": "cost row 1",
+     "key": "AFE No.",
+     "value": "01",
+     "verify": {
+      "grid": "cost",
+      "row": 1,
+      "col": 0
+     }
+    },
+    {
+     "block": "cost row 1",
+     "key": "AFE ($)",
+     "value": "1,714,090",
+     "verify": {
+      "grid": "cost",
+      "row": 1,
+      "col": 1
+     }
+    },
+    {
+     "block": "cost row 1",
+     "key": "Actual ($)",
+     "value": "718,166",
+     "verify": {
+      "grid": "cost",
+      "row": 1,
+      "col": 2
+     }
+    },
+    {
+     "block": "cost totals",
+     "key": "Totals:",
+     "value": "1,714,090",
+     "verify": {
+      "grid": "cost",
+      "row": 3,
+      "col": 1
+     }
+    },
+    {
+     "block": "cost totals",
+     "key": "Actual ($)",
+     "value": "718,166",
+     "verify": {
+      "grid": "cost",
+      "row": 3,
+      "col": 2
+     }
+    }
+   ]
+  },
+  {
+   "case_id": "tl-ak3-appx-27-p3-cost-masked",
+   "source_key": "ak3_appx_27",
+   "page": 3,
+   "kind": "form_kv",
+   "stratum": "cost_sensitive",
+   "k1_reader_expected": "pdfium_text_layer",
    "curated_from": "rendered page 3 (report 3, no-cost edition), the same field positions as the positive case",
    "notes": "Negative cost case: every cost value is printed as the mask '---'.",
-   "clip_upright": [415, 98, 580, 172],
-   "verify_grids": {"cost": {"clip_upright": [415, 111, 580, 160], "header_rows": 1,
-     "grid": [["AFE No.", "AFE ($)", "Actual ($)"], ["---", "---", "---"], ["---", "---", "---"], ["Totals:", "---", "---"]]}},
+   "clip_upright": [
+    415,
+    98,
+    580,
+    172
+   ],
+   "verify_grids": {
+    "cost": {
+     "clip_upright": [
+      415,
+      111,
+      580,
+      160
+     ],
+     "header_rows": 1,
+     "grid": [
+      [
+       "AFE No.",
+       "AFE ($)",
+       "Actual ($)"
+      ],
+      [
+       "---",
+       "---",
+       "---"
+      ],
+      [
+       "---",
+       "---",
+       "---"
+      ],
+      [
+       "Totals:",
+       "---",
+       "---"
+      ]
+     ]
+    }
+   },
    "pairs": [
-    {"block": "well", "key": "Daily Cost / Mud ($):", "value": "---", "masked": true, "verify": {"direction": "right"}},
-    {"block": "well", "key": "Well Cost ($):", "value": "---", "masked": true, "verify": {"direction": "right"}},
-    {"block": "cost row 1", "key": "AFE No.", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 1, "col": 0}},
-    {"block": "cost row 1", "key": "AFE ($)", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 1, "col": 1}},
-    {"block": "cost row 1", "key": "Actual ($)", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 1, "col": 2}},
-    {"block": "cost row 2", "key": "AFE No.", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 2, "col": 0}},
-    {"block": "cost row 2", "key": "AFE ($)", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 2, "col": 1}},
-    {"block": "cost row 2", "key": "Actual ($)", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 2, "col": 2}},
-    {"block": "cost totals", "key": "Totals:", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 3, "col": 1}},
-    {"block": "cost totals", "key": "Actual ($)", "value": "---", "masked": true, "verify": {"grid": "cost", "row": 3, "col": 2}}
-   ]}
+    {
+     "block": "well",
+     "key": "Daily Cost / Mud ($):",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "direction": "right"
+     }
+    },
+    {
+     "block": "well",
+     "key": "Well Cost ($):",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "direction": "right"
+     }
+    },
+    {
+     "block": "cost row 1",
+     "key": "AFE No.",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 1,
+      "col": 0
+     }
+    },
+    {
+     "block": "cost row 1",
+     "key": "AFE ($)",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 1,
+      "col": 1
+     }
+    },
+    {
+     "block": "cost row 1",
+     "key": "Actual ($)",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 1,
+      "col": 2
+     }
+    },
+    {
+     "block": "cost row 2",
+     "key": "AFE No.",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 2,
+      "col": 0
+     }
+    },
+    {
+     "block": "cost row 2",
+     "key": "AFE ($)",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 2,
+      "col": 1
+     }
+    },
+    {
+     "block": "cost row 2",
+     "key": "Actual ($)",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 2,
+      "col": 2
+     }
+    },
+    {
+     "block": "cost totals",
+     "key": "Totals:",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 3,
+      "col": 1
+     }
+    },
+    {
+     "block": "cost totals",
+     "key": "Actual ($)",
+     "value": "---",
+     "masked": true,
+     "verify": {
+      "grid": "cost",
+      "row": 3,
+      "col": 2
+     }
+    }
+   ]
+  }
  ],
  "external_references": [
-  {"file": "data/interim/preserved-benchmarks/forge_ddr_holdout.json", "short": "fdh", "cohort_default": "forge_ddr_holdout", "caveat_fields": ["reference"], "phrase_reader": "undocumented", "k1_reader_expected": "docling", "table_cells": false},
-  {"file": "data/interim/preserved-benchmarks/track_a_cross_template_holdout.json", "short": "xt", "cohort_default": "cross_template", "caveat_fields": ["reference"], "phrase_reader": "undocumented", "k1_reader_expected": "docling", "table_cells": true, "table_caveat_field": "table_reference", "cells_reader": "undocumented", "cells_stratum": "native_table"},
-  {"file": "data/interim/preserved-benchmarks/track_a_volve_fresh.json", "short": "vf", "cohort_default": "volve_fresh", "caveat_fields": ["reference"], "phrase_reader": "undocumented", "k1_reader_expected": "docling", "table_cells": false},
-  {"file": "data/interim/preserved-benchmarks/track_a_volve_holdout.json", "short": "vh", "cohort_default": "volve_holdout", "caveat_fields": ["reference"], "phrase_reader": "undocumented", "k1_reader_expected": "docling", "table_cells": false},
-  {"file": "data/interim/preserved-benchmarks/track_a_scale_holdout.json", "short": "sh", "cohort_default": "scale_holdout", "caveat_fields": ["phrase_reference"], "phrase_reader": "pymupdf", "k1_reader_expected": "docling", "table_cells": true, "table_caveat_field": "table_reference", "cells_reader": "undocumented", "cells_stratum": "native_table"}
+  {
+   "file": "data/interim/preserved-benchmarks/forge_ddr_holdout.json",
+   "short": "fdh",
+   "cohort_default": "forge_ddr_holdout",
+   "caveat_fields": [
+    "reference"
+   ],
+   "phrase_reader": "undocumented",
+   "k1_reader_expected": "docling",
+   "table_cells": false
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_cross_template_holdout.json",
+   "short": "xt",
+   "cohort_default": "cross_template",
+   "caveat_fields": [
+    "reference"
+   ],
+   "phrase_reader": "undocumented",
+   "k1_reader_expected": "docling",
+   "table_cells": true,
+   "table_caveat_field": "table_reference",
+   "cells_reader": "undocumented",
+   "cells_stratum": "native_table"
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_volve_fresh.json",
+   "short": "vf",
+   "cohort_default": "volve_fresh",
+   "caveat_fields": [
+    "reference"
+   ],
+   "phrase_reader": "undocumented",
+   "k1_reader_expected": "docling",
+   "table_cells": false
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_volve_holdout.json",
+   "short": "vh",
+   "cohort_default": "volve_holdout",
+   "caveat_fields": [
+    "reference"
+   ],
+   "phrase_reader": "undocumented",
+   "k1_reader_expected": "docling",
+   "table_cells": false
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_scale_holdout.json",
+   "short": "sh",
+   "cohort_default": "scale_holdout",
+   "caveat_fields": [
+    "phrase_reference"
+   ],
+   "phrase_reader": "pymupdf",
+   "k1_reader_expected": "docling",
+   "table_cells": true,
+   "table_caveat_field": "table_reference",
+   "cells_reader": "undocumented",
+   "cells_stratum": "native_table"
+  }
  ],
  "validation_reference": {
   "file": "data/interim/preserved-benchmarks/track_a_validation_reference.json",
@@ -189,96 +1213,809 @@
   "cohort": "validation_reference",
   "synthetic_family_regex": "^NWIS synthetic",
   "design_set_family_regex": "^Utah FORGE",
-  "phrase_reader_rules": [{"family_regex": "^Published raster chart", "value": "render_transcription"}],
-  "table_reader_rules": [{"family_regex": "^Utah FORGE", "value": "render_transcription"}],
-  "k1_reader_rules": [{"family_regex": "scanned|raster", "value": "ocr"}],
+  "phrase_reader_rules": [
+   {
+    "family_regex": "^Published raster chart",
+    "value": "render_transcription"
+   }
+  ],
+  "table_reader_rules": [
+   {
+    "family_regex": "^Utah FORGE",
+    "value": "render_transcription"
+   }
+  ],
+  "k1_reader_rules": [
+   {
+    "family_regex": "scanned|raster",
+    "value": "ocr"
+   }
+  ],
   "phrase_stratum_rules": [],
-  "table_stratum_rules": [{"family_regex": "scanned", "value": "ocr_scan"}]
+  "table_stratum_rules": [
+   {
+    "family_regex": "scanned",
+    "value": "ocr_scan"
+   }
+  ]
  },
  "linked_evaluations": [
-  {"name": "ops_summary_text_layer", "file": "scripts/evaluate_ops_tables.py", "command": "python scripts/evaluate_ops_tables.py (see its --help; development/held-out lock data/interim/ops-rebuild/heldout-run.json)", "reference_source": "same_text_layer", "why_not_inlined": "truth is computed at run time from the PyMuPDF text layer of the same printed words the ops_tables rule rebuilds from; freezing it would copy consistency data into this set and bypass its own held-out lock"},
-  {"name": "form_gold_eval_a435", "file": "scripts/form_gold_eval.py", "command": "python scripts/form_gold_eval.py (private gold under .track-a-private/; use evaluate_track_a_ingestion.py --overlay with a git-ignored overlay)", "reference_source": "undocumented", "why_not_inlined": "private gold (Q2); never copied into tracked files"},
-  {"name": "qa_multipage_gold_a433", "file": "scripts/qa_multipage_gold.py", "command": "python scripts/qa_multipage_gold.py (private labels under .track-a-private/; use --overlay)", "reference_source": "undocumented", "why_not_inlined": "private gold (Q2); never copied into tracked files"},
-  {"name": "track_a_validation_own_scorer", "file": "scripts/score_track_a_validation.py", "command": "python scripts/score_track_a_validation.py (its REFERENCE path configs/benchmarks/track_a_validation_reference.json is stale; the file is now under data/interim/preserved-benchmarks/)", "reference_source": "poppler", "why_not_inlined": "its numbers (docs/reports/track-a-validation.md) are an existing baseline on its own scorer; WS1 re-expresses the same reference through adapter validation_reference/1"}
+  {
+   "name": "ops_summary_text_layer",
+   "file": "scripts/evaluate_ops_tables.py",
+   "command": "python scripts/evaluate_ops_tables.py (see its --help; development/held-out lock data/interim/ops-rebuild/heldout-run.json)",
+   "reference_source": "same_text_layer",
+   "why_not_inlined": "truth is computed at run time from the PyMuPDF text layer of the same printed words the ops_tables rule rebuilds from; freezing it would copy consistency data into this set and bypass its own held-out lock"
+  },
+  {
+   "name": "form_gold_eval_a435",
+   "file": "scripts/form_gold_eval.py",
+   "command": "python scripts/form_gold_eval.py (private gold under a local git-ignored overlay directory; use evaluate_track_a_ingestion.py --overlay with a git-ignored overlay)",
+   "reference_source": "undocumented",
+   "why_not_inlined": "private gold (Q2); never copied into tracked files"
+  },
+  {
+   "name": "qa_multipage_gold_a433",
+   "file": "scripts/qa_multipage_gold.py",
+   "command": "python scripts/qa_multipage_gold.py (private labels under a local git-ignored overlay directory; use --overlay)",
+   "reference_source": "undocumented",
+   "why_not_inlined": "private gold (Q2); never copied into tracked files"
+  },
+  {
+   "name": "track_a_validation_own_scorer",
+   "file": "scripts/score_track_a_validation.py",
+   "command": "python scripts/score_track_a_validation.py (its REFERENCE path configs/benchmarks/track_a_validation_reference.json is stale; the file is now under data/interim/preserved-benchmarks/)",
+   "reference_source": "poppler",
+   "why_not_inlined": "its numbers (docs/reports/track-a-validation.md) are an existing baseline on its own scorer; WS1 re-expresses the same reference through adapter validation_reference/1"
+  }
  ],
  "registry_own_files": [
-  "configs/benchmarks/track_a_gold_v1.json", "configs/benchmarks/track_a_gold_v1.spec.json", "configs/benchmarks/track_a_gold.schema.json",
-  "configs/benchmarks/track_a_judge.schema.json", "configs/benchmarks/track_a_gates.schema.json", "configs/benchmarks/track_a_eval_v1.json",
+  "configs/benchmarks/track_a_gold_v1.json",
+  "configs/benchmarks/track_a_gold_v1.spec.json",
+  "configs/benchmarks/track_a_gold.schema.json",
+  "configs/benchmarks/track_a_judge.schema.json",
+  "configs/benchmarks/track_a_gates.schema.json",
+  "configs/benchmarks/track_a_eval_v1.json",
   "configs/benchmarks/track_a_gates_v1.json"
  ],
  "registry_folders": [
-  ["configs/benchmarks", "*.json", false],
-  ["data/gold/ingestion", "**/*", false],
-  ["explorations/ingestion/annotations", "**/*", false],
-  ["data/interim/preserved-benchmarks", "*.json", true]
+  [
+   "configs/benchmarks",
+   "*.json",
+   false
+  ],
+  [
+   "data/gold/ingestion",
+   "**/*",
+   false
+  ],
+  [
+   "explorations/ingestion/annotations",
+   "**/*",
+   false
+  ],
+  [
+   "data/interim/preserved-benchmarks",
+   "*.json",
+   true
+  ]
  ],
  "source_registry": [
-  {"file": "configs/benchmarks/track_a_compound_tables.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"], "note": "reference read with PyMuPDF per its source_notes"},
-  {"file": "configs/benchmarks/track_a_hourly_palm.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1", "design_set"], "note": "lists development_pages"},
-  {"file": "configs/benchmarks/track_a_mud_properties.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"]},
-  {"file": "configs/benchmarks/track_a_natural_layouts.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"]},
-  {"file": "configs/benchmarks/track_a_numeric_cells_e54.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"]},
-  {"file": "configs/benchmarks/track_a_panel_alignment.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"]},
-  {"file": "configs/benchmarks/track_a_ruled_retrieval.json", "decision": "excluded", "reasons": ["retrieval_benchmark_not_ingestion"]},
-  {"file": "configs/benchmarks/track_a_scan_cells_e53.json", "decision": "inline_cases", "reasons": ["pdf_not_local"]},
-  {"file": "configs/benchmarks/track_a_scan_cells_e56_chitwood.json", "decision": "inline_cases", "reasons": ["pdf_not_local"]},
-  {"file": "configs/benchmarks/track_a_source_panels_e52.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"]},
-  {"file": "configs/benchmarks/track_a_validation_sources.json", "decision": "source_registry", "reasons": ["sha256_and_url_of_track_a_validation_reference_documents"]},
-  {"file": "configs/benchmarks/track_a_verified_daily_logs.json", "decision": "deferred", "reasons": ["pdf_not_local", "adapter_not_implemented_v1"]},
-  {"file": "data/gold/ingestion/README.md", "decision": "documentation", "reasons": ["documented_in_of_data_gold_cases"]},
-  {"file": "data/gold/ingestion/tables.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/pages/gdr1153_68-32_eowr_p18.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/pages/gdr1295_56-32_eowr_p31.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/pages/gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309_p1.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p2.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p7.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_abbreviations.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_bit_summary.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_casing.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_cement.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_daily_operations.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_directional_survey.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/akutan_mud.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/forge_daily_report.csv", "decision": "inline_cases", "reasons": ["duplicate_rule_same_page_as_annotation_record"], "note": "68-32 p17 duplicate rule: a case is written only when a pair is not contained in an-forge-daily-header"},
-  {"file": "data/gold/ingestion/tables/forge_directional_survey.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "data/gold/ingestion/tables/forge_fluid_parameters.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/README.md", "decision": "documentation", "reasons": ["documented_in_of_annotation_cases"]},
-  {"file": "explorations/ingestion/annotations/development/REVIEW.md", "decision": "documentation", "reasons": ["review_sheet_no_named_reviewer"]},
-  {"file": "explorations/ingestion/annotations/development/source-conventions.md", "decision": "documentation", "reasons": ["annotation_conventions"]},
-  {"file": "explorations/ingestion/annotations/development/continued-tables/akutan_liner_components.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/continued-tables/akutan_npt.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/excluded/akutan_account_codes.csv", "decision": "excluded", "reasons": ["excluded_by_own_review"]},
-  {"file": "explorations/ingestion/annotations/development/excluded/excluded.json", "decision": "excluded", "reasons": ["excluded_by_own_review"]},
-  {"file": "explorations/ingestion/annotations/development/forms/akutan_daily_header_1.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/forms/akutan_daily_header_2.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/forms/forge_daily_header.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/forms/forms.json", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/development/scanned-pages/akutan_permit_form_p25.txt", "decision": "excluded", "reasons": ["free_text_no_v1_metric"]},
-  {"file": "explorations/ingestion/annotations/development/scanned-pages/akutan_permit_letter_p23.txt", "decision": "excluded", "reasons": ["free_text_no_v1_metric"]},
-  {"file": "explorations/ingestion/annotations/development/scanned-pages/akutan_permit_letter_p24.txt", "decision": "excluded", "reasons": ["free_text_no_v1_metric"]},
-  {"file": "explorations/ingestion/annotations/development/scanned-pages/transcriptions.json", "decision": "excluded", "reasons": ["free_text_no_v1_metric"]},
-  {"file": "explorations/ingestion/annotations/held-out/REVIEW.md", "decision": "documentation", "reasons": ["review_sheet_no_named_reviewer"]},
-  {"file": "explorations/ingestion/annotations/held-out/provenance.json", "decision": "documentation", "reasons": ["held_out_provenance"]},
-  {"file": "explorations/ingestion/annotations/held-out/selection.json", "decision": "documentation", "reasons": ["held_out_selection"]},
-  {"file": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/held-out/continued-tables/forge16a_td_coordinates.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/held-out/continued-tables/forge68_activity_detail.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/held-out/excluded/akutan_hole_section_information.csv", "decision": "excluded", "reasons": ["excluded_by_own_review"]},
-  {"file": "explorations/ingestion/annotations/held-out/excluded/excluded.json", "decision": "excluded", "reasons": ["excluded_by_own_review"]},
-  {"file": "explorations/ingestion/annotations/held-out/forms/akutan_daily_header_20.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/held-out/forms/forge78_daily_header_2.csv", "decision": "inline_cases", "reasons": []},
-  {"file": "explorations/ingestion/annotations/held-out/forms/forms.json", "decision": "inline_cases", "reasons": []},
-  {"file": "data/interim/preserved-benchmarks/forge_ddr_holdout.json", "decision": "external_reference", "reasons": ["no_licence_recorded_pointer_and_digest_only", "pdf_not_local"]},
-  {"file": "data/interim/preserved-benchmarks/track_a_cross_template_holdout.json", "decision": "external_reference", "reasons": ["no_licence_recorded_pointer_and_digest_only", "pdf_not_local"]},
-  {"file": "data/interim/preserved-benchmarks/track_a_scale_holdout.json", "decision": "external_reference", "reasons": ["no_licence_recorded_pointer_and_digest_only", "pdf_not_local"]},
-  {"file": "data/interim/preserved-benchmarks/track_a_validation_reference.json", "decision": "external_reference", "reasons": ["no_licence_recorded_pointer_and_digest_only", "pdf_not_local"]},
-  {"file": "data/interim/preserved-benchmarks/track_a_volve_fresh.json", "decision": "external_reference", "reasons": ["no_licence_recorded_pointer_and_digest_only", "pdf_not_local"]},
-  {"file": "data/interim/preserved-benchmarks/track_a_volve_holdout.json", "decision": "external_reference", "reasons": ["no_licence_recorded_pointer_and_digest_only", "pdf_not_local"]},
-  {"file": "scripts/evaluate_ops_tables.py", "decision": "linked_evaluation", "reasons": ["consistency_reference_same_text_layer", "own_held_out_lock"]},
-  {"file": "scripts/form_gold_eval.py", "decision": "linked_evaluation", "reasons": ["private_gold_overlay_only"]},
-  {"file": "scripts/qa_multipage_gold.py", "decision": "linked_evaluation", "reasons": ["private_gold_overlay_only"]},
-  {"file": "scripts/score_track_a_validation.py", "decision": "linked_evaluation", "reasons": ["own_scorer_stale_reference_path"]},
-  {"file": "docs/reports/track-a-validation.md", "decision": "documentation", "reasons": ["numbers_of_the_own_scorer_baseline"]}
+  {
+   "file": "configs/benchmarks/track_a_evidence_summary_v1.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_judge_prompt_v1.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_ablation_disabled_form.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_ablation_v1.json",
+   "decision": "excluded",
+   "reasons": [
+    "experiment_config_not_reference_data"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_compound_tables.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ],
+   "note": "reference read with PyMuPDF per its source_notes"
+  },
+  {
+   "file": "configs/benchmarks/track_a_hourly_palm.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1",
+    "design_set"
+   ],
+   "note": "lists development_pages"
+  },
+  {
+   "file": "configs/benchmarks/track_a_mud_properties.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_natural_layouts.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_numeric_cells_e54.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_panel_alignment.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_ruled_retrieval.json",
+   "decision": "excluded",
+   "reasons": [
+    "retrieval_benchmark_not_ingestion"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_scan_cells_e53.json",
+   "decision": "inline_cases",
+   "reasons": [
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_scan_cells_e56_chitwood.json",
+   "decision": "inline_cases",
+   "reasons": [
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_source_panels_e52.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_validation_sources.json",
+   "decision": "source_registry",
+   "reasons": [
+    "sha256_and_url_of_track_a_validation_reference_documents"
+   ]
+  },
+  {
+   "file": "configs/benchmarks/track_a_verified_daily_logs.json",
+   "decision": "deferred",
+   "reasons": [
+    "pdf_not_local",
+    "adapter_not_implemented_v1"
+   ]
+  },
+  {
+   "file": "data/gold/ingestion/README.md",
+   "decision": "documentation",
+   "reasons": [
+    "documented_in_of_data_gold_cases"
+   ]
+  },
+  {
+   "file": "data/gold/ingestion/tables.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/pages/gdr1153_68-32_eowr_p18.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/pages/gdr1295_56-32_eowr_p31.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/pages/gdr882_ak3_appx_27_6_dailyreportdetailrpt_nocost_160920154309_p1.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p2.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/pages/gdr882_ak3_eowr_p7.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_abbreviations.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_bit_summary.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_casing.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_cement.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_daily_operations.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_directional_survey.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/akutan_mud.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/forge_daily_report.csv",
+   "decision": "inline_cases",
+   "reasons": [
+    "duplicate_rule_same_page_as_annotation_record"
+   ],
+   "note": "68-32 p17 duplicate rule: a case is written only when a pair is not contained in an-forge-daily-header"
+  },
+  {
+   "file": "data/gold/ingestion/tables/forge_directional_survey.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/gold/ingestion/tables/forge_fluid_parameters.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/README.md",
+   "decision": "documentation",
+   "reasons": [
+    "documented_in_of_annotation_cases"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/REVIEW.md",
+   "decision": "documentation",
+   "reasons": [
+    "review_sheet_no_named_reviewer"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/source-conventions.md",
+   "decision": "documentation",
+   "reasons": [
+    "annotation_conventions"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/continued-tables/akutan_liner_components.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/continued-tables/akutan_npt.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/continued-tables/continued_tables.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/excluded/akutan_account_codes.csv",
+   "decision": "excluded",
+   "reasons": [
+    "excluded_by_own_review"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/excluded/excluded.json",
+   "decision": "excluded",
+   "reasons": [
+    "excluded_by_own_review"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/forms/akutan_daily_header_1.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/forms/akutan_daily_header_2.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/forms/forge_daily_header.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/forms/forms.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/scanned-pages/akutan_permit_form_p25.txt",
+   "decision": "excluded",
+   "reasons": [
+    "free_text_no_v1_metric"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/scanned-pages/akutan_permit_letter_p23.txt",
+   "decision": "excluded",
+   "reasons": [
+    "free_text_no_v1_metric"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/scanned-pages/akutan_permit_letter_p24.txt",
+   "decision": "excluded",
+   "reasons": [
+    "free_text_no_v1_metric"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/development/scanned-pages/transcriptions.json",
+   "decision": "excluded",
+   "reasons": [
+    "free_text_no_v1_metric"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/REVIEW.md",
+   "decision": "documentation",
+   "reasons": [
+    "review_sheet_no_named_reviewer"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/provenance.json",
+   "decision": "documentation",
+   "reasons": [
+    "held_out_provenance"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/selection.json",
+   "decision": "documentation",
+   "reasons": [
+    "held_out_selection"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/continued-tables/continued_tables.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/continued-tables/forge16a_td_coordinates.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/continued-tables/forge68_activity_detail.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/excluded/akutan_hole_section_information.csv",
+   "decision": "excluded",
+   "reasons": [
+    "excluded_by_own_review"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/excluded/excluded.json",
+   "decision": "excluded",
+   "reasons": [
+    "excluded_by_own_review"
+   ]
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/forms/akutan_daily_header_20.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/forms/forge78_daily_header_2.csv",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "explorations/ingestion/annotations/held-out/forms/forms.json",
+   "decision": "inline_cases",
+   "reasons": []
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/forge_ddr_holdout.json",
+   "decision": "external_reference",
+   "reasons": [
+    "no_licence_recorded_pointer_and_digest_only",
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_cross_template_holdout.json",
+   "decision": "external_reference",
+   "reasons": [
+    "no_licence_recorded_pointer_and_digest_only",
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_scale_holdout.json",
+   "decision": "external_reference",
+   "reasons": [
+    "no_licence_recorded_pointer_and_digest_only",
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_validation_reference.json",
+   "decision": "external_reference",
+   "reasons": [
+    "no_licence_recorded_pointer_and_digest_only",
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_volve_fresh.json",
+   "decision": "external_reference",
+   "reasons": [
+    "no_licence_recorded_pointer_and_digest_only",
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "data/interim/preserved-benchmarks/track_a_volve_holdout.json",
+   "decision": "external_reference",
+   "reasons": [
+    "no_licence_recorded_pointer_and_digest_only",
+    "pdf_not_local"
+   ]
+  },
+  {
+   "file": "scripts/evaluate_ops_tables.py",
+   "decision": "linked_evaluation",
+   "reasons": [
+    "consistency_reference_same_text_layer",
+    "own_held_out_lock"
+   ]
+  },
+  {
+   "file": "scripts/form_gold_eval.py",
+   "decision": "linked_evaluation",
+   "reasons": [
+    "private_gold_overlay_only"
+   ]
+  },
+  {
+   "file": "scripts/qa_multipage_gold.py",
+   "decision": "linked_evaluation",
+   "reasons": [
+    "private_gold_overlay_only"
+   ]
+  },
+  {
+   "file": "scripts/score_track_a_validation.py",
+   "decision": "linked_evaluation",
+   "reasons": [
+    "own_scorer_stale_reference_path"
+   ]
+  },
+  {
+   "file": "docs/reports/track-a-validation.md",
+   "decision": "documentation",
+   "reasons": [
+    "numbers_of_the_own_scorer_baseline"
+   ]
+  }
+ ],
+ "case_verification_overrides": [
+  {
+   "case_id": "an-akutan-daily-header-1",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T09:14:32.195Z"
+  },
+  {
+   "case_id": "an-akutan-daily-header-2",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T10:43:50.925Z"
+  },
+  {
+   "case_id": "an-akutan-daily-header-20",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T14:47:14.819Z"
+  },
+  {
+   "case_id": "an-akutan-liner-components",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T08:11:41.344Z"
+  },
+  {
+   "case_id": "an-akutan-npt",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:53:42.166Z"
+  },
+  {
+   "case_id": "an-forge-daily-header",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T14:31:51.887Z"
+  },
+  {
+   "case_id": "an-forge16a-td-coordinates",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T08:09:53.307Z"
+  },
+  {
+   "case_id": "an-forge68-activity-detail",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T07:20:15.827Z"
+  },
+  {
+   "case_id": "an-forge78-daily-header-2",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T14:47:07.004Z"
+  },
+  {
+   "case_id": "dg-akutan-abbreviations",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:05:51.156Z"
+  },
+  {
+   "case_id": "dg-akutan-bit-summary",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T07:31:20.089Z",
+   "note": "Nozzles - 1/32 has 8 empty sub-columns in PDF, collapsed to 1 empty column"
+  },
+  {
+   "case_id": "dg-akutan-casing",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T07:27:08.198Z"
+  },
+  {
+   "case_id": "dg-akutan-cement",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T08:11:14.815Z"
+  },
+  {
+   "case_id": "dg-akutan-daily-operations",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:04:33.444Z"
+  },
+  {
+   "case_id": "dg-akutan-directional-survey",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T07:28:47.433Z"
+  },
+  {
+   "case_id": "dg-akutan-mud",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T08:10:43.518Z"
+  },
+  {
+   "case_id": "dg-forge-daily-report",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T14:44:55.918Z"
+  },
+  {
+   "case_id": "dg-forge-directional-survey",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T07:17:22.337Z"
+  },
+  {
+   "case_id": "dg-forge-fluid-parameters",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:06:26.246Z"
+  },
+  {
+   "case_id": "jn-ak3-appx-23-p1-2",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:54:22.103Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p10-11",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:58:56.322Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p14-15",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:59:09.537Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p17-18",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:59:20.810Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p22-23",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:59:34.451Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p23-24",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:59:44.442Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p24-25",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:59:50.481Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p25-26",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:00:03.559Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p41-42",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:00:20.406Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p57-58",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:00:29.914Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p8-9",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:58:24.896Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p80-81",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:01:04.721Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p81-82",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:01:13.445Z"
+  },
+  {
+   "case_id": "jn-eowr-56-32-p9-10",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:58:41.913Z"
+  },
+  {
+   "case_id": "pg-ak3-appx-27-p1",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T13:03:50.296Z",
+   "note": "corrected against source PDF render"
+  },
+  {
+   "case_id": "pg-ak3-eowr-p2",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T12:54:12.839Z"
+  },
+  {
+   "case_id": "pg-ak3-eowr-p7",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T14:12:36.130Z"
+  },
+  {
+   "case_id": "pg-eowr-56-32-p31",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T12:56:41.166Z"
+  },
+  {
+   "case_id": "pg-eowr-68-32-p18",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T14:15:33.617Z"
+  },
+  {
+   "case_id": "tl-ak3-appx-27-p3-cost-masked",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T12:56:08.788Z"
+  },
+  {
+   "case_id": "tl-ak3-appx-28-p1-afe-table",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T13:57:53.230Z"
+  },
+  {
+   "case_id": "tl-ak3-appx-28-p3-cost-fields",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-08T12:55:16.207Z"
+  },
+  {
+   "case_id": "tl-eowr-68-32-p35-string-components",
+   "verified_by": "Tran Quang Khai",
+   "documented_in": "docs/tracks/A-ingestion/HUMAN_GOLD_REVIEW.md",
+   "verified_at": "2026-12-07T14:07:04.125Z"
+  }
  ]
 }

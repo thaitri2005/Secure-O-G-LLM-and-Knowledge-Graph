@@ -90,7 +90,17 @@
     "#/texts/54",
     "#/texts/57",
     "#/texts/61",
-    "#/texts/66"
+    "#/texts/66",
+    "#/texts/human_81",
+    "#/texts/human_82",
+    "#/texts/human_83",
+    "#/texts/human_84",
+    "#/texts/human_85",
+    "#/texts/human_86",
+    "#/texts/human_87",
+    "#/texts/human_88",
+    "#/texts/human_89",
+    "#/texts/human_90"
   ],
   "items": [
     {
@@ -648,7 +658,7 @@
     {
       "id": "#/texts/44",
       "type": "section_header",
-      "text": "Bulk Inventory Water / Fluids Inventory Water / Fluids Hauled Safety Information",
+      "text": "Safety Information",
       "section": "Bulk Inventory Water / Fluids Inventory Water / Fluids Hauled Safety Information",
       "bbox": [
         260.6602,
@@ -1159,6 +1169,126 @@
         409.8672,
         567.5348,
         414.7997966850829
+      ]
+    },
+    {
+      "id": "#/texts/human_81",
+      "type": "text",
+      "text": "Geothermal Resource Group",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_82",
+      "type": "text",
+      "text": "0",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_83",
+      "type": "text",
+      "text": "Drilling Days (act.):",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_84",
+      "type": "text",
+      "text": "0",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_85",
+      "type": "text",
+      "text": "Well Bore:",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_86",
+      "type": "text",
+      "text": "0",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_87",
+      "type": "text",
+      "text": "Drilling Days (plan):",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_88",
+      "type": "text",
+      "text": "5.500 at 220",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_89",
+      "type": "text",
+      "text": "BOP Test",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "#/texts/human_90",
+      "type": "text",
+      "text": "Crownamatic Check",
+      "section": null,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
       ]
     }
   ],

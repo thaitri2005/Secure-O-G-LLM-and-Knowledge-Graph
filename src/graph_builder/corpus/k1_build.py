@@ -639,11 +639,12 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
         )
         scan_findings.extend(raster_findings)
     activity_findings = []
-    if join_options.get("continuity", {}).get("split_activity_rows"):
+    if join_options.get("continuity", {}).get("split_activity_rows") or k1_config.get("upright_activity_recovery"):
         from .activity_detail import repair_document as repair_activity
         chunks, corpus_tables, activity_findings = repair_activity(
             pdf, record["pages"], chunks, corpus_tables, doc["doc_id"], corpus.config["chunking"]["max_chars"],
             contexts, stacked_pages=(boundary_report or {}).get("pages", ()),
+            upright_recovery=k1_config.get("upright_activity_recovery", False),
         )
     if join_options.get("continuity", {}).get("merge_split_rows"):
         from .split_rows import repair_document as repair_split_rows
@@ -671,6 +672,14 @@ def _build_document_uncached(corpus: Corpus, doc: dict, fingerprint: str, k1_con
             allow_borderless=k1_config.get("recover_borderless_grids", False),
             stacked_pages=(boundary_report or {}).get("pages", ()),
         )
+    if k1_config.get("financial_summary_recovery"):
+        from .financial_grids import repair_document as recover_financial
+
+        chunks, corpus_tables, finance_findings = recover_financial(
+            pdf, record["pages"], chunks, corpus_tables, doc["doc_id"], corpus.config["chunking"]["max_chars"],
+            stacked_pages=(boundary_report or {}).get("pages", ()),
+        )
+        source_grid_findings.extend(finance_findings)
     tables = []
     if corpus_tables:
         document = converted_document() if any("grid" not in table for table in corpus_tables) else None

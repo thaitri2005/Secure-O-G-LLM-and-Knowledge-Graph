@@ -114,11 +114,13 @@ def load_config(path: Path | None) -> dict:
 
 def verifier_documented(documented_in: str, verified_by: str, repo: Path = REPO) -> bool:
     """Addendum R3-6 point 3: ``documented_in`` is a file inside the repository whose text contains the verifier name
-    exactly as written in ``verified_by``."""
+    as a distinct word-bounded string."""
     path = (repo / documented_in).resolve()
     try:
         path.relative_to(repo.resolve())
-        return bool(verified_by.strip()) and verified_by in path.read_text(encoding="utf-8", errors="replace")
+        clean = verified_by.strip()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        return bool(clean) and re.search(rf"(?<!\w){re.escape(clean)}(?!\w)", text) is not None
     except (ValueError, OSError):
         return False
 
@@ -235,6 +237,7 @@ class Release:
         sums = self.path / "SHA256SUMS"
         self.sha256sums_sha256 = sha256_file(sums) if sums.is_file() else None
         self.identity = self.manifest.get("identity") or self.sha256sums_sha256 or "unknown"
+        self.report_key = self.identity[:12]
         self.files = read_jsonl(self.path / "files.jsonl")
         self.pages = read_jsonl(self.path / "pages.jsonl")
         self.chunks = read_jsonl(self.path / "chunks.jsonl")
@@ -467,7 +470,7 @@ def evaluate_case(case: dict, ctx: Context) -> dict:
     release = ctx.releases[release_index]
     if result["group"] in ("demo_release", "local_not_in_demo"):
         result["group"] = "demo_release" if release_index == 0 else "local_not_in_demo"
-    result["release"] = release.identity[:12]
+    result["release"] = release.report_key
     file_id = release.by_sha[source["sha256"]]["file_id"]
     pages = case["page_numbers"]
     scorer = {"table_grid": score_table_grid, "table_join": score_join, "form_kv": score_form,
@@ -868,6 +871,7 @@ def gate_metrics(report: dict) -> dict:
     metrics["completeness.page_count_gap"] = comp.get("page_count_gap")
     metrics["completeness.held_back"] = comp.get("held_back")
     metrics["completeness.silent_empty_pages"] = comp.get("silent_empty_pages")
+    metrics["completeness.gold_record_drops.silent_cases"] = (comp.get("gold_record_drops") or {}).get("silent_cases")
     prov = report["provenance"].get(first, {}) if first else {}
     for name in ("chunk_page_valid", "bbox_in_bounds"):
         metrics[f"provenance.{name}"] = (prov.get(name) or {}).get("value")
@@ -948,6 +952,12 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
     releases = [Release(path, given) for path, given in release_paths]
     if not releases:
         raise InputError("at least one --release is required")
+    # Releases exported with the same profile can share a manifest identity.
+    seen_keys = set()
+    for index, release in enumerate(releases, 1):
+        if release.report_key in seen_keys:
+            release.report_key = f"{release.report_key}-{index}"
+        seen_keys.add(release.report_key)
     judge_files = load_judges(list(judges), gold, {c["case_id"] for c in cases})
     ledger, ledger_status, ledger_pages, ledger_tables = None, "not given", None, None
     ledger_page_signals: dict = {}
@@ -962,6 +972,8 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
     refs = References({c["case_id"]: c for c in cases})
     ctx = Context(gold, releases, cfg, refs, ledger)
     results = [evaluate_case(case, ctx) for case in sorted(cases, key=lambda c: c["case_id"])]
+    if caveats:
+        mark_source_grid_reviews(results, cases, gold, releases[0], caveats["rows"])
 
     # Judges: the QA sidecar (when its ledger link matches) and offline judge files.
     judge_rows, judge_labels = [], {}
@@ -974,7 +986,7 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
                 continue
             case = by_id[r["case_id"]]
             file_id = releases[0].by_sha.get(gold["sources"][case["source_key"]]["sha256"], {}).get("file_id")
-            if r["release"] != releases[0].identity[:12] or file_id is None:
+            if r["release"] != releases[0].report_key or file_id is None:
                 labels[r["case_id"]] = None
                 continue
             if r["kind"] in ("table_grid", "keyed_cells", "table_join"):
@@ -1006,7 +1018,8 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
 
     completeness, provenance, fallback, uncertainty, validators = {}, {}, {}, {}, {}
     for index, release in enumerate(releases):
-        key = release.identity[:12]
+        key = release.report_key
+        release_caveats = caveats if index == 0 else None
         validators[key] = release.validator()
         base = em.completeness(release.files, release.pages, release.chunks, {})
         explanations, basis = _empty_page_explanations(release, base["empty_page_list"],
@@ -1018,12 +1031,12 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
                  and r["metrics"]["record_drop"]["numerator"] > 0]
         comp["gold_record_drops"] = {"cases": len(drops), "rows": sum(r["metrics"]["record_drop"]["numerator"] for r in drops),
                                      "silent_cases": sum(1 for r in drops if not r["flagged_review"]),
-                                     "caveat_part": "NOT EVALUATED (needs verified provenance caveats)" if caveats is None
-                                     else "caveats loaded; per-record caveat match not applied in v1"}
+                                     "caveat_part": "NOT EVALUATED (needs verified provenance caveats)" if release_caveats is None
+                                     else "verified source-grid caveats matched by document, page and region"}
         completeness[key] = comp
         provenance[key] = provenance_checks(release)
         fallback[key] = forms_fallback(release)
-        uncertainty[key] = uncertainty_routing(release, cfg, caveats if index == 0 else None,
+        uncertainty[key] = uncertainty_routing(release, cfg, release_caveats,
                                                caveat_status if index == 0 else "sidecars apply to the first release only")
 
     coverage: dict[str, Any] = {"total": len(results), "evaluated": sum(r["status"] == "EVALUATED" for r in results),
@@ -1055,8 +1068,8 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
         "gold": {"name": gold["name"], "sha256": gold["_sha256"], "path": str(gold_path)},
         "owner_decisions": gold.get("owner_decisions", []),
         "releases": [{"identity": r.identity, "sha256sums_sha256": r.sha256sums_sha256, "path": r.given,
-                      "k1_validate": validators[r.identity[:12]],
-                      "package_status": "PACKAGE_INVALID" if validators[r.identity[:12]]["status"] != "pass" else "valid"}
+                      "report_key": r.report_key, "k1_validate": validators[r.report_key],
+                      "package_status": "PACKAGE_INVALID" if validators[r.report_key]["status"] != "pass" else "valid"}
                      for r in releases],
         "environment": environment(), "command": command, "config": {"path": str(cfg_path or DEFAULT_CONFIG.relative_to(REPO)),
                                                                      "sha256": sha256_lf(Path(cfg_path or DEFAULT_CONFIG))},
@@ -1083,6 +1096,28 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
         report["gates"], failed = evaluate_gates(gates, report["gate_metrics"])
     report = jsonable(report)
     return report, render_markdown(report), failed
+
+
+def mark_source_grid_reviews(results: list[dict], cases: list[dict], gold: dict, release: Release,
+                             rows: list[dict]) -> None:
+    gaps = defaultdict(list)
+    for row in rows:
+        for item in row["caveats"]:
+            if item["tag"] == "unclaimed_source_grid":
+                evidence = item["evidence"]
+                gaps[row["file_id"], evidence["page"]].append(evidence["bbox"])
+    by_id = {case["case_id"]: case for case in cases}
+    for result in results:
+        if (result["status"] != "EVALUATED" or result["release"] != release.report_key
+                or result["kind"] not in ("table_grid", "keyed_cells", "table_join")):
+            continue
+        case = by_id[result["case_id"]]
+        fid = release.by_sha[gold["sources"][case["source_key"]]["sha256"]]["file_id"]
+        first, *rest = case["page_numbers"]
+        box = case.get("bbox")
+        if (any(box is None or overlap_over_smaller(box, gap) > 0.5 for gap in gaps[fid, first])
+                or any(gaps[fid, page] for page in rest)):
+            result["flagged_review"] = True
 
 
 def load_caveats(directory: Path | None, release: Release) -> tuple[dict | None, str]:

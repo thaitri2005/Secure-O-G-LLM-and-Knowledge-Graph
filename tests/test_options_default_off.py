@@ -13,7 +13,8 @@ CORPUS_OPTIONS = (("chunking", "table_markdown"), ("filters", "running_line_posi
                   ("filters", "running_line_min_pages"), ("filters", "toc_leader_min_dots"), ("analysis", "page_orientation"),
                   ("chunking", "label_value"), ("chunking", "quarantine"), ("chunking", "preserve_list_markers"))
 # section_context and form_blocks are on in the shared default (no existing ids shift); the others stay opt-in
-K1_OPTIONS = ("report_boundaries", "form_recognition", "document_context", "template_profiles", "content_document_type")
+K1_OPTIONS = ("report_boundaries", "form_recognition", "document_context", "template_profiles", "content_document_type",
+              "financial_summary_recovery", "upright_activity_recovery")
 
 
 def read(name: str) -> dict:
@@ -55,6 +56,14 @@ class OptionsAreOffByDefaultTests(unittest.TestCase):
             self.assertIs(raw[key], True, key)
         self.assertIn("table_join", raw)
         self.assertEqual(read("candidates/k1_standard_24nov.json")["evidence_routing"], True)
+
+    def test_demo_v3_explicitly_enables_both_recovery_options(self) -> None:
+        name = "candidates/k1_demo_v3.json"
+        raw, loaded = read(name), load_k1_config(ROOT / "configs/corpus" / name)
+        for key in ("financial_summary_recovery", "upright_activity_recovery"):
+            with self.subTest(key=key):
+                self.assertIs(raw[key], True)
+                self.assertIs(loaded[key], True)
 
     def test_option_settings_live_in_their_own_files(self) -> None:
         for name in ("section_context.json", "form_blocks.json", "table_join.json"):

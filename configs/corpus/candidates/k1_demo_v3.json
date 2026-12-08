@@ -1,0 +1,296 @@
+{
+  "document_types": {
+    "default": "other",
+    "rules": [
+      {
+        "document_type": "eowr",
+        "pattern": "_eowr$"
+      },
+      {
+        "document_type": "daily_report",
+        "pattern": "dailyreport"
+      },
+      {
+        "document_type": "casing_report",
+        "pattern": "casinginforpt"
+      },
+      {
+        "document_type": "survey_report",
+        "pattern": "directional|survey"
+      },
+      {
+        "document_type": "drilling_plan",
+        "pattern": "drillingplan"
+      },
+      {
+        "document_type": "permit",
+        "pattern": "permit"
+      }
+    ]
+  },
+  "evidence_routing": false,
+  "financial_summary_recovery": true,
+  "form_blocks": {
+    "free_text_titles": [
+      "Operations Summary",
+      "Management Summary",
+      "Comments"
+    ],
+    "geometry": {
+      "continuation_indent_tolerance_em": 1.0,
+      "continuation_max_gap_lines": 1.8,
+      "label_start_gap_em": 1.0,
+      "value_phrase_gap_em": 2.5
+    },
+    "labels": {
+      "Air Temperature:": {
+        "multiline": false
+      },
+      "Bar. Pressure:": {
+        "multiline": false
+      },
+      "Comments:": {
+        "multiline": true
+      },
+      "Days Since LTI:": {
+        "multiline": false
+      },
+      "Equipment Problems:": {
+        "multiline": false
+      },
+      "First Aid Treatments:": {
+        "multiline": false
+      },
+      "Location Condition:": {
+        "multiline": false
+      },
+      "Lost Time Incidents:": {
+        "multiline": false
+      },
+      "Medical Treatments:": {
+        "multiline": false
+      },
+      "Sky Condition:": {
+        "multiline": false
+      },
+      "Transport:": {
+        "multiline": false
+      },
+      "Visibility:": {
+        "multiline": false
+      },
+      "Wind Gusts:": {
+        "multiline": false
+      },
+      "Wind Speed/Dir:": {
+        "multiline": false
+      }
+    },
+    "min_block_labels": 4,
+    "title": {
+      "centre_tolerance_page_width": 0.03,
+      "max_width_page_width": 0.35
+    }
+  },
+  "forms": {
+    "daily_header": false,
+    "generic": false,
+    "minimum_label_share": 0.4,
+    "missing_report_fields": false,
+    "template": "configs/corpus/rimbase_form_template.json"
+  },
+  "numeric_cell_focus": false,
+  "recover_borderless_grids": true,
+  "recover_complex_grids": true,
+  "recover_scan_grids": false,
+  "recover_source_grids": true,
+  "repair_native_column_alignment": false,
+  "repair_numeric_cells": false,
+  "repair_scan_table_ink": false,
+  "report_context": {
+    "date_patterns": [
+      "Report For\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2})",
+      "Graphical Summary\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2})"
+    ],
+    "document_types": [
+      "daily_report"
+    ],
+    "well_patterns": [
+      "Well (?:ID|Name):\\s*([A-Z0-9][A-Za-z0-9-]*\\d[A-Za-z0-9-]*)"
+    ]
+  },
+  "section_context": {
+    "furniture": {
+      "footer_band_page_height": 0.08,
+      "header_band_page_height": 0.12,
+      "min_page_share": 0.3,
+      "min_pages": 3
+    },
+    "numbered_hierarchy": [
+      {
+        "pattern": "^(\\d+(?:\\.\\d+)*)\\.?\\s",
+        "scheme": "decimal"
+      },
+      {
+        "pattern": "^([IVXL]+(?:\\.\\d+)*)\\.?\\s",
+        "scheme": "roman"
+      }
+    ],
+    "value_patterns": [
+      {
+        "kind": "report_date",
+        "pattern": "^(?:[A-Za-z]+:? ){0,2}(?:\\d{1,2}[-/ ][A-Za-z]{3,9}[-/ ]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})$"
+      },
+      {
+        "kind": "page_stamp",
+        "pattern": "^(?i:(?:final\\s+|draft\\s+)?(?:page|pg\\.?|p\\.)\\s*\\d+(?:\\s*(?:of|/)\\s*\\d+)?)$"
+      },
+      {
+        "kind": "email",
+        "pattern": "^\\S+@\\S+\\.\\S+$"
+      }
+    ]
+  },
+  "table_join": {
+    "boundary": {
+      "bottom_gap_max_frac": 0.12,
+      "top_gap_max_frac": 0.12,
+      "word_slack_pt": 2.0
+    },
+    "continuity": {
+      "header_min_words": 2,
+      "header_x_tolerance_rel": 0.03,
+      "merge_split_rows": true,
+      "require_source_proof": true,
+      "series_min_rows": 5
+    },
+    "page": {
+      "footer_band_frac": 0.08,
+      "frame_slack_pt": 2.0,
+      "header_band_frac": 0.08,
+      "page_size_tolerance_pt": 1.0
+    },
+    "rotations": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "running_text": {
+      "bottom_zone_frac": 0.15,
+      "cell_pt": 4.0,
+      "max_pages": 120,
+      "min_pages_frac": 0.5,
+      "top_zone_frac": 0.3
+    },
+    "sources": [
+      "docling",
+      "textlayer"
+    ],
+    "structure": {
+      "min_region_words": 3,
+      "x_tolerance_rel": 0.03
+    }
+  },
+  "table_rules": {
+    "casing": {
+      "document_types": [
+        "daily_report",
+        "casing_report",
+        "eowr"
+      ]
+    },
+    "operations_summary": {
+      "document_types": [
+        "daily_report"
+      ],
+      "recognition": {
+        "annotation_max_tokens": 12,
+        "annotation_min_gap_em_title": 3.0,
+        "phrase_gap_em_title": 0.8,
+        "title_header_gap_em_header": 1.0
+      },
+      "schema": {
+        "annotation_kinds": [
+          {
+            "kind": "records_not_printed",
+            "pattern": "^(\\d+) records? not printed$",
+            "sample": "2 records not printed"
+          }
+        ],
+        "columns": [
+          {
+            "kind": "time",
+            "label": "From"
+          },
+          {
+            "kind": "time",
+            "label": "To"
+          },
+          {
+            "kind": "hours",
+            "label": "Elapsed"
+          },
+          {
+            "kind": "depth",
+            "label": "End MD(ft)"
+          },
+          {
+            "kind": "code",
+            "label": "Code"
+          },
+          {
+            "kind": "text",
+            "label": "Operations Description"
+          },
+          {
+            "kind": "mark",
+            "label": "Non-Prod"
+          }
+        ],
+        "mark": {
+          "glyph": "X",
+          "lookalikes": "×✓✔✗✘√•*■●☐☑☒"
+        },
+        "patterns": {
+          "code": "^(?:[A-Za-z][A-Za-z0-9/&_-]*|[0-9]+(?:-[0-9]+)+)$",
+          "depth": "^-?\\d[\\d,]*(?:\\.\\d+)?$",
+          "hours": "^\\d{1,2}\\.\\d{2}$",
+          "time": "^(\\d{1,2}):([0-5]\\d)$"
+        },
+        "title_words": [
+          "Operations",
+          "Summary"
+        ]
+      },
+      "tolerances": {
+        "band_margin_em_header": 1.119821,
+        "code_zone_extension": 0.5,
+        "continuation_indent_em_header": 0.447928,
+        "docling_overlap": 0.5,
+        "elapsed_tolerance_minutes": 1.0,
+        "line_gap_em_header": 0.55991,
+        "section_title": {
+          "centre_tolerance_page_width": 0.019608,
+          "max_words": 4,
+          "word_pattern": "^[A-Z][A-Za-z/&-]*$"
+        }
+      }
+    },
+    "ruled_panels": {
+      "document_types": [
+        "daily_report",
+        "survey_report"
+      ],
+      "panels": [
+        "survey",
+        "bit",
+        "bha",
+        "inventory",
+        "formation_depths",
+        "pump"
+      ]
+    }
+  },
+  "upright_activity_recovery": true
+}

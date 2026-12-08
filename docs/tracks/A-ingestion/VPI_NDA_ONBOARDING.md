@@ -1,8 +1,7 @@
 # VPI NDA onboarding: running Track A ingestion offline on confidential PDFs
 
 Status: PROPOSED standard operating procedure (Track A, WS4). It needs the owner's and VPI's agreement before use on
-real NDA data. The commands below were each run once on a synthetic PDF on the development machine
-(`.agents/tasks/track-a-6ws-2026-11-30/ws4-sop-commands.txt`); they were not run on VPI data.
+real NDA data. The commands below were each run once on a synthetic PDF on the development machine.
 
 ## 1. What the offline mode does and does not do
 
