@@ -4,27 +4,27 @@ One report per stint of one to two weeks: what was asked, what was done and by w
 
 | Stint | Report | State | Language |
 |---|---|---|---|
-| 25 November to 9 December 2026 | [STINT_REPORT_2026-12-09.md](STINT_REPORT_2026-12-09.md) · [PDF](STINT_REPORT_2026-12-09.pdf): response to the 25 November advisor meeting — evaluation rigor, acceptance gates, calibrated judge, RBAC security by design, `demo-v3` live on Tailscale stores | **Draft** | English |
+| 25 November to 9 December 2026 | [STINT_REPORT_2026-12-09.tex](STINT_REPORT_2026-12-09.tex) · [PDF](STINT_REPORT_2026-12-09.pdf): response to the 25 November advisor meeting — evaluation rigor, acceptance gates, calibrated judge, RBAC security by design, `demo-v3` live on Tailscale stores | **Draft** | English (LaTeX) |
 | 10 to 27 November 2026 | [STINT_REPORT_2026-11-27.md](STINT_REPORT_2026-11-27.md) · [PDF](STINT_REPORT_2026-11-27.pdf): the second build designed, built and run with the real model; the coordinator and the answers about causes measured; the path for an expert's input | Sent | English |
 | 30 October to 5 November 2026 | [STINT_UPDATE_2026-11-05.md](STINT_UPDATE_2026-11-05.md): Track B's status for the supervisor, E23 to E29 | Sent | Vietnamese |
 
-## Updating a report and its PDF
+## Building a report and its PDF (current standard: LaTeX)
 
-The Markdown file is the source. The PDF and the diagrams are made from it:
+All new stint reports are authored in LaTeX from [`../templates/report_template.tex`](../templates/report_template.tex) ([usage](../templates/README.md)), using native TikZ/PGFPlots vector figures instead of external SVGs:
 
 ```powershell
-python scripts/stint_figures.py                                                   # redraws figures/*.svg
-python scripts/render_stint_report.py docs/reports/stints/STINT_REPORT_2026-11-27.md   # writes the PDF beside it
+cd docs/reports/stints
+pdflatex -interaction=nonstopmode -halt-on-error STINT_REPORT_2026-12-09.tex
+pdflatex -interaction=nonstopmode -halt-on-error STINT_REPORT_2026-12-09.tex
 ```
 
-- **Diagrams** (`figures/architecture.svg`, `deployment.svg`, `question-flow.svg`, `knowledge-graph.svg`, `expert-path.svg`) are drawn by `scripts/stint_figures.py`. Change the text there and run it; do not edit the SVG files by hand.
-- **Screenshots** (`figures/app-*.png`) are of the application in examples mode (`npm run dev:examples` in `frontend/`), at 1360 pixels wide and twice the pixel density. Two are not: `app-ai-answer.png` and `app-page.png` were taken on the stores with the real model answering.
-- The PDF is printed by a browser already on the machine: Microsoft Edge or Chrome on Windows; on Linux a Chromium at `/usr/bin/chromium` or `/opt/pw-browsers/chromium`, or `REPORT_BROWSER` set to one.
-- Commit the Markdown, the figures and the PDF together, so the PDF never disagrees with its source.
+- Keep the template preamble (`geometry`, `fancyhdr`, `titlesec`, `lmodern`, `T5` Vietnamese support, `tikz`/`pgfplots` styles, `xurl` `\code{...}` wrapping) unchanged so all team reports look identical.
+- Commit the `.tex` source and compiled `.pdf` together, and do not commit `.aux`, `.log`, or `.out` build artifacts.
+- **Legacy reports (through 27 November 2026):** older `.md` stint reports used `scripts/stint_figures.py` + `scripts/render_stint_report.py` (Chromium/Edge headless print) and are kept as historical records only.
 
 ## Writing the next one
 
-- Name the file `STINT_REPORT_<date of the stint's last day>.md` and add a row above. Start it as a draft and say so on its first line.
+- Copy `docs/reports/templates/report_template.tex` to `STINT_REPORT_<date of the stint's last day>.tex` and add a row above. Start it as a draft and say so in the header metadata.
 - Write in the third person: "the team", "anh Tuấn asked". No "you", "I" or "we".
 - Keep it short: about 3,500 words; a table or a figure before a paragraph.
 - Say what each person built, in words a reader outside the team understands. Link to the logs and experiment records for the detail.

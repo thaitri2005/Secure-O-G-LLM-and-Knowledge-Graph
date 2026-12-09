@@ -2,13 +2,14 @@
 
 ## Templates
 
-- **Standard LaTeX template:** [`templates/report_template.tex`](templates/report_template.tex) ([usage](templates/README.md)) — unified A4 layout, Vietnamese (`T5`) + `lmodern` typography, headers/footers, and `longtable` styling for all team reports.
+- **Standard LaTeX template (required for all new reports):** [`templates/report_template.tex`](templates/report_template.tex) ([usage](templates/README.md)) — unified A4 layout, Vietnamese (`T5`) + `lmodern` typography, headers/footers, `longtable` styling, and native TikZ/PGFPlots vector figures. Replaces the legacy Markdown/Playwright PDF workflow for all new reports.
 
 ## Stint reports
 
 One per stint, for the supervisor, in their own folder: [stints/](stints/README.md).
 
-- **Current: [10 to 27 November 2026](stints/STINT_REPORT_2026-11-27.md)** ([PDF](stints/STINT_REPORT_2026-11-27.pdf)). A draft until the stint ends. What was asked on 9 November and where each item stands, the system and the knowledge graph in diagrams, how a question is answered, the path for an expert's input, what each person built, what was measured, weak points, what the team needs and what comes next.
+- **Current: [25 November to 9 December 2026](stints/STINT_REPORT_2026-12-09.tex)** ([PDF](stints/STINT_REPORT_2026-12-09.pdf)). Built from the standard LaTeX template with native TikZ/PGFPlots figures. Response to the 25 November advisor meeting: evaluation rigor, acceptance gates, calibrated judge, RBAC security by design, `demo-v3` live on Tailscale stores, and what the team needs next.
+- [10 to 27 November 2026](stints/STINT_REPORT_2026-11-27.md) ([PDF](stints/STINT_REPORT_2026-11-27.pdf)): legacy Markdown/PDF format. The second build designed, built and run with the real model; coordinator and cause answers measured; expert-input path.
 - [5 November 2026](stints/STINT_UPDATE_2026-11-05.md): Track B's status, in Vietnamese.
 
 ## Project report, 9 November 2026
@@ -21,7 +22,7 @@ One per stint, for the supervisor, in their own folder: [stints/](stints/README.
 
 ## Slides
 
-**Current: [`slides/STATUS_2026-12-09.pptx`](slides/STATUS_2026-12-09.pptx)**: seven slides for a five-minute status talk to the advisors, with speaker notes. It starts from the engineers' problem, then shows the application, the architecture as the code runs it on 9 December (reader, stores, coordinator with four lanes, FastAPI and web app), results, what was asked on 25 November and where each item stands, and what the team needs. Every number comes from the [9 December stint report](stints/STINT_REPORT_2026-12-09.md); change both together. Shapes are native and editable. Rebuild with `python scripts/build_status_deck.py` (images in `slides/assets/`).
+**Current: [`slides/STATUS_2026-12-09.pptx`](slides/STATUS_2026-12-09.pptx)**: seven slides for a five-minute status talk to the advisors, with speaker notes. It starts from the engineers' problem, then shows the application, the architecture as the code runs it on 9 December (reader, stores, coordinator with four lanes, FastAPI and web app), results, what was asked on 25 November and where each item stands, and what the team needs. Every number comes from the [9 December stint report](stints/STINT_REPORT_2026-12-09.tex); change both together. Shapes are native and editable. Rebuild with `python scripts/build_status_deck.py` (images in `slides/assets/`).
 
 [`slides/ARCHITECTURE_TODAY_2026-11-12.pdf`](slides/ARCHITECTURE_TODAY_2026-11-12.pdf): six slides, "GraphRAG Architecture Today", made in Canva after the [9 November meeting](../requirements/supervisor-meeting-2026-11-09.md) asked for two or three slides of architecture instead of long text, for the professor's review. They show the system as it was then: three parts joined by files. The diagrams of the current stint report replace them.
 

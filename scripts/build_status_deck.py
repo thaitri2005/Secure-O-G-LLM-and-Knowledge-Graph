@@ -4,7 +4,7 @@ Usage:
     python scripts/build_status_deck.py
 
 Writes docs/reports/slides/STATUS_2026-12-09.pptx. Every number on the slides
-comes from docs/reports/stints/STINT_REPORT_2026-12-09.md; change both together.
+comes from docs/reports/stints/STINT_REPORT_2026-12-09.tex; change both together.
 Shapes are native PowerPoint shapes, so the deck stays editable.
 """
 

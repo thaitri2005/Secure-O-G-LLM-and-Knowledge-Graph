@@ -1,0 +1,443 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage{microtype,ragged2e,enumitem}
+\usepackage{graphicx,tabularx,booktabs}
+\usepackage[top=20mm,left=15mm,right=15mm,bottom=24mm]{geometry}
+\usepackage{longtable,array,xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xurl}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+
+% ====================== THONG TIN BAO CAO ======================
+\newcommand{\ProjectName}{Secure-O-G-LLM-and-Knowledge-Graph}
+\newcommand{\ReportTitle}{STINT REPORT: 25 NOVEMBER TO 9 DECEMBER 2026}
+\newcommand{\ReportSubtitle}{Response to the 25 November Advisor Meeting: Evaluation Rigor, Security by Design, and Live \texttt{demo-v3} Shared Stores}
+\newcommand{\ReportPeriod}{Stint period: 25 Nov -- 9 Dec 2026}
+\newcommand{\ReportDate}{Date: 9 December 2026}
+\newcommand{\ReportDescription}{Status: Draft \quad|\quad For: Dr.\ Lê Duy Dũng and MSc.\ Nguyễn Anh Tuấn \quad|\quad From: Thái Hữu Trí, Nguyễn Lê Hùng, Trần Quang Khải}
+\newcommand{\FooterLabel}{Stint Report (25 Nov -- 9 Dec 2026)}
+
+\hypersetup{hidelinks,pdftitle={Stint Report: 25 November to 9 December 2026},pdfauthor={Thai Huu Tri, Nguyen Le Hung, Tran Quang Khai}}
+
+% ====================== DINH DANG GOC =========================
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{10pt}
+\fancyhead[L]{\footnotesize\textbf{\ProjectName}}
+\fancyhead[R]{\footnotesize \ReportDate}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize \FooterLabel}
+\fancyfoot[R]{\footnotesize \thepage\ / \pageref{LastPage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=16pt,topsep=3pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=18pt,topsep=3pt,itemsep=2pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\newcommand{\captionline}[1]{{\footnotesize\color{black!65}#1\par}}
+\setlength{\emergencystretch}{2em}
+\sloppy
+
+% --- Chuan mau & style TikZ/PGFPlots cho so do & bieu do ---
+\definecolor{repNavy}{HTML}{1B365D}
+\definecolor{repTeal}{HTML}{0F6E78}
+\definecolor{repGreen}{HTML}{1B6B46}
+\definecolor{repAmber}{HTML}{9A5B13}
+\definecolor{repSlate}{HTML}{4A5568}
+\definecolor{repBg}{HTML}{F7F9FC}
+\definecolor{repBorder}{HTML}{CBD5E1}
+\tikzset{
+  repbox/.style={draw=repBorder,rounded corners=2.5pt,fill=white,align=center,
+    font=\footnotesize,inner sep=5pt,line width=0.6pt},
+  repgrp/.style={draw=repSlate!45,rounded corners=3.5pt,fill=repBg,inner sep=7pt,line width=0.6pt},
+  reparrow/.style={-{Stealth[length=4.5pt,width=3.5pt]},line width=0.7pt,draw=repSlate},
+  repdash/.style={-{Stealth[length=4.5pt,width=3.5pt]},line width=0.7pt,dashed,draw=repSlate}
+}
+
+% ====================== BAT DAU TAI LIEU =======================
+\begin{document}
+
+{\Large\bfseries \ReportTitle}\par
+\vspace{2pt}
+{\large \ReportSubtitle}\par
+\vspace{4pt}
+{\small \ReportPeriod \quad|\quad \ReportDate}\par
+{\small \ReportDescription}\par
+\vspace{5pt}
+\noindent\rule{\linewidth}{0.5pt}
+
+% ---------------------------------------------------------------
+\section{In Short}
+
+\begin{itemize}
+  \item On 25 November, Dr.\ Lê Duy Dũng asked the team to slow down on new features and make \textbf{evaluation}, \textbf{access by role (security by design)}, \textbf{written acceptance criteria}, \textbf{tool selection rationale}, and a \textbf{plug-and-play comparison platform} first-class parts of the system (decisions \code{D-70} to \code{D-73}).
+  \item \textbf{Shared stores are now live over a private Tailscale network}, running Track A's upgraded \code{demo-v3} package (1,470 passages with search vectors, 161 daily activities, 206 checked facts, 302 pages across 5 wells). Teammates' Windows machines connect directly to Hùng's Mac and verify 100\% chunk parity (\code{1,470/1,470}), 58/58 event query replays, and FastAPI read routes.
+  \item \textbf{Track A delivered blind human-verified evaluation evidence}: 42 cases checked blind against rendered source PDFs, a progressive ablation (\code{C0}$\to$\code{C4} plus \code{demo-v3}: \textbf{401/401} exact numeric cells and \textbf{0/101} multipage activity rows dropped), a clean-room \code{pypdfium2} zero-AGPL audit, cross-reader judge calibration (Cohen's $\kappa$ and Rogan--Gladen adjustment), a 100,000-PDF scale reliability model, an offline NDA onboarding guard, and a record-level access-control sidecar RFC.
+  \item \textbf{Track B delivered machine-checked gates, statistical rigor, calibrated judging, and pre-ranking RBAC}: \textbf{10/10} Track B acceptance gates met (\texttt{graphrag.bench gate}), \code{B0}$\to$\code{B5} progressive ablation with 95\% Wilson intervals and paired McNemar tests, a separation of \textbf{selective accuracy (96.6\%, 86/89)} from \textbf{silent wrong-value risk (2.52\%, 3/119)} on \code{E33} (plus 20/20 on the separate \code{E34} reasoning probe), a structured LLM-as-a-Judge harness with anti-circularity checks, plug-and-play research variants, a consolidated selection rationale, and fail-closed role filtering across the engine and FastAPI routes (\textbf{0 leaked records}).
+  \item \textbf{What is still open:} persisting Track A's access labels into PostgreSQL and Neo4j (Track C \code{R1}), Track C's acceptance gates (\code{R6}), one cross-track CI integration test (\code{R7}), a 24/7 server for external experts, VPI domain expert names and role rules, and a GPU to run the expert question set and live judge calibration.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Response to the 25 November Meeting}
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{36mm}>{\RaggedRight\arraybackslash}p{14mm}>{\RaggedRight\arraybackslash}p{82mm}>{\RaggedRight\arraybackslash}p{40mm}@{}}
+\toprule
+\textbf{Asked on 25 Nov} & \textbf{Ref.} & \textbf{Current state (9 December 2026)} & \textbf{Where recorded} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Asked on 25 Nov} & \textbf{Ref.} & \textbf{Current state (9 December 2026)} & \textbf{Where recorded} \\
+\midrule
+\endhead
+Evaluation as a major component (hybrid human gold + calibrated judge) & \code{D-70} & \textbf{Track A done} (42 blind human-verified cases + judge calibration + 100k-PDF model). \textbf{Track B harness \& stats done} (\code{eval_stats.py}, \code{judge.py}); awaits VPI expert grading for live judge calibration. & \code{EVALUATION_AND_TRUST_SPEC.md}; \code{EXTRACTION_AND_EVALUATION_EVIDENCE.md} \\
+\addlinespace[3pt]
+Access by role built in from the start (security by design) & \code{D-71} & \textbf{Track A sidecar RFC built}; \textbf{Track B engine \& FastAPI enforce \code{X-User-Role} before ranking (0 leaks)}; \textbf{Track C store persistence pending (\code{R1})}. & \code{RFC-K1-v1.1-RBAC-and-Provenance.md}; \code{PROJECT_DESIGN.md} \S 10.3 \\
+\addlinespace[3pt]
+Written acceptance criteria \& SE discipline (unit + integration tests) & \code{D-72} & \textbf{Track A \& Track B machine-checked gate files and tests done} (Track B: 10/10 met; 328+ engine, 114 backend tests). \textbf{Track C gates (\code{R6}) \& full A$\to$C$\to$B CI test (\code{R7}) pending}. & Track A \& Track B \code{ACCEPTANCE_CRITERIA.md} \\
+\addlinespace[3pt]
+Tool/model selection rationale \& licensing (``why X not Y?'') & \code{D-72} & \textbf{Track A \& Track B selection records and zero-AGPL audits done}; English-first drilling scope documented. & Track A \& Track B \code{SELECTION_RATIONALE*.md} \\
+\addlinespace[3pt]
+Plug-and-play comparison platform for research & \code{D-73} & \textbf{Built}: \code{graphrag.bench} swaps model profiles and pipeline variants (\code{configs/graphrag/variants/}) with paired McNemar's test and 95\% CIs. & \code{RESEARCH_BENCHMARKING_GUIDE.md} \\
+\addlinespace[3pt]
+Real VPI experts and optional NDA documents & \code{Q2}, \code{Q16} & \textbf{Offline NDA guard \& SOP built} (Track A); \textbf{expert-input path built} (Track B). Waiting on expert names and VPI role rules from anh Tuấn. & \code{VPI_NDA_ONBOARDING.md}; \code{EXPERT_PILOT.md} \\
+\bottomrule
+\end{longtable}
+}
+
+% ---------------------------------------------------------------
+\section{System Architecture and Live Shared Setup}
+
+The system is divided into four parts joined by versioned contracts: Track A's document reader emits \code{K1} packages and access-label sidecars; Track C's stores index them in PostgreSQL (with \code{pgvector}) and Neo4j; Track B's coordinator routes and verifies answers across four lanes; and the FastAPI backend and React web app serve answers, citations, and rendered PDF pages behind role enforcement.
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+  \node[repbox,draw=repTeal,line width=0.9pt,text width=34mm,minimum height=25mm] (tA) {
+    \textbf{\color{repTeal}1. Read Reports}\\
+    \textit{Track A -- Khải}\\[3pt]
+    Docling Fast + rules\\
+    \code{K1} package (\code{demo-v3})\\
+    + \code{security_metadata}\\
+    + SHA-256 manifest
+  };
+  \node[repbox,draw=repNavy,line width=0.9pt,text width=36mm,minimum height=25mm,right=7mm of tA] (tC) {
+    \textbf{\color{repNavy}2. Shared Stores}\\
+    \textit{Track C -- Hùng}\\[3pt]
+    PostgreSQL + \code{pgvector}\\
+    (1,470 passages, logs)\\
+    Neo4j (206 facts,\\
+    161 daily events)
+  };
+  \node[repbox,draw=repAmber,line width=0.9pt,text width=39mm,minimum height=25mm,right=7mm of tC] (tB) {
+    \textbf{\color{repAmber}3. Answering Engine}\\
+    \textit{Track B -- Trí}\\[3pt]
+    Role filter first (0 leaks)\\
+    4-lane coordinator\\
+    Python totals + code\\
+    citation/value checks
+  };
+  \node[repbox,draw=repGreen,line width=0.9pt,text width=34mm,minimum height=25mm,right=7mm of tB] (tApp) {
+    \textbf{\color{repGreen}4. API \& Web App}\\
+    \textit{Trí \& Hùng}\\[3pt]
+    FastAPI (\code{X-User-Role})\\
+    React UI: answer,\\
+    citations \& PDF page\\
+    Docker Compose
+  };
+
+  \node[repbox,draw=repAmber,dashed,text width=74mm,below=6mm of tB,xshift=-5mm] (llm) {
+    \textbf{Open-Weight Model Server:} Qwen3-8B / Qwen3-4B on \code{llama.cpp} (local or rented GPU; never commercial APIs on private data)
+  };
+
+  \draw[reparrow] (tA) -- (tC);
+  \draw[reparrow] (tC) -- (tB);
+  \draw[reparrow] (tB) -- (tApp);
+  \draw[repdash] (llm.north) -- ++(0,0) -| (tB.south);
+\end{tikzpicture}\par\vspace{4pt}
+\captionline{Figure 1. End-to-end four-part system architecture and track ownership on 9 December 2026 (\code{demo-v3}: 5 wells, 302 pages).}
+\end{center}
+
+\subsection{Live shared store topology over Tailscale}
+
+To unblock cross-track testing without waiting on a rented cloud server, Hùng's Mac (M2, 16\,GB) hosts PostgreSQL with \code{pgvector} and Neo4j on request over a private Tailscale mesh (\code{C-F12}, \code{C-D09}). Both Khải's and Trí's Windows machines verified 100\% chunk parity (\code{1,470/1,470}), 58/58 event plan replays, and FastAPI read routes live over the tailnet (\code{B-F88}). A dedicated 24/7 cloud server remains necessary before external VPI experts can use the web application at any hour.
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+  \node[repbox,draw=repTeal,text width=34mm] (khai) {\textbf{Khải's Windows PC}\\Track A ingestion,\\parity \& bench checks};
+  \node[repbox,draw=repAmber,text width=34mm,below=5mm of khai] (tri) {\textbf{Trí's Windows PC}\\Track B engine, FastAPI,\\58/58 event replays};
+
+  \node[repbox,draw=repNavy,fill=repBg,text width=26mm,right=10mm of khai,yshift=-7mm] (ts) {\textbf{\color{repNavy}Tailscale}\\Private mesh\\TCP 5434 / 7687};
+
+  \node[repbox,draw=repNavy,text width=44mm,right=10mm of ts,yshift=7mm] (pg) {\textbf{PostgreSQL + \code{pgvector}}\\1,470 passages (Metal embed)\\question \& mark logs};
+  \node[repbox,draw=repNavy,text width=44mm,below=4mm of pg] (neo) {\textbf{Neo4j Knowledge Graph}\\206 checked well facts\\161 daily events (AK-3)};
+
+  \begin{scope}[on background layer]
+    \node[repgrp,fit=(pg)(neo),label={[font=\footnotesize\bfseries,text=repNavy]above:Hùng's Mac (M2, 16 GB) -- \code{demo-v3} live}] (mac) {};
+  \end{scope}
+
+  \draw[reparrow] (khai.east) -- (ts.west);
+  \draw[reparrow] (tri.east) -- (ts.west);
+  \draw[reparrow] (ts.east) -- (pg.west);
+  \draw[reparrow] (ts.east) -- (neo.west);
+\end{tikzpicture}\par\vspace{4pt}
+\captionline{Figure 2. Current live shared store topology over Tailscale (\code{C-F12}, \code{B-F88}). Production target replaces the laptop with one-command Docker Compose behind a reverse proxy.}
+\end{center}
+
+% ---------------------------------------------------------------
+\section{Question Answering, Knowledge Graph, and Security by Design}
+
+The knowledge graph stays deliberately thin: one graph with two regions joined at the well node. Daily activities (161 events across 27 days for AK-3) are parsed without an AI model; well facts (206 checked facts across 5 wells) combine table rules and checked model extraction. Every node cites its source passage so any answer traces back to a rendered PDF page, and inferred causes are never stored in the graph.
+
+Security by design (\code{D-71}) is enforced \textbf{before} retrieval and prompt assembly. Track A's \code{security_metadata.jsonl} sidecar classifies every file, page, table, form, and chunk into three tiers (\code{technical_standard}, \code{operational_internal}, \code{confidential_financial}), bound by a SHA-256 manifest. The consumer verifies the manifest fail-closed (any mismatch denies all records) and filters chunks, facts, and events before BM25, vector search, graph expansion, or LLM prompt assembly. FastAPI enforces \code{X-User-Role} across all read routes (returning 404 on restricted chunks/pages) and restricts \code{/v1/admin/*} routes to authorized roles (403 otherwise). Live verification on \code{demo-v3} and \texttt{bench gate} (\code{b10-rbac-zero-leakage}) recorded \textbf{0 leaked records}.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4.5mm]
+  \node[repbox,draw=repNavy,fill=repNavy,text=white,text width=164mm] (rbac) {
+    \textbf{1. Fail-Closed Role Filter (Before Search or Prompt)} -- Verify SHA-256 manifest of \code{security_metadata.jsonl}; drop restricted chunks, facts, and events for \code{X-User-Role} (\textbf{0 leaked records})
+  };
+  \node[repbox,draw=repAmber,text width=78mm,below=4.5mm of rbac.south west,anchor=north west] (frame) {
+    \textbf{2. Frame Question} {\color{repAmber}\textbf{(Model Call 1)}}\\
+    Extract well, date window, and question kind
+  };
+  \node[repbox,draw=repSlate,text width=78mm,below=4.5mm of rbac.south east,anchor=north east] (route) {
+    \textbf{3. Deterministic Python Router}\\
+    Select one of four lanes from framed intent
+  };
+
+  \node[repbox,draw=repTeal,text width=36mm,below=5mm of frame.south west,anchor=north west] (l1) {\textbf{Passages}\\BM25 + vector};
+  \node[repbox,draw=repTeal,text width=36mm,right=4.5mm of l1] (l2) {\textbf{Well Facts}\\206 checked facts};
+  \node[repbox,draw=repTeal,text width=36mm,right=4.5mm of l2] (l3) {\textbf{Events: Totals}\\Python arithmetic};
+  \node[repbox,draw=repTeal,text width=36mm,right=4.5mm of l3] (l4) {\textbf{Reasoning: Causes}\\Grounded synthesis};
+
+  \node[repbox,draw=repAmber,text width=78mm,below=5mm of l1.south west,anchor=north west] (ans) {
+    \textbf{5. Answer Synthesis} {\color{repAmber}\textbf{(Model Call 2, or Python total)}}\\
+    Totals computed in code; prose grounded only in allowed evidence
+  };
+  \node[repbox,draw=repGreen,text width=78mm,below=5mm of l4.south east,anchor=north east] (chk) {
+    \textbf{6. Code Verifier \& Abstention Guard}\\
+    Check every number \& citation; if unsupported, return ``not stated''
+  };
+
+  \draw[reparrow] (rbac.south -| frame.north) -- (frame.north);
+  \draw[reparrow] (frame.east) -- (route.west);
+  \draw[reparrow] (route.south) -- ++(0,-2mm) -| (l1.north);
+  \draw[reparrow] (route.south) -- ++(0,-2mm) -| (l2.north);
+  \draw[reparrow] (route.south) -- ++(0,-2mm) -| (l3.north);
+  \draw[reparrow] (route.south) -- ++(0,-2mm) -| (l4.north);
+  \draw[reparrow] (l1.south) -- ++(0,-2mm) -| (ans.north);
+  \draw[reparrow] (l2.south) -- ++(0,-2mm) -| (ans.north);
+  \draw[reparrow] (l3.south) -- ++(0,-2mm) -| (ans.north);
+  \draw[reparrow] (l4.south) -- ++(0,-2mm) -| (ans.north);
+  \draw[reparrow] (ans.east) -- (chk.west);
+\end{tikzpicture}\par\vspace{4pt}
+\captionline{Figure 3. Security-by-design role filter (\code{D-71}) and 4-lane coordinator pipeline. Open-weight models are called at most twice per question (1.54 calls/question average on \code{E33}).}
+\end{center}
+
+% ---------------------------------------------------------------
+\section{Evaluation as a Major Component and Trust at Scale}
+
+Following Dr.\ Lê Duy Dũng's 25 November direction (\code{D-70}, \code{D-72}, \code{D-73}), evaluation is structured as a three-tier hybrid methodology documented in \code{docs/EVALUATION_AND_TRUST_SPEC.md}:
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+  \node[repbox,draw=repGreen,line width=0.9pt,text width=50mm,minimum height=25mm] (t1) {
+    \textbf{\color{repGreen}Tier 1: Deterministic Code}\\
+    \textit{Zero LLM cost, every commit}\\[3pt]
+    Exact numbers, dates, totals,\\
+    citation support, RBAC 0-leak\\
+    (\texttt{bench gate}: \textbf{10/10 MET})
+  };
+  \node[repbox,draw=repNavy,line width=0.9pt,text width=50mm,minimum height=25mm,right=7mm of t1] (t2) {
+    \textbf{\color{repNavy}Tier 2: Blind Human Gold}\\
+    \textit{Ground truth anchor}\\[3pt]
+    Track A: 42 cases vs.\ PDFs\\
+    Track B: expert marks compile\\
+    to frozen gold sets (awaits VPI)
+  };
+  \node[repbox,draw=repAmber,line width=0.9pt,text width=50mm,minimum height=25mm,right=7mm of t2] (t3) {
+    \textbf{\color{repAmber}Tier 3: Calibrated Judge}\\
+    \textit{Scales prose \& causal grading}\\[3pt]
+    Cohen's $\kappa$, sensitivity/specificity,\\
+    Rogan--Gladen adjustment, 95\% CI,\\
+    \code{same_model_bias_warning}
+  };
+  \draw[reparrow] (t1) -- (t2);
+  \draw[reparrow] (t2) -- (t3);
+\end{tikzpicture}\par\vspace{4pt}
+\captionline{Figure 4. Three-tier hybrid evaluation architecture combining zero-cost code gates, blind human anchors, and statistically calibrated LLM-as-a-Judge.}
+\end{center}
+
+\subsection{Track A extraction evidence (\texttt{demo-v2} vs.\ \texttt{demo-v3})}
+
+Holding the Docling Fast conversion cache fixed across 42 blind human-verified cases against rendered source PDFs, upright casing recovery, multipage joining, domain repairs, and \code{demo-v3}'s upright activity and financial summary recovery lift exact numeric cells from \textbf{178/401 (44.4\%)} to \textbf{401/401 (100.0\%)}, AFE keyed cells from \textbf{0/12} to \textbf{12/12}, and multipage activity row retention from \textbf{47/101 (46.5\%)} to \textbf{101/101 (100.0\%)} (0 rows dropped).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=4pt,
+  width=155mm, height=58mm,
+  bar width=12pt,
+  enlarge x limits=0.14,
+  ymin=0, ymax=116,
+  ylabel={Exact match / retention (\%)},
+  ylabel style={font=\footnotesize},
+  xtick=data,
+  xticklabels={\code{C0} Baseline,\code{C1} Casing,\code{C2} Multipage,\code{C4} \code{demo-v2},\code{demo-v3}},
+  xticklabel style={font=\footnotesize},
+  yticklabel style={font=\footnotesize},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,column sep=10pt,font=\footnotesize,draw=repBorder,fill=white},
+  nodes near coords,
+  nodes near coords style={font=\scriptsize,yshift=1pt},
+  grid=major,
+  grid style={draw=repBorder!60}
+]
+\addplot[fill=repTeal,draw=repTeal] coordinates {(0,44.4) (1,69.8) (2,83.5) (3,94.0) (4,100.0)};
+\addplot[fill=repNavy,draw=repNavy] coordinates {(0,46.5) (1,46.5) (2,88.1) (3,96.0) (4,100.0)};
+\legend{Exact numeric cells ($n=401$),Multipage activity rows kept ($n=101$)}
+\end{axis}
+\end{tikzpicture}\par\vspace{4pt}
+\captionline{Figure 5. Track A progressive ablation on 42 blind human-verified demo cases (\code{A-F47}--\code{A-F52}).}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Out-of-demo blind holdout (8 unseen PDFs, 253 pages):} 3 pass, 2 partial, 3 fail (58 rows dropped across 4 silent cases) -- showing honestly where generalisation beyond one report family still needs work.
+  \item \textbf{100,000-PDF scale reliability model (2,000,000 pages):} Combining cross-reader checks with a visual judge cascade models a \textbf{94.7\% reduction in human review hours} (25,000\,h $\to$ 1,324.5\,h).
+  \item \textbf{Zero-AGPL clean-room audit:} Exporting with \code{pypdfium2} alone (blocking \code{fitz}/\code{pymupdf}) preserved \textbf{280/401} numeric cells and \textbf{206/206} form pairs (losing 1 of 14 table joins).
+\end{itemize}
+
+\subsection{Track B answering evidence and selective accuracy}
+
+Moving from plain BM25 on a 4B model (\code{B0}: 21/31, 67.7\%) to code checks, Qwen3-8B, well routing, validated fact sheets, event graphs, and the 4-lane coordinator (\code{B5} / \code{E33}: 102/119, 85.7\%; 101/119 under exact integer rescoring) lifts accuracy while keeping average calls at \textbf{1.54/question}. A separate 20-question reasoning probe (\code{E34}) scored \textbf{20/20 (100\%)}.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=155mm, height=60mm,
+  bar width=18pt,
+  enlarge x limits=0.14,
+  ymin=0, ymax=118,
+  ylabel={Percentage (\%)},
+  ylabel style={font=\footnotesize},
+  xtick=data,
+  xticklabels={Selective acc.\\(86/89),Citation support\\(89/89),Overall acc.\\(102/119),Safe abstention\\(30/119),Silent wrong\\(3/119)},
+  xticklabel style={font=\footnotesize,align=center},
+  yticklabel style={font=\footnotesize},
+  nodes near coords,
+  nodes near coords style={font=\scriptsize,color=repNavy,yshift=10pt},
+  grid=major,
+  grid style={draw=repBorder!60}
+]
+\addplot+[
+  fill=repTeal,draw=repTeal,
+  error bars/.cd, y dir=both, y explicit, error bar style={draw=repNavy,line width=0.8pt}
+] coordinates {
+  (0,96.6) += (0,2.2) -= (0,6.1)
+  (1,100.0) += (0,0.0) -= (0,4.1)
+  (2,85.7) += (0,5.2) -= (0,7.4)
+  (3,25.2) += (0,8.5) -= (0,7.0)
+  (4,2.5) += (0,4.6) -= (0,1.7)
+};
+\end{axis}
+\end{tikzpicture}\par\vspace{4pt}
+\captionline{Figure 6. \code{E33} trust breakdown on 119 team-written factual and event questions (Qwen3-8B) with 95\% Wilson confidence bounds. Separating safe abstention (25.2\%) from silent wrong values (2.52\%) makes enterprise risk explicit.}
+\end{center}
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{52mm}>{\RaggedRight\arraybackslash}p{36mm}>{\RaggedRight\arraybackslash}p{28mm}>{\RaggedRight\arraybackslash}p{56mm}@{}}
+\toprule
+\textbf{Trust metric (\code{E33}, 119 team questions)} & \textbf{Measured} & \textbf{95\% Wilson CI} & \textbf{Meaning for decision-makers} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Trust metric (\code{E33}, 119 team questions)} & \textbf{Measured} & \textbf{95\% Wilson CI} & \textbf{Meaning for decision-makers} \\
+\midrule
+\endhead
+Overall accuracy & 102/119 (85.7\%) \textit{(101/119 exact int)} & [78.3\%, 90.9\%] & End-to-end usefulness across factual \& event lanes \\
+\textbf{Selective accuracy} (when answering) & \textbf{86/89 (96.6\%)} & [90.5\%, 98.8\%] & Reliability whenever the system gives an answer \\
+\textbf{Silent wrong-value rate} & \textbf{3/119 (2.52\%)} & [0.86\%, 7.15\%] & Safety risk (projected $\approx$25 per 1,000 queries) \\
+Citation support rate (answered rows) & \textbf{89/89 (100.0\%)} & [95.9\%, 100.0\%] & Every answer points to verified source text \\
+Track B acceptance gates (\texttt{bench gate}) & \textbf{10/10 MET} & --- & Includes live \code{b10-rbac-zero-leakage} (0 leaks) \\
+\bottomrule
+\end{longtable}
+}
+
+\textit{Caveat:} All Track B question sets so far were written by the team (\code{B-D22}) and are never reported as domain-expert validation. Marks collected from future VPI drilling engineers in the web UI or a spreadsheet compile into a frozen gold file with one command.
+
+% ---------------------------------------------------------------
+\section{What Each Person Built in This Stint}
+
+\subsection{Khải: ingestion evaluation, \texttt{demo-v3}, security sidecars, and NDA readiness}
+\begin{itemize}
+  \item \textbf{Human-verified gold \& progressive ablation (\code{A-F47}--\code{A-F52}):} 42 blind human-verified cases against rendered PDFs, \code{C0}$\to$\code{C4} ablation, \code{demo-v3} candidate (401/401 exact numeric cells, 0/101 activity rows dropped), and 8-PDF blind local holdout.
+  \item \textbf{Judge calibration \& 100k-PDF projection:} Cross-reader and QA-sidecar calibration (Cohen's $\kappa$, Rogan--Gladen adjusted defect rate with bootstrap CI), 100k-PDF capacity/cost model, and GPU VLM judge runner (\code{scripts/run_gpu_server_benchmarks.py}).
+  \item \textbf{Acceptance gates, selection rationale, zero-AGPL audit \& report template:} Track A gate file and tests, consolidated tool selection rationale with citation checker, clean-room \code{pypdfium2} export verification, and the shared LaTeX report template (\code{docs/reports/templates/report_template.tex}).
+  \item \textbf{Security, NDA onboarding \& enterprise benchmarks (\code{A-F53}):} Record-level \code{security_metadata.jsonl} sidecar with SHA-256 manifest, \code{RFC-K1-v1.1-RBAC-and-Provenance.md}, \code{--offline} socket/git-ignore guard, VPI NDA SOP, and cross-track enterprise benchmark scripts.
+\end{itemize}
+
+\subsection{Hùng: live shared stores on Tailscale and \texttt{demo-v3} adoption}
+\begin{itemize}
+  \item \textbf{Interim shared hosting (\code{C-D08}, \code{C-F12}):} Configured Hùng's Mac (M2, 16\,GB) to host PostgreSQL with \code{pgvector} and Neo4j over Tailscale (tailnet-only TCP ports, random passwords kept outside Git), verified from teammates' Windows machines.
+  \item \textbf{Upgraded shared store to \code{demo-v3} (\code{C-F13}, \code{C-D09}):} Validated and loaded Track A's \code{demo-v3} (1,470 chunks and Metal embeddings in 129\,s, 67/67 vector search parity, 161 events, 58/58 plan replays, 206 facts with 0 missing chunks).
+\end{itemize}
+
+\subsection{Trí: evaluation platform, acceptance gates, judge harness, RBAC filter, and spec/plan sync}
+\begin{itemize}
+  \item \textbf{Statistical rigor \& ablation (\code{graphrag/eval_stats.py}, \texttt{bench report}, \texttt{compare --stats}):} 95\% Wilson and bootstrap CIs, paired McNemar's test, automated error taxonomy, \code{B0}$\to$\code{B5} ablation, and dual scale projection (overall misses vs.\ silent wrong-value risk).
+  \item \textbf{Acceptance gates, selection rationale \& trust spec:} 10 machine-checked Track B gates (\code{configs/benchmarks/track_b_gates_v1.json}, \texttt{bench gate}), Track B selection rationale and zero-AGPL runtime audit, and \code{docs/EVALUATION_AND_TRUST_SPEC.md}.
+  \item \textbf{Calibrated LLM-as-a-Judge \& plug-and-play bench (\code{graphrag/judge.py}, \code{configs/graphrag/variants/}):} Structured rubric judge with checkpointing, Cohen's $\kappa$, Rogan--Gladen adjustment, anti-circularity guard, variant configs, and \code{docs/RESEARCH_BENCHMARKING_GUIDE.md}.
+  \item \textbf{Engine fixes (\code{B-F87}) \& doc sync:} Guarded invented NPT codes on general cause questions, accepted purpose clauses as stated causes, added context/thinking settings to bench resume identity, fixed empty-corpus BM25 division-by-zero, updated \code{PROJECT_DESIGN.md} to v4.0 and \code{DEVELOPMENT_PLAN.md} to v3.5, and adopted \code{demo-v3} (\code{B-D52}, \code{B-F88}).
+\end{itemize}
+
+\subsection{Trí and Hùng together: backend RBAC enforcement and live store verification}
+\begin{itemize}
+  \item \textbf{End-to-end consumer RBAC (\code{graphrag/rbac.py}, \code{backend/app.py}, \code{backend/service.py}):} Fail-closed sidecar verification, pre-ranking filtering in \code{Engine.for_role()}, \code{X-User-Role} enforcement on all read and admin HTTP routes, live \code{b10-rbac-zero-leakage} gate, and live Tailscale verification against Hùng's \code{demo-v3} stores (\code{B-F88}).
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Weak Points and Honest Limits}
+
+\begin{enumerate}
+  \item \textbf{No domain-expert evaluation yet:} Every Track B question set is team-written (\code{B-D22}). Confidence intervals on 10--31 question probes remain wide until $N \ge 50$--$100$ expert-reviewed questions are collected.
+  \item \textbf{Generalisation beyond one report family:} Track A's 8-PDF blind holdout had 3 passes, 2 partials, and 3 failures; Track B's daily and event lanes are still measured on AK-3 alone.
+  \item \textbf{RBAC not yet persisted in PostgreSQL/Neo4j:} Track A emits the sidecar and Track B/FastAPI enforce it in memory, but Track C has not yet loaded \code{security_metadata.jsonl} into PostgreSQL and Neo4j (\code{R1}).
+  \item \textbf{LLM reruns on \code{demo-v3} pending:} \code{demo-v3} passed all deterministic store, event-plan, FastAPI, and RBAC checks, but \code{E32} and \code{E34} have not yet been rerun with Qwen3-8B on \code{demo-v3}.
+  \item \textbf{No 24/7 server or GPU yet:} Hùng's Mac hosts the stores on request over Tailscale, which cannot serve external VPI experts at any hour.
+  \item \textbf{Housekeeping items:} \code{platform/validate_k1.py} still checks K1 v0 only; Track A's \code{demo-v3} manifest still lists \code{pymupdf} (to confirm check-only vs.\ runtime, \code{C-F13}); four historical Track A benchmark manifests (\code{E35}/\code{E38}/\code{E40}) remain uncommitted.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{What the Team Needs Next}
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{12mm}>{\RaggedRight\arraybackslash}p{74mm}>{\RaggedRight\arraybackslash}p{30mm}>{\RaggedRight\arraybackslash}p{56mm}@{}}
+\toprule
+\textbf{Prio} & \textbf{Item} & \textbf{Owner} & \textbf{Unblocks} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Prio} & \textbf{Item} & \textbf{Owner} & \textbf{Unblocks} \\
+\midrule
+\endhead
+1 & Approve the resource request (\code{RESOURCE_REQUEST_2026-11-24.md}: 5M VND / $\approx$US\$190 for 3 months) & Anh Trường / Advisors & 24/7 cloud server for VPI experts + rented GPU for expert runs \& judge calibration \\
+2 & Name 1--2 VPI drilling engineers and confirm VPI's role/tier access rules (\code{Q2}, \code{Q16}) & MSc.\ Nguyễn Anh Tuấn & First real expert question set, reasoning review, and production RBAC policy \\
+3 & Persist \code{security_metadata.jsonl} in PG/Neo4j (\code{R1}), add Track C gates (\code{R6}), and join A$\to$C$\to$B CI test (\code{R7}) & Hùng (with Trí \& Khải) & Full database-backed RBAC and complete cross-track acceptance gates \\
+4 & Accept/finalize Track A gates, confirm \code{pymupdf} manifest note, and resolve 4 older manifest links (\code{R8}) & Khải & Clean Track A release acceptance \\
+5 & Optional: expose Qwen3-8B on Hùng's Mac over Tailscale (port \code{8080}) & Hùng \& Trí & Fast ($\approx$5\,min) \code{E32}/\code{E34} rerun on \code{demo-v3} before rented GPU arrives \\
+\bottomrule
+\end{longtable}
+}
+
+\end{document}
