@@ -32,6 +32,15 @@ REPO = Path(__file__).resolve().parents[1]
 VISUAL_READERS = ("human_render", "render_transcription", "render_inspection")
 STRATA_ORDER = ("native_table", "multipage_table", "rotated_table", "rimbase_form", "ocr_scan", "cost_sensitive",
                 "page_text")
+# The review receipt is applied through spec overrides. Cross-track experiments use their own reference data.
+NON_REFERENCE_FILES = frozenset({"data/gold/ingestion/human_gold_decisions_v1.json",
+                                 "configs/benchmarks/track_a_rbac_queries_v1.json",
+                                 "configs/benchmarks/track_a_cross_track_summary_v1.json"})
+
+
+def is_other_track_benchmark(relative: str) -> bool:
+    """Files under configs/benchmarks/track_<X>_* owned by sibling tracks (B, C, ...) are outside Track A's registry."""
+    return relative.startswith("configs/benchmarks/track_") and not relative.startswith("configs/benchmarks/track_a_")
 
 
 class BuildError(Exception):
@@ -892,7 +901,7 @@ class Builder:
             if row["file"] in rows:
                 raise BuildError(f"source_registry: duplicate row {row['file']}")
             rows[row["file"]] = dict(row)
-        own = set(self.spec["registry_own_files"])
+        own = set(self.spec["registry_own_files"]) | NON_REFERENCE_FILES
         covered: list[str] = []
         for folder, pattern, optional in [tuple(x) for x in self.spec["registry_folders"]]:
             base = REPO / folder
@@ -902,7 +911,7 @@ class Builder:
                 raise BuildError(f"registry folder {folder} is missing")
             covered += [rel(p) for p in sorted(base.glob(pattern)) if p.is_file()]
         for file in covered:
-            if file in own:
+            if file in own or is_other_track_benchmark(file):
                 continue
             if file not in rows:
                 raise BuildError(f"{file}: no source_registry row (every gold file needs a decision)")

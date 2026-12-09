@@ -10,12 +10,13 @@ PATHS = (
     "docs/tracks/A-ingestion", ":(glob)configs/benchmarks/track_a_*", "configs/corpus",
     "src/graph_builder/corpus", ":(glob)scripts/*track_a*.py", ":(glob)scripts/*gold*.py",
     ":(glob)scripts/*ablation*.py", ":(glob)scripts/*agpl*.py", "scripts/evaluate_ops_tables.py",
+    ":(glob)scripts/*cross_track*.py",
     "scripts/check_selection_citations.py", "scripts/run_demo_v3.py",
     "scripts/run_gpu_server_benchmarks.py", "scripts/run_local_holdout_eval.py", "scripts/spotcheck_local_holdout.py",
     "scripts/track_a_eval_workflow.py", "data/gold", "explorations/ingestion/experiments/scanned_page_ocr.py", ":(glob)tests/test_*",
     ":(exclude,glob)tests/test_graphrag*", ":(exclude,glob)tests/test_backend*",
     ":(exclude,glob)tests/test_platform*", ":(exclude,glob)tests/test_lightrag*",
-    ":(exclude)tests/test_stub_model_server.py",
+    ":(exclude,glob)tests/test_track_[bc]_*", ":(exclude)tests/test_stub_model_server.py",
 )
 FORBIDDEN = (
     ".agents", ".kiro", ".track-a-private", "codex", "claude", "kiro", "antigravity", "chatgpt",

@@ -1,6 +1,7 @@
 """P1/P2 candidate tests: synthetic source layers only, never real extraction."""
 from __future__ import annotations
 
+from contextlib import nullcontext
 import copy
 import hashlib
 import json
@@ -373,7 +374,8 @@ class IntegrationTests(unittest.TestCase):
         doc = dict(doc_id="synthetic", sha256="0" * 64, original_name="synthetic.pdf", license_id="test", license_url=None)
         def source(_, number, **kwargs):
             return sources[number]
-        with patch("graph_builder.corpus.k1_build.output_directory", return_value=Path("synthetic")), \
+        with patch("graph_builder.corpus.text_layer.source_document_cache", side_effect=lambda _: nullcontext()), \
+             patch("graph_builder.corpus.k1_build.output_directory", return_value=Path("synthetic")), \
              patch.object(Path, "read_text", return_value=json.dumps(record)), \
              patch("graph_builder.corpus.k1_build.read_jsonl", return_value=[]), \
              patch("graph_builder.corpus.k1_build.load_template", return_value=TEMPLATE_LABELS), \
@@ -558,7 +560,8 @@ class NonHeaderRegionsTests(unittest.TestCase):
             record = {"pages": [{"page": 1}, {"page": 2}], "statistics": {}}
             corpus = SimpleNamespace(config={"chunking": {"max_chars": 1500}, "table_mode": "fast"}, blob=lambda _: Path("synthetic.pdf"))
             doc = dict(doc_id="synthetic", sha256="0" * 64, original_name="synthetic.pdf", license_id="test", license_url=None)
-            with patch("graph_builder.corpus.k1_build.output_directory", return_value=Path("synthetic")), \
+            with patch("graph_builder.corpus.text_layer.source_document_cache", side_effect=lambda _: nullcontext()), \
+                 patch("graph_builder.corpus.k1_build.output_directory", return_value=Path("synthetic")), \
                  patch.object(Path, "read_text", return_value=json.dumps(record)), \
                  patch("graph_builder.corpus.k1_build.read_jsonl", return_value=[]), \
                  patch("graph_builder.corpus.k1_build.load_template", return_value=TEMPLATE_LABELS), \

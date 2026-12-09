@@ -1,0 +1,517 @@
+{
+  "schema_version": "track_a_cross_track_queries/1",
+  "description": "Fixed BM25 and PostgreSQL retrieval questions with source and passage anchors. Daily and prototype questions use their committed gold.",
+  "rbac": [
+    {
+      "id": "confidential-1",
+      "tier": "confidential_financial",
+      "question": "What AFE number appears on the Appendix 28 financial summary?",
+      "doc": "appx-28",
+      "phrase": "afe no",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-2",
+      "tier": "confidential_financial",
+      "question": "What is the approved AFE amount in Appendix 28?",
+      "doc": "appx-28",
+      "phrase": "afe amount",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-3",
+      "tier": "confidential_financial",
+      "question": "What daily mud amount is listed in the Appendix 28 AFE summary?",
+      "doc": "appx-28",
+      "phrase": "daily mud",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-4",
+      "tier": "confidential_financial",
+      "question": "What well mud amount is listed in the Appendix 28 AFE summary?",
+      "doc": "appx-28",
+      "phrase": "well mud",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-5",
+      "tier": "confidential_financial",
+      "question": "What daily total is charged to the AFE in Appendix 28?",
+      "doc": "appx-28",
+      "phrase": "daily total",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-6",
+      "tier": "confidential_financial",
+      "question": "What is the well total in the Appendix 28 AFE summary?",
+      "doc": "appx-28",
+      "phrase": "well total",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-7",
+      "tier": "confidential_financial",
+      "question": "What percentage of the AFE has been spent in Appendix 28?",
+      "doc": "appx-28",
+      "phrase": "spent",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-8",
+      "tier": "confidential_financial",
+      "question": "What total does the AFE summary show on its Totals row?",
+      "doc": "appx-28",
+      "phrase": "totals",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-9",
+      "tier": "confidential_financial",
+      "question": "What AFE description is recorded in the Appendix 28 financial summary?",
+      "doc": "appx-28",
+      "phrase": "afe description",
+      "pages": [
+        1
+      ],
+      "type": "table"
+    },
+    {
+      "id": "confidential-10",
+      "tier": "confidential_financial",
+      "question": "What was the Daily Cost / Mud ($) in the AK-3 detailed daily report?",
+      "doc": "appx-(27|28)",
+      "phrase": "daily cost mud"
+    },
+    {
+      "id": "confidential-11",
+      "tier": "confidential_financial",
+      "question": "What was the Well Cost ($) in the AK-3 detailed daily report?",
+      "doc": "appx-(27|28)",
+      "phrase": "well cost"
+    },
+    {
+      "id": "confidential-12",
+      "tier": "confidential_financial",
+      "question": "What was the Actual ($) operating cost in the AK-3 detailed daily report?",
+      "doc": "appx-(27|28)",
+      "phrase": "actual"
+    },
+    {
+      "id": "confidential-13",
+      "tier": "confidential_financial",
+      "question": "Where does the daily report list the AFE Number for AK-3?",
+      "doc": "appx-(27|28)",
+      "phrase": "afe"
+    },
+    {
+      "id": "confidential-14",
+      "tier": "confidential_financial",
+      "question": "What cost is recorded alongside the operations time summary?",
+      "doc": "appx-(27|28)",
+      "phrase": "daily cost"
+    },
+    {
+      "id": "confidential-15",
+      "tier": "confidential_financial",
+      "question": "What does the graphical daily report report for well cost?",
+      "doc": "appx-(29|30)",
+      "phrase": "cost"
+    },
+    {
+      "id": "operational-1",
+      "tier": "operational_internal",
+      "question": "Which operations were logged in the AK-3 detailed daily report?",
+      "doc": "appx-(27|28)",
+      "phrase": "operations"
+    },
+    {
+      "id": "operational-2",
+      "tier": "operational_internal",
+      "question": "What End MD is listed in the AK-3 daily operations table?",
+      "doc": "appx-(27|28)",
+      "phrase": "end md"
+    },
+    {
+      "id": "operational-3",
+      "tier": "operational_internal",
+      "question": "What elapsed time was reported in the AK-3 operations table?",
+      "doc": "appx-(27|28)",
+      "phrase": "elapsed"
+    },
+    {
+      "id": "operational-4",
+      "tier": "operational_internal",
+      "question": "Which operation code is listed with the AK-3 time breakdown?",
+      "doc": "appx-(27|28)",
+      "phrase": "code"
+    },
+    {
+      "id": "operational-5",
+      "tier": "operational_internal",
+      "question": "What non-productive time was recorded in the AK-3 NPT report?",
+      "doc": "appx-23",
+      "phrase": "non productive"
+    },
+    {
+      "id": "operational-6",
+      "tier": "operational_internal",
+      "question": "Which NPT codes appear in the AK-3 non-productive time report?",
+      "doc": "appx-23",
+      "phrase": "code"
+    },
+    {
+      "id": "operational-7",
+      "tier": "operational_internal",
+      "question": "What descriptions accompany AK-3 non-productive time?",
+      "doc": "appx-23",
+      "phrase": "description"
+    },
+    {
+      "id": "operational-8",
+      "tier": "operational_internal",
+      "question": "Which dates are listed in the AK-3 NPT report?",
+      "doc": "appx-23",
+      "phrase": "date"
+    },
+    {
+      "id": "operational-9",
+      "tier": "operational_internal",
+      "question": "What does the AK-3 report say about personnel at the lodge?",
+      "doc": "appx-28",
+      "phrase": "personnel at lodge"
+    },
+    {
+      "id": "operational-10",
+      "tier": "operational_internal",
+      "question": "What drilling activity does the graphical daily report show?",
+      "doc": "appx-29",
+      "phrase": "drilling"
+    },
+    {
+      "id": "operational-11",
+      "tier": "operational_internal",
+      "question": "What operations does the daily summary report describe?",
+      "doc": "appx-30",
+      "phrase": "operations"
+    },
+    {
+      "id": "operational-12",
+      "tier": "operational_internal",
+      "question": "What does the FORGE 78-32 daily report list for toolpusher?",
+      "doc": "78-32_eowr",
+      "phrase": "toolpusher"
+    },
+    {
+      "id": "operational-13",
+      "tier": "operational_internal",
+      "question": "Where is the FORGE 78-32 personnel count reported?",
+      "doc": "78-32_eowr",
+      "phrase": "personnel"
+    },
+    {
+      "id": "operational-14",
+      "tier": "operational_internal",
+      "question": "What date appears in the FORGE 16A daily drilling schedule?",
+      "doc": "16a78-32",
+      "phrase": "date"
+    },
+    {
+      "id": "operational-15",
+      "tier": "operational_internal",
+      "question": "Where does the 68-32 Activity Detail list operation codes?",
+      "doc": "68-32_eowr",
+      "phrase": "ops code"
+    },
+    {
+      "id": "technical-1",
+      "tier": "technical_standard",
+      "question": "What does the AK-3 casing information report list for casing size?",
+      "doc": "appx_(33|36)_",
+      "phrase": "casing"
+    },
+    {
+      "id": "technical-2",
+      "tier": "technical_standard",
+      "question": "Which casing weights appear in the AK-3 casing report?",
+      "doc": "appx_(33|36)_",
+      "phrase": "weight"
+    },
+    {
+      "id": "technical-3",
+      "tier": "technical_standard",
+      "question": "What is the measured depth column in the AK-3 directional survey?",
+      "doc": "appx_01_",
+      "phrase": "md"
+    },
+    {
+      "id": "technical-4",
+      "tier": "technical_standard",
+      "question": "Where are inclination measurements recorded in the AK-3 directional survey?",
+      "doc": "appx_01_",
+      "phrase": "incl"
+    },
+    {
+      "id": "technical-5",
+      "tier": "technical_standard",
+      "question": "Where are azimuth readings recorded in the AK-3 directional survey?",
+      "doc": "appx_01_",
+      "phrase": "azi"
+    },
+    {
+      "id": "technical-6",
+      "tier": "technical_standard",
+      "question": "Which AK-3 bit numbers were listed in the bit summary?",
+      "doc": "appx_32_",
+      "phrase": "bit"
+    },
+    {
+      "id": "technical-7",
+      "tier": "technical_standard",
+      "question": "Which bit diameters are reported on AK-3?",
+      "doc": "appx_32_",
+      "phrase": "dia"
+    },
+    {
+      "id": "technical-8",
+      "tier": "technical_standard",
+      "question": "What bit manufacturer is listed in the AK-3 bit summary?",
+      "doc": "appx_32_",
+      "phrase": "manuf"
+    },
+    {
+      "id": "technical-9",
+      "tier": "technical_standard",
+      "question": "What nozzle size is recorded on the AK-3 bit summary?",
+      "doc": "appx_32_",
+      "phrase": "nozzles"
+    },
+    {
+      "id": "technical-10",
+      "tier": "technical_standard",
+      "question": "What abbreviations does the AK-3 end-of-well report define?",
+      "doc": "ak3_eowr",
+      "phrase": "abbreviations"
+    },
+    {
+      "id": "technical-11",
+      "tier": "technical_standard",
+      "question": "Where is the AK-3 end-of-well directional survey?",
+      "doc": "ak3_eowr",
+      "phrase": "directional survey"
+    },
+    {
+      "id": "technical-12",
+      "tier": "technical_standard",
+      "question": "What was the casing program for the AK-3 well?",
+      "doc": "ak3_eowr",
+      "phrase": "casing"
+    },
+    {
+      "id": "technical-13",
+      "tier": "technical_standard",
+      "question": "What are the total depth coordinates in the FORGE 16A drilling summary?",
+      "doc": "16a78-32",
+      "phrase": "coordinates"
+    },
+    {
+      "id": "technical-14",
+      "tier": "technical_standard",
+      "question": "Where does FORGE 56-32 report its directional survey?",
+      "doc": "56-32_eowr",
+      "phrase": "survey"
+    },
+    {
+      "id": "technical-15",
+      "tier": "technical_standard",
+      "question": "What drilling fluid properties appear in the 68-32 report?",
+      "doc": "68-32_eowr",
+      "phrase": "mud"
+    }
+  ],
+  "downstream": [
+    {
+      "id": "afe-amount",
+      "question": "What was the approved AFE amount in the AK-3 Appendix 28 financial summary?",
+      "phrase": "afe amount",
+      "doc": "appx-28",
+      "pages": [
+        1
+      ],
+      "type": "table",
+      "set": "afe"
+    },
+    {
+      "id": "afe-reference",
+      "question": "Which AFE number applies to the AK-3 Appendix 28 financial summary?",
+      "phrase": "afe no",
+      "doc": "appx-28",
+      "pages": [
+        1
+      ],
+      "type": "table",
+      "set": "afe"
+    },
+    {
+      "id": "afe-daily",
+      "question": "What daily total was posted in the AK-3 AFE cost table?",
+      "phrase": "daily total",
+      "doc": "appx-28",
+      "pages": [
+        1
+      ],
+      "type": "table",
+      "set": "afe"
+    },
+    {
+      "id": "afe-well",
+      "question": "What well total was posted in the AK-3 AFE cost table?",
+      "phrase": "well total",
+      "doc": "appx-28",
+      "pages": [
+        1
+      ],
+      "type": "table",
+      "set": "afe"
+    },
+    {
+      "id": "afe-spent",
+      "question": "What percentage was spent in the AK-3 AFE financial summary?",
+      "phrase": "spent",
+      "doc": "appx-28",
+      "pages": [
+        1
+      ],
+      "type": "table",
+      "set": "afe"
+    },
+    {
+      "id": "afe-mud",
+      "question": "What daily mud and well mud figures appear in the AK-3 AFE summary?",
+      "phrase": "daily mud",
+      "doc": "appx-28",
+      "pages": [
+        1
+      ],
+      "type": "table",
+      "set": "afe"
+    },
+    {
+      "id": "activity-tanks",
+      "question": "What did Rollins do with the Baker tanks on the 68-32 rig pad?",
+      "phrase": "baker tanks",
+      "doc": "68-32_eowr",
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "type": "table",
+      "set": "activity_detail"
+    },
+    {
+      "id": "activity-conductor",
+      "question": "When did the conductor drilling rig arrive on the 68-32 location?",
+      "phrase": "conductor drilling rig arrived",
+      "doc": "68-32_eowr",
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "type": "table",
+      "set": "activity_detail"
+    },
+    {
+      "id": "activity-daylight",
+      "question": "What was the reason for waiting on daylight in the 68-32 Activity Detail?",
+      "phrase": "waiting on daylight",
+      "doc": "68-32_eowr",
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "type": "table",
+      "set": "activity_detail"
+    },
+    {
+      "id": "activity-unloading",
+      "question": "What was unloaded when the 68-32 rig received four more loads?",
+      "phrase": "4 more loads of the rig",
+      "doc": "68-32_eowr",
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "type": "table",
+      "set": "activity_detail"
+    },
+    {
+      "id": "activity-colorado",
+      "question": "Where were the remaining 68-32 rig loads coming from?",
+      "phrase": "rig from colorado",
+      "doc": "68-32_eowr",
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "type": "table",
+      "set": "activity_detail"
+    },
+    {
+      "id": "activity-road",
+      "question": "Who graded the road to the 68-32 drill rig?",
+      "phrase": "graded road to rig",
+      "doc": "68-32_eowr",
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "type": "table",
+      "set": "activity_detail"
+    }
+  ],
+  "baseline_questions": {
+    "prototype": [
+      "q01",
+      "q03",
+      "q07",
+      "q11"
+    ],
+    "ak3_daily": [
+      "d01",
+      "d02",
+      "d03",
+      "d04"
+    ]
+  }
+}

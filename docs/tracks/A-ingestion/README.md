@@ -19,6 +19,7 @@ This page was added by Track B on 24 November 2026 so that all three tracks can 
 | [VPI NDA onboarding](VPI_NDA_ONBOARDING.md) | How to run the pipeline offline on NDA documents |
 | [Selection rationale and licences](SELECTION_RATIONALE_AND_LICENSES.md) | Why Docling, TableFormer and RapidOCR, with cited numbers, and the licence audit (PyMuPDF AGPL-3.0 exposure) |
 | [Extraction and evaluation evidence](EXTRACTION_AND_EVALUATION_EVIDENCE.md) | Ablation, PDFium-only audit, demo candidate, blind local holdout, judge calibration and reproduction commands |
+| [Cross-track enterprise benchmarks](CROSS_TRACK_ENTERPRISE_BENCHMARKS.md) | Role filtering, PostgreSQL and Neo4j parity, recorded citations, fault isolation and concurrent publication |
 
 ## Common commands
 

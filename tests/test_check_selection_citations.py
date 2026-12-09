@@ -14,7 +14,8 @@ class CitationTests(unittest.TestCase):
         self.workspace = Path(self.enterContext(TemporaryDirectory()))
 
     def test_track_a_documents_cite_repository_evidence(self):
-        for name in ("SELECTION_RATIONALE_AND_LICENSES.md", "EXTRACTION_AND_EVALUATION_EVIDENCE.md"):
+        for name in ("SELECTION_RATIONALE_AND_LICENSES.md", "EXTRACTION_AND_EVALUATION_EVIDENCE.md",
+                     "CROSS_TRACK_ENTERPRISE_BENCHMARKS.md"):
             with self.subTest(document=name):
                 document = ROOT / "docs/tracks/A-ingestion" / name
                 self.assertEqual(check(document)["problems"], [])

@@ -171,16 +171,18 @@ class ManifestContractTests(unittest.TestCase):
 
     def test_a_registry_coverage(self):
         rows = {r["file"]: r for r in self.gold["source_registry"]}
-        own = {"track_a_gold_v1.json", "track_a_gold_v1.spec.json", "track_a_gold.schema.json",
-               "track_a_judge.schema.json", "track_a_gates.schema.json", "track_a_eval_v1.json", "track_a_gates_v1.json"}
-        files = [p for p in (ROOT / "configs/benchmarks").glob("*.json") if p.name not in own]
+        spec = json.loads(SPEC.read_bytes())
+        own = set(spec["registry_own_files"]) | builder.NON_REFERENCE_FILES
+        files = list((ROOT / "configs/benchmarks").glob("*.json"))
         files += [p for p in (ROOT / "data/gold/ingestion").rglob("*") if p.is_file()]
         files += [p for p in (ROOT / "explorations/ingestion/annotations").rglob("*") if p.is_file()]
         preserved = ROOT / "data/interim/preserved-benchmarks"
         if preserved.is_dir():
             files += list(preserved.glob("*.json"))
         for path in files:
-            self.assertIn(path.relative_to(ROOT).as_posix(), rows)
+            relative = path.relative_to(ROOT).as_posix()
+            if relative not in own and not builder.is_other_track_benchmark(relative):
+                self.assertIn(relative, rows)
         for row in rows.values():
             count = sum(1 for c in self.cases if row["file"] in {c["source"].get("file"), c["source"].get("csv"),
                                                                  (c.get("ground_truth_ref") or {}).get("file")})

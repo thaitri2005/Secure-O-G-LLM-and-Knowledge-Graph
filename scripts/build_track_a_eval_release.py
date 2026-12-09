@@ -239,8 +239,8 @@ def run_build(args, name: str, corpus_path: Path, out: Path) -> dict:
                 if not state.lookup(doc_id, digest)[1]:
                     raise ReleaseError("corpus process finished without a verified completed artifact")
                 row["status"] = "ok"
-        except subprocess.TimeoutExpired:
-            row.update(status="timeout", error_detail=f"per-document deadline of {args.per_doc_timeout:g} s exceeded")
+        except subprocess.TimeoutExpired as error:
+            row.update(status="timeout", error_detail=f"per-document deadline of {error.timeout:g} s exceeded")
         except (ReleaseError, OSError, subprocess.SubprocessError) as error:
             row["error_detail"] = str(error)
         row["elapsed_seconds"] = round(perf_counter() - started, 3)
