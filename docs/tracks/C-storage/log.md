@@ -26,9 +26,9 @@ Track C is storage, IDs and the end-to-end run (owner: Hung, from 5 November 202
 | Vectors | [`platform/embed_k1.py`](../../../platform/embed_k1.py): a Qwen3-Embedding-0.6B vector for each of `demo-v2`'s 1,432 chunks in pgvector, each with its well and report date; 67 / 67 searches give the same top 5 from SQL as in memory. The engine searches them inside the database | C-C10, C-F06, C-F09 |
 | Neo4j | [`platform/load_events_neo4j.py`](../../../platform/load_events_neo4j.py): the event region (161 events of AK-3); read back identical, and 58 / 58 recorded query plans give their recorded results. [`platform/load_facts_neo4j.py`](../../../platform/load_facts_neo4j.py): the fact region beside it (`E32_fact_graph_v2`: 206 facts, 5 wells, 11 casing strings), read back identical. Events cite the package's chunks; so do all 206 facts | C-C11, C-C12, C-F06, C-F09, C-F11 |
 | Viewer | The application's page view shows a report's page as printed, from images `platform/render_pages.py` writes | Track B log B-F73 |
-| Shared hosting | **Interim: Hung's Mac (M2, 16 GB) over Tailscale, on request** (C-D08): it is on when someone asks in the group chat beforehand, not at any hour. Not set up yet. Passwords come from `platform/.env` (never committed); the [runbook](server-runbook.md) §0 for the Mac, its sections 1 to 8 and the [application runbook](../../../deploy/README.md) for a cloud server when one is found | C-D06, C-D07, C-D08, C-C13 |
+| Shared hosting | **Interim host set up on Hung's Mac (C-F12):** `demo-v2` loaded by the runner, new random store passwords, the three store ports shared over Tailscale to the tailnet only; checked through the Tailscale address and **from a teammate's Windows machine: 1,474 / 1,474 chunks identical**. On request (C-D08): not on at any hour. A cloud server is still needed for a demo at any hour ([runbook](server-runbook.md), [application runbook](../../../deploy/README.md)) | C-D06 to C-D08, C-C13, C-F12 |
 | Backend API | `backend/`, built by Track B with Hung: the read path with its contract and example responses; it reads files or the stores. What was designed and where each task stands: [backend-design.md](backend-design.md) | C-D05 |
-| Next | Set up the Mac as the interim host ([runbook §0](server-runbook.md#0-for-now-a-team-machine-over-tailscale-no-budget-yet)): Tailscale for the three of us, `demo-v2` loaded with `platform/run_release.py`, checked from a second machine. The group chat's webhook for the monitor (C-C20). Then plan §7.1: R6 (Track C gates), R1 (role labels in the stores), R7 (integration test) | — |
+| Next | The group chat's webhook for the monitor (C-C20). Then plan §7.1: R6 (Track C gates), R1 (role labels in the stores), R7 (integration test) | — |
 
 ## 2026-11-05
 
@@ -271,3 +271,15 @@ Written by Track B with Hung's clearance, from a design review and a run of the 
 - **Why:** the Mac is strong enough (Apple M2, 8 cores, 16 GB, about 40 GB free; the stores and the application fit the 8 GB a server was sized for), but it is a laptop that is closed and runs on battery, so promising set hours would not hold. Tri's desktop is borrowed and cannot host (C-D07).
 - **What it does not give:** a demo that an expert can open at any hour. That still needs a server (plan §7.2 item 1, the resource request).
 - **Still open from plan §7.2 item 3:** the group chat's incoming webhook for the monitor.
+
+**C-F12 (finding; the interim host on Hung's Mac).** Following C-D08, on Hung's Mac (Apple M2, 16 GB, Docker Desktop, Tailscale 1.106.4):
+
+| Step | Result |
+|---|---|
+| Package | `demo-v2.zip` from Track A, dated 2 December: zipped on Windows (backslash paths), so unpacked with a script that converts them and refuses any path outside the folder; 16 / 16 files pass `SHA256SUMS`. It holds **1,474 chunks** (8 files, 302 pages), not the 1,432 of C-F09: a later build of `demo-v2` |
+| Tables | The database predates `002_questions.sql` and `003_runs.sql`; both applied by hand (they are idempotent) |
+| `run_release.py demo-v2 --replaces ak3-k1v1-proposed` | All 8 steps ok: old release removed; 302 / 302 pages rebuilt; 1,474 vectors in 135 s (0.45 s per page, Metal), 67 / 67 searches equal; 161 events, 58 / 58 plans replay, 0 chunks missing in PostgreSQL; 206 facts moved onto the release's IDs with no model call, read back identical; run recorded in `runs` |
+| Passwords | Both stores had the development password, which is in the public repository; replaced with random ones in `platform/.env` (ignored by Git); the old one is refused by both |
+| Tailscale | `tailscale serve --tcp` for 5434, 7687 and 7474, reported as tailnet only; the containers still listen on `127.0.0.1` only. Through the Mac's Tailscale address: `k1_store.py compare` 1,474 / 1,474 identical, Neo4j answers (27 `HAS_DAY` and 65 `HAS_FACT` for AK-3), Neo4j Browser HTTP 200 |
+
+**From another machine (the done-when of plan task B1):** a teammate's Windows machine joined the tailnet as a member, reached ports 5434 and 7687, and `k1_store.py compare data/interim/k1/demo-v2` reported 1,474 / 1,474 chunks identical (exit 0). The Mac's Tailscale name and the passwords are given to the team privately, not here; each machine keeps them outside the repository (in ignored `platform/.env` or `data/interim/`).

@@ -238,7 +238,7 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 |---|---|---|---|
 | 1 | Tri | Send the [resource request](reports/RESOURCE_REQUEST_2026-11-24.md) to anh Trường | A server and a GPU |
 | 2 | Tri | Send the [stint report](reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn with three questions: who can try the application, what it is for, and whether a private document will come | Real questions; the purpose of use |
-| 3 | Hung | ~~Say whether his machine hosts the stores and the application until there is a server~~: yes, on request in the group chat (Track C log C-D08). Set it up; create the group chat's incoming webhook for the monitor | A place others reach |
+| 3 | Hung | ~~Say whether his machine hosts the stores and the application until there is a server~~: yes, on request in the group chat (Track C log C-D08); ~~set it up~~: done and checked from a teammate's machine (C-F12). Create the group chat's incoming webhook for the monitor | A place others reach |
 | 4 | Anh Tuấn | Name one or two domain experts. Their marks in the application become the expert set ([how](EXPERT_PILOT.md)) | The first run that counts, and the judge's calibration |
 
 ### 7.3 Once there is a server (half a day, [runbook](../deploy/README.md))
