@@ -2,7 +2,10 @@
 .venv-graphrag/
 .venv-lightrag/
 data/raw/
-data/interim/
+data/interim/*
+!data/interim/k1/
+data/interim/k1/*
+!data/interim/k1/demo-v2/
 data/processed/local/
 __pycache__/
 *.pyc
@@ -21,7 +24,7 @@ data/corpora/
 tmp/
 
 # Generated K1 chunk packages (python -m graph_builder.corpus k1 ... and scripts/export_k1_ops_rebuild.py write under ignored
-# data/interim/ or a corpus folder). A package kept for review is regenerated, never edited by hand.
+# data/interim/ or a corpus folder). The public demo-v2 package is tracked above; other packages are regenerated.
 data/processed/k1/
 
 # Rendered copies of the project report; the Markdown source is tracked

@@ -1,0 +1,329 @@
+{
+  "config": {
+    "corpus": {
+      "allowed_hosts": [],
+      "analysis": {
+        "bad_char_rate": 0.02,
+        "foreign_letter_rate": 0.08,
+        "hidden_text_ratio": 0.5,
+        "hybrid_image_coverage": 0.15,
+        "invalid_vietnamese_rate": 0.2,
+        "min_profile_words": 15,
+        "min_text_chars": 30,
+        "scan_image_coverage": 0.05,
+        "vector_text_paths": 400
+      },
+      "chunking": {
+        "max_chars": 1500,
+        "strategy": "paragraph"
+      },
+      "document_timeout": 3600,
+      "filters": {
+        "frequency": 0.5,
+        "keep_line_patterns": [
+          "\\b(?:Vis\\.|Temp|Pressure|Wind|Gusts):"
+        ],
+        "margin_band": 0.08,
+        "running_block_alignment_lines": 0.5,
+        "running_block_max_gap_lines": 1.0,
+        "running_line_fragment_gap_lines": 3.0
+      },
+      "limits": {
+        "max_bytes": 209715200,
+        "max_pages": 3000
+      },
+      "ocr": {
+        "confidence_threshold": 0.5,
+        "engine": "rapidocr",
+        "languages": [
+          "en"
+        ],
+        "model_size": "small",
+        "scale": 2.5
+      },
+      "quality": {
+        "min_ocr_page_chars": 40,
+        "review_foreign_letter_rate": 0.05,
+        "review_invalid_vietnamese_rate": 0.08
+      },
+      "segment_pages": 40,
+      "table_mode": "fast"
+    },
+    "k1": {
+      "document_context": {
+        "document_types": [
+          "eowr"
+        ],
+        "pages": 1,
+        "well_patterns": [
+          "(?m)^[ \\t]*(?:.*\\bWell[ \\t]+)?([A-Z]{1,4}-\\d{1,3}|\\d{1,3}-\\d{1,3})[ \\t]*$"
+        ]
+      },
+      "document_types": {
+        "default": "other",
+        "rules": [
+          {
+            "document_type": "eowr",
+            "pattern": "_eowr$"
+          },
+          {
+            "document_type": "daily_report",
+            "pattern": "dailyreport"
+          },
+          {
+            "document_type": "casing_report",
+            "pattern": "casinginforpt"
+          },
+          {
+            "document_type": "survey_report",
+            "pattern": "directional|survey"
+          },
+          {
+            "document_type": "drilling_plan",
+            "pattern": "drillingplan"
+          },
+          {
+            "document_type": "permit",
+            "pattern": "permit"
+          }
+        ]
+      },
+      "forms": {
+        "generic": false,
+        "minimum_label_share": 0.4,
+        "template": "configs/corpus/rimbase_form_template.json"
+      },
+      "report_context": {
+        "date_patterns": [
+          "Report For\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2})",
+          "Graphical Summary\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2})"
+        ],
+        "document_types": [
+          "daily_report"
+        ],
+        "well_patterns": [
+          "Well (?:ID|Name):\\s*([A-Z0-9][A-Za-z0-9-]*\\d[A-Za-z0-9-]*)"
+        ]
+      },
+      "table_rules": {
+        "operations_summary": {
+          "document_types": [
+            "daily_report"
+          ],
+          "recognition": {
+            "annotation_max_tokens": 12,
+            "annotation_min_gap_em_title": 3.0,
+            "phrase_gap_em_title": 0.8,
+            "title_header_gap_em_header": 1.0
+          },
+          "schema": {
+            "annotation_kinds": [
+              {
+                "kind": "records_not_printed",
+                "pattern": "^(\\d+) records? not printed$",
+                "sample": "2 records not printed"
+              }
+            ],
+            "columns": [
+              {
+                "kind": "time",
+                "label": "From"
+              },
+              {
+                "kind": "time",
+                "label": "To"
+              },
+              {
+                "kind": "hours",
+                "label": "Elapsed"
+              },
+              {
+                "kind": "depth",
+                "label": "End MD(ft)"
+              },
+              {
+                "kind": "code",
+                "label": "Code"
+              },
+              {
+                "kind": "text",
+                "label": "Operations Description"
+              },
+              {
+                "kind": "mark",
+                "label": "Non-Prod"
+              }
+            ],
+            "mark": {
+              "glyph": "X",
+              "lookalikes": "×✓✔✗✘√•*■●☐☑☒"
+            },
+            "patterns": {
+              "code": "^[A-Za-z][A-Za-z0-9/&_-]*$",
+              "depth": "^-?\\d[\\d,]*(?:\\.\\d+)?$",
+              "hours": "^\\d{1,2}\\.\\d{2}$",
+              "time": "^(\\d{1,2}):([0-5]\\d)$"
+            },
+            "title_words": [
+              "Operations",
+              "Summary"
+            ]
+          },
+          "tolerances": {
+            "band_margin_em_header": 1.119821,
+            "code_zone_extension": 0.5,
+            "continuation_indent_em_header": 0.447928,
+            "docling_overlap": 0.5,
+            "elapsed_tolerance_minutes": 1.0,
+            "line_gap_em_header": 0.55991,
+            "section_title": {
+              "centre_tolerance_page_width": 0.019608,
+              "max_words": 4,
+              "word_pattern": "^[A-Z][A-Za-z/&-]*$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "context_coverage": {
+    "gdr1153_68-32_eowr": {
+      "chunks": 134,
+      "with_context": 134
+    },
+    "gdr1295_56-32_eowr": {
+      "chunks": 246,
+      "with_context": 246
+    },
+    "gdr882-ak3-appx-27-6-dailyreportdetailrpt-nocost-f5e766b8": {
+      "chunks": 290,
+      "with_context": 290
+    },
+    "gdr882-ak3-appx-28-6-dailyreportdetailrpt-160920-4f05215f": {
+      "chunks": 328,
+      "with_context": 328
+    },
+    "gdr882-ak3-appx-29-6-dailyreportgraphicalrpt-160-41b0c1e4": {
+      "chunks": 55,
+      "with_context": 55
+    },
+    "gdr882-ak3-appx-30-6-dailyreportsummaryrpt-16092-62efbee0": {
+      "chunks": 308,
+      "with_context": 308
+    },
+    "gdr882_ak3_eowr": {
+      "chunks": 61,
+      "with_context": 61
+    }
+  },
+  "corpus_fingerprint": "e99d077b7d5ffcb5",
+  "counts": {
+    "chunks": 1431,
+    "files": 8,
+    "forms": 94,
+    "pages": 302,
+    "parents": 1139,
+    "tables": 292
+  },
+  "documents": [
+    {
+      "chunks": 134,
+      "doc_id": "gdr1153_68-32_eowr",
+      "document_type": "eowr",
+      "file_id": "fa9246ba468a5dc8e",
+      "forms": 13,
+      "pages": 40,
+      "sha256": "a9246ba468a5dc8ecd28fbcd98063d5fafb737c3d9bb995ed147056a9d98d5cc",
+      "tables": 29
+    },
+    {
+      "chunks": 246,
+      "doc_id": "gdr1295_56-32_eowr",
+      "document_type": "eowr",
+      "file_id": "f95be3fe8e669bc39",
+      "forms": 0,
+      "pages": 86,
+      "sha256": "95be3fe8e669bc39bc1b0e688b565584032d3c8ac0c227870870c384552704b3",
+      "tables": 66
+    },
+    {
+      "chunks": 9,
+      "doc_id": "gdr882-ak3-appx-23-5-nonproductivetimerpt-160927-f6b0f3f1",
+      "document_type": "other",
+      "file_id": "ff6b0f3f13c5707ee",
+      "forms": 0,
+      "pages": 2,
+      "sha256": "f6b0f3f13c5707eeaf4fa95344b6e7babd23c581a86a6e73eb81d1bde26211c7",
+      "tables": 2
+    },
+    {
+      "chunks": 290,
+      "doc_id": "gdr882-ak3-appx-27-6-dailyreportdetailrpt-nocost-f5e766b8",
+      "document_type": "daily_report",
+      "file_id": "ff5e766b8670b35da",
+      "forms": 27,
+      "pages": 45,
+      "sha256": "f5e766b8670b35daeb2b92b091aa3d19c8d5f7969a7b86a1dda243e42aab67a0",
+      "tables": 59
+    },
+    {
+      "chunks": 328,
+      "doc_id": "gdr882-ak3-appx-28-6-dailyreportdetailrpt-160920-4f05215f",
+      "document_type": "daily_report",
+      "file_id": "f4f05215feea85339",
+      "forms": 27,
+      "pages": 46,
+      "sha256": "4f05215feea85339d2408ffa2736fed617a2c0efc56b930728c368df8f2dfdd7",
+      "tables": 82
+    },
+    {
+      "chunks": 55,
+      "doc_id": "gdr882-ak3-appx-29-6-dailyreportgraphicalrpt-160-41b0c1e4",
+      "document_type": "daily_report",
+      "file_id": "f41b0c1e42cd79364",
+      "forms": 0,
+      "pages": 27,
+      "sha256": "41b0c1e42cd79364ea87f9f6db9d00f8405a6d0ba6d2694ecf16ebb57e3fb8a4",
+      "tables": 0
+    },
+    {
+      "chunks": 308,
+      "doc_id": "gdr882-ak3-appx-30-6-dailyreportsummaryrpt-16092-62efbee0",
+      "document_type": "daily_report",
+      "file_id": "f62efbee00767a3e7",
+      "forms": 27,
+      "pages": 27,
+      "sha256": "62efbee00767a3e735dbbb210376f0e3faa116fae011b5e0be1a85a91995a9d7",
+      "tables": 48
+    },
+    {
+      "chunks": 61,
+      "doc_id": "gdr882_ak3_eowr",
+      "document_type": "eowr",
+      "file_id": "f673c77409ffeafb7",
+      "forms": 0,
+      "pages": 29,
+      "sha256": "673c77409ffeafb77821fc67df412e46962162a42a34808ea2e98bb1f627befb",
+      "tables": 6
+    }
+  ],
+  "form_conflicts": [],
+  "format": "K1",
+  "geometry_pdf_points": 0.01,
+  "held_back": [],
+  "identity": "6c0006a0652efe6a01198dabeb2445177c3b25f0e48b3b26f1e348d52aa62f9f",
+  "ocr": {
+    "engine": "rapidocr",
+    "models": {
+      "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    },
+    "runtime": {
+      "onnxruntime": "1.31.1",
+      "rapidocr": "3.10.0"
+    }
+  },
+  "pages_without_context": [],
+  "schema_version": 1
+}
