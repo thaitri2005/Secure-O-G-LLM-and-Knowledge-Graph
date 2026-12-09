@@ -1125,3 +1125,10 @@ Tri asked for the whole project to be gone over before people are put in front o
 - Existing measurements (`E32` to `E34`) remain recorded as `demo-v2` runs; they are not relabelled.
 - All new Track B runs, variants (`configs/graphrag/variants/`), and the expert pilot target `demo-v3`.
 - Re-running `E32` (31 prototype questions) on `demo-v3` awaits either `demo-v3.zip` locally or pointing at Hung's Tailscale store with a model endpoint.
+
+**B-F88 (finding; Track B engine and FastAPI read path verified live against Hung's `demo-v3` stores over Tailscale, 9 December 2026).** From Tri's Windows laptop through the private tailnet (read-only against Hung's PostgreSQL and Neo4j, zero writes to the shared store, no model calls):
+
+- **`engine_from_stores`:** loaded `demo-v3` cleanly — 1,470 chunks (435 end-of-well, 1,035 daily), 161 events, 206 facts, 5 wells (`56-32`, `68-32`, `AK-3`, `TG-2`, `TG-4`).
+- **Cross-store integrity:** 206/206 facts and 161/161 events resolve to chunks in PostgreSQL (0 missing); 58/58 recorded event-graph plans (`E28`, `E28_heldout`) replay cleanly on the live Neo4j events.
+- **FastAPI read path:** `/v1/health`, `/v1/files` (8 files), `/v1/wells` (5 wells), `/v1/wells/AK-3`, `/v1/wells/AK-3/events` (161 events), `/v1/chunks/{id}`, and `/v1/files/{id}/pages/{n}` all returned HTTP 200.
+- **RBAC over live `demo-v3`:** restricting cost/AFE chunks (`fa9246ba468a5dc8e:t8:c0`) via `AccessPolicy` returned 404 for `drilling_engineer` and 200 for `finance_controller`; `/v1/admin/questions` returned 403 for `drilling_engineer` and 200 for `executive`.
