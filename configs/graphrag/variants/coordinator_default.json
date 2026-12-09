@@ -1,8 +1,8 @@
 {
   "name": "coordinator_default",
-  "description": "4-lane coordinator with fallback allowed on K1 demo-v2",
+  "description": "4-lane coordinator with fallback allowed on K1 demo-v3",
   "profile": "qwen3-8b.local",
   "suite": "full",
-  "k1": "data/interim/k1/demo-v2",
+  "k1": "data/interim/k1/demo-v3",
   "no_embeddings": false
 }

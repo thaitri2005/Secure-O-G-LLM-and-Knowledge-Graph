@@ -1119,3 +1119,9 @@ Tri asked for the whole project to be gone over before people are put in front o
 - **Selection rationale & license audit (`docs/tracks/B-graphrag/SELECTION_RATIONALE.md`):** consolidated criteria matrices for LLMs (<= 8B), retrievers, GraphRAG architectures, English-first scope, and zero-AGPL runtime audit.
 - **Plug-and-play research variants (`configs/graphrag/variants/`, `docs/RESEARCH_BENCHMARKING_GUIDE.md`, `bench run --variant`):** swappable model/pipeline configs for A/B experiments.
 - **RBAC consumer filter (`graphrag/rbac.py`, `Engine.for_role()`, `coordinator.answer(..., role=...)`, `backend/app.py`, `backend/service.py`):** fail-closed `AccessPolicy.from_sidecars()` verification, pre-ranking filtering across chunks/facts/events, `X-User-Role` HTTP enforcement on all read & admin routes, and zero-leakage adversarial tests (`tests/test_graphrag_rbac.py`). Fixed `BM25._stats` division-by-zero when a role has zero allowed chunks.
+
+**B-D52 (decision; Track B adopts `demo-v3` on the shared stores, accepting Track C `C-D09`, 9 December 2026).** Track A's `demo-v3` (1,470 chunks, 302 pages, 127 forms, 289 tables) passed `scripts/check_k1_graphrag_compat.py --expect-events 161` on Hung's Mac (161 events, 58/58 event plans, 206 facts mapped with zero missing chunks, BM25 hit@5 0.913) and improves Track A table accuracy (401/401 exact numeric cells, 0/101 multipage activity rows dropped).
+
+- Existing measurements (`E32` to `E34`) remain recorded as `demo-v2` runs; they are not relabelled.
+- All new Track B runs, variants (`configs/graphrag/variants/`), and the expert pilot target `demo-v3`.
+- Re-running `E32` (31 prototype questions) on `demo-v3` awaits either `demo-v3.zip` locally or pointing at Hung's Tailscale store with a model endpoint.

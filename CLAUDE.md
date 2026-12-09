@@ -66,7 +66,7 @@ python -m unittest discover -s tests                       # everything; store a
 python -m unittest discover -s tests -p "test_graphrag*.py" # the engine
 python -m unittest discover -s tests -p "test_backend*.py"  # the backend
 cd frontend; npm test; npm run dev:examples                 # the application on example answers, no server
-python platform/run_release.py data/interim/k1/demo-v2      # load a report package into the stores; --skip-vectors with no embedding server
+python platform/run_release.py data/interim/k1/demo-v3      # load a report package into the stores; --skip-vectors with no embedding server
 python -m graphrag.bench check <profile>                    # is this model usable here? then: run, compare
 docker compose -f platform/docker-compose.yml --profile app --profile demo up -d --build   # the whole application, with a stub model
 python deploy/smoke_test.py --url <address> --user team     # check a running application from outside; --quick asks no question
@@ -90,7 +90,7 @@ Every run up to E31 was made on a borrowed desktop (RTX 4080 SUPER 16 GB, Window
 
 - **Chunk IDs** follow specification §5.11 as K1 version 1 writes them, for example `f62efbee00767a3e7:s6:c0` (D-54). The engine also reads version 0's `<doc_id>#c0005`.
 - **Committed data:** `data/processed/gdr_chunks_full.jsonl` holds three end-of-well reports as K1 version 0 chunks (372 chunks; AK-3 is `gdr882_ak3_eowr`). Gold data for the prototype's 31 questions is in `prototype/gold/`.
-- **Report packages are never committed** (B-F56). They live in ignored `data/interim/k1/`; set `GRAPHRAG_K1_CHUNKS` to a package's folder when more than one is there. The demo package `demo-v2` (three end-of-well reports, AK-3's daily reports) is built with `python scripts/build_k1_demo_release.py --raw data/raw --models data/interim/ocr_models`; from nothing it takes about 75 minutes ([all the steps](docs/tracks/B-graphrag/next-runs.md#building-the-demo-package-from-nothing-on-linux)). It has 1,431 chunks built on the laptop and 1,432 built on Linux, so a record names the release ID.
+- **Report packages are never committed** (B-F56). They live in ignored `data/interim/k1/`; set `GRAPHRAG_K1_CHUNKS` to a package's folder when more than one is there. The active demo package on the shared stores is `demo-v3` (1,470 chunks, B-D52 / C-D09; earlier E32–E34 runs used `demo-v2`). A record always names the release ID.
 - **The fact graph** the stores load is `graphrag/results/E32_fact_graph_v2.graph.json` (206 facts, every one on a passage of the demo package).
 - **Headline results so far**, all on questions written by the team, are in the [experiment register](docs/experiments/README.md) and in the "Best scores" row of the [Track B log](docs/tracks/B-graphrag/log.md#current-state). The baseline to reproduce is E17: 28/31 on the prototype's questions with Qwen3-8B.
 - **PyMuPDF is AGPL** and must stay out of anything deployed; use `pypdfium2`.

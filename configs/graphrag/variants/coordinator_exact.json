@@ -1,9 +1,9 @@
 {
   "name": "coordinator_exact",
-  "description": "4-lane coordinator in exact mode (no passage fallback)",
+  "description": "4-lane coordinator in exact mode (no passage fallback) on K1 demo-v3",
   "profile": "qwen3-8b.local",
   "suite": "full",
   "mode": "exact",
-  "k1": "data/interim/k1/demo-v2",
+  "k1": "data/interim/k1/demo-v3",
   "no_embeddings": true
 }

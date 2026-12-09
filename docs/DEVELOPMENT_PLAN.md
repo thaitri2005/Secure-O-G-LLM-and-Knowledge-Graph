@@ -14,7 +14,7 @@ This plan schedules the [specification](PROJECT_DESIGN.md). It adds no scope of 
 
 | Part | State | More |
 |---|---|---|
-| Reading the reports (Khai) | The demo package builds with one command, and was rebuilt from nothing on Linux: AK-3, 56-32 and 68-32 end-of-well reports and AK-3's daily reports, 302 pages. Reading options measured and set (E62). Track A's gates are proposed, not accepted ([criteria](tracks/A-ingestion/ACCEPTANCE_CRITERIA.md), [evidence](tracks/A-ingestion/EXTRACTION_AND_EVALUATION_EVIDENCE.md)); a candidate package `demo-v3` scores better on numbers and is not yet the demo | [Track A log](tracks/A-ingestion/log.md) |
+| Reading the reports (Khai) | The demo package builds with one command: AK-3, 56-32 and 68-32 end-of-well reports and AK-3's daily reports, 302 pages. Reading options measured and set (E62). Track A's gates are proposed, not accepted ([criteria](tracks/A-ingestion/ACCEPTANCE_CRITERIA.md), [evidence](tracks/A-ingestion/EXTRACTION_AND_EVALUATION_EVIDENCE.md)); `demo-v3` (1,470 chunks) is now the active package on the shared stores (C-D09, B-D52) | [Track A log](tracks/A-ingestion/log.md) |
 | Stores (Hung) | PostgreSQL with pgvector and Neo4j. One command loads a package and checks each step: 161 events, 206 facts, and now a vector for every chunk, searched inside the database. They restart by themselves and report their health | [platform/README.md](../platform/README.md) |
 | Engine (Tri) | A coordinator over four lanes: passages, well facts, events, reasoning about causes. Reads files or the stores. A bench checks a model, runs the measurement suite and compares runs. The baseline is reproduced on a second machine and the reasoning lane is measured; the coordinator is measured against hand-routed runs on one question set per lane (E33). All on questions the team wrote | [graphrag/README.md](../graphrag/README.md) |
 | Application (Tri, Hung) | A FastAPI backend and a React frontend for non-developers, a question log that exports a test set, one shared password, all as containers. Built for one model slot: questions take turns, failures are logged and told plainly, a monitor and a backup copy are ready to switch on | [backend](../backend/README.md), [frontend](../frontend/README.md), [deploy](../deploy/README.md) |
@@ -246,7 +246,7 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 | # | Do |
 |---|---|
 | S1 | Follow the runbook sections 1 to 9: stores, the package with its vectors, the application behind the password, the smoke test from outside |
-| S2 | Set `BACKEND_PUBLIC_RELEASES=demo-v2` if the model is a hosted one; set the model time limits for the model in use |
+| S2 | Set `BACKEND_PUBLIC_RELEASES=demo-v3` if the model is a hosted one; set the model time limits for the model in use |
 | S3 | Switch on the backup with its copy off the server, run the restore check once, and start the monitor from another machine (runbook sections 11 and 12) |
 | S4 | Hand the address and the password to the people the supervisor names |
 
@@ -255,7 +255,7 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 | # | Do |
 |---|---|
 | G1 | An expert's set through both paths: `python -m graphrag.coordinator answer --questions graphrag/gold/<set>.json --k1 --name <set>`, and the same set through the application with `deploy/ask_set.py`. Confirm or drop the coordinator (D-64) |
-| G2 | The whole standing measurement, only if a GPU score on the team's questions is wanted: `python -m graphrag.bench run qwen3-8b.local --suite full --k1 data/interim/k1/demo-v2` (B-D51). Run the judge's calibration on the same session |
+| G2 | The whole standing measurement, only if a GPU score on the team's questions is wanted: `python -m graphrag.bench run qwen3-8b.local --suite full --k1 data/interim/k1/demo-v3` (B-D51, B-D52). Run the judge's calibration on the same session |
 
 ### 7.5 Known open items
 
