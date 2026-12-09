@@ -21,6 +21,8 @@ One per stint, for the supervisor, in their own folder: [stints/](stints/README.
 
 ## Slides
 
+**Current: [`slides/STATUS_2026-12-09.pptx`](slides/STATUS_2026-12-09.pptx)**: seven slides for a five-minute status talk to the advisors, with speaker notes. It starts from the engineers' problem, then shows the application, the architecture as the code runs it on 9 December (reader, stores, coordinator with four lanes, FastAPI and web app), results, what was asked on 25 November and where each item stands, and what the team needs. Every number comes from the [9 December stint report](stints/STINT_REPORT_2026-12-09.md); change both together. Shapes are native and editable. Rebuild with `python scripts/build_status_deck.py` (images in `slides/assets/`).
+
 [`slides/ARCHITECTURE_TODAY_2026-11-12.pdf`](slides/ARCHITECTURE_TODAY_2026-11-12.pdf): six slides, "GraphRAG Architecture Today", made in Canva after the [9 November meeting](../requirements/supervisor-meeting-2026-11-09.md) asked for two or three slides of architecture instead of long text, for the professor's review. They show the system as it was then: three parts joined by files. The diagrams of the current stint report replace them.
 
 ## Historical: progress report, 27 October 2026
