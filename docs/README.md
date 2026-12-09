@@ -45,6 +45,8 @@ Each kind of fact has one home. Other documents link to it and do not copy it.
 | [tracks/](tracks/README.md) | Each track's log, its notes to the other tracks, and working plans |
 | [experiments/](experiments/README.md) | Experiment records and the register |
 | [EXPERT_PILOT.md](EXPERT_PILOT.md) | How a person's answers become a test the engine runs: marks in the application, a sheet, one command |
+| [EVALUATION_AND_TRUST_SPEC.md](EVALUATION_AND_TRUST_SPEC.md) | Evaluation as a first-class component, hybrid human + calibrated judge methodology, trust at scale (selective accuracy vs. silent error), explainability contract, and red-team defense Q&A |
+| [RESEARCH_BENCHMARKING_GUIDE.md](RESEARCH_BENCHMARKING_GUIDE.md) | How to plug in a fine-tuned model or pipeline variant and run paired statistical A/B comparisons |
 | [reports/](reports/README.md) | [Stint reports](reports/stints/README.md), the [project report of 9 November](reports/PROJECT_REPORT_2026-11-09.md), slides, the resource plan |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | The public data: BSEE well files, end-of-well and daily drilling reports |
 | [references.md](references.md) | Papers, GraphRAG repositories and model candidates |

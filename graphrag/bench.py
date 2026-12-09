@@ -781,14 +781,23 @@ def report(results_dir: Path | None = None, out_json: Path | None = None) -> str
         ])
     b5 = next((x for x in reversed(ablation) if x.get("present")), None)
     scale = []
+    silent_scale = []
     if b5 and b5["n"] > 0:
         defect = 1.0 - b5["accuracy"]
         lo, hi = b5["wilson_ci"]
         scale = project_scale_reliability(defect, 1.0 - hi, 1.0 - lo)
+        if b5.get("silent_wrong_value_rate") is not None:
+            sw_lo, sw_hi = b5["silent_wrong_wilson_ci"]
+            silent_scale = project_scale_reliability(b5["silent_wrong_value_rate"], sw_lo, sw_hi)
     scale_rows = [
         [f"{s['volume']:,}", f"{s['expected_defects']}", f"[{s['ci_low_defects']}, {s['ci_high_defects']}]",
          f"{s['reliability_pct']:.2f}%"]
         for s in scale
+    ]
+    silent_rows = [
+        [f"{s['volume']:,}", f"{s['expected_defects']}", f"[{s['ci_low_defects']}, {s['ci_high_defects']}]",
+         f"{s['reliability_pct']:.2f}%"]
+        for s in silent_scale
     ]
     sections = [
         "### Track B Progressive Ablation (B0 -> B5)\n\n"
@@ -797,13 +806,21 @@ def report(results_dir: Path | None = None, out_json: Path | None = None) -> str
         + table(["Stage", "Right", "Retrieval miss", "Routing miss", "Abstention", "Wrong value", "Unsupported"], err_rows),
     ]
     if scale_rows:
+        sel = f"{b5['selective_accuracy']:.1%}" if b5.get("selective_accuracy") is not None else "-"
         sections.append(
-            f"### Scale Reliability Projection (from {b5['stage']}: {b5['correct']}/{b5['n']})\n\n"
-            + table(["Queries", "Expected wrong", "95% CI wrong", "Reliability"], scale_rows)
+            f"### Scale Reliability Projection (from {b5['stage']}: {b5['correct']}/{b5['n']}, "
+            f"selective accuracy {sel} when answering)\n\n"
+            + table(["Queries", "Expected misses (incl. safe abstention)", "95% CI misses", "Overall accuracy"], scale_rows)
+        )
+    if silent_rows:
+        sections.append(
+            f"### Silent Wrong-Value Risk at Scale (from {b5['stage']}: {b5['wrong_values']}/{b5['n']} wrong values)\n\n"
+            + table(["Queries", "Expected silent wrong values", "95% CI wrong values", "No-wrong-value rate"], silent_rows)
         )
     if out_json is not None:
         out_json.parent.mkdir(parents=True, exist_ok=True)
-        out_json.write_text(json.dumps({"ablation": ablation, "scale_projection": scale}, indent=2), encoding="utf-8")
+        out_json.write_text(json.dumps({"ablation": ablation, "scale_projection": scale,
+                                        "silent_wrong_projection": silent_scale}, indent=2), encoding="utf-8")
     return "\n\n".join(sections)
 
 
@@ -860,7 +877,8 @@ def evaluate_gates(
             if fpath.is_file():
                 val = _extract_gate_metric(json.loads(fpath.read_text(encoding="utf-8")), metric)
         elif gid == "b10-rbac-zero-leakage":
-            val = 0.0 if (root / "tests" / "test_graphrag_rbac.py").is_file() else None
+            from .rbac import run_zero_leakage_check
+            val = float(run_zero_leakage_check()["leaked_records"])
 
         if val is None:
             status = "NOT MEASURED"

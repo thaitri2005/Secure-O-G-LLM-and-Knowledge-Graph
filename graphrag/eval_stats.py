@@ -107,6 +107,12 @@ def summarize_run(result: dict[str, Any]) -> dict[str, Any]:
     k = sum(1 for r in rows if r.get("correct")) if rows else int(result.get("correct") or result.get("correct_total") or 0)
     ci_low, ci_high = wilson_interval(k, n)
     answered = [r for r in rows if r.get("status") == "answered"]
+    answered_correct = sum(1 for r in answered if r.get("correct"))
+    sel_acc = (answered_correct / len(answered)) if answered else None
+    sel_ci = wilson_interval(answered_correct, len(answered)) if answered else (0.0, 0.0)
+    wrong_vals = sum(1 for r in rows if r.get("no_wrong_values") is False)
+    silent_wrong_rate = (wrong_vals / len(rows)) if rows else None
+    silent_wrong_ci = wilson_interval(wrong_vals, len(rows)) if rows else (0.0, 0.0)
     cited_ok = sum(1 for r in answered if r.get("citations_supported") is True)
     no_wrong = sum(1 for r in rows if r.get("no_wrong_values") is True)
     taxonomy = Counter(classify_error(r) for r in rows)
@@ -120,6 +126,12 @@ def summarize_run(result: dict[str, Any]) -> dict[str, Any]:
         "accuracy": (k / n) if n else 0.0,
         "wilson_ci": (ci_low, ci_high),
         "answered": len(answered),
+        "coverage": (len(answered) / n) if n else 0.0,
+        "selective_accuracy": sel_acc,
+        "selective_wilson_ci": sel_ci,
+        "wrong_values": wrong_vals,
+        "silent_wrong_value_rate": silent_wrong_rate,
+        "silent_wrong_wilson_ci": silent_wrong_ci,
         "citations_supported_rate": (cited_ok / len(answered)) if answered else None,
         "no_wrong_values_rate": (no_wrong / len(rows)) if rows else None,
         "error_taxonomy": dict(taxonomy),

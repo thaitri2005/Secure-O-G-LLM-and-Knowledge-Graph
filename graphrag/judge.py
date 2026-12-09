@@ -67,6 +67,8 @@ def judge_run(
             existing[str(v["id"])] = v
 
     profile = load_profile(profile_spec)
+    answer_model = str(data.get("model") or (data.get("roles") or {}).get("answer", {}).get("model") or "")
+    same_model_bias_warning = bool(answer_model and answer_model.lower() == str(profile["model"]).lower())
     client = ModelClient(profile_endpoint(profile), profile["model"])
     verdicts: list[dict[str, Any]] = []
     for row in rows:
@@ -94,7 +96,14 @@ def judge_run(
         out_path.write_text(json.dumps({"run": str(run_path), "profile": profile_spec, "verdicts": verdicts}, indent=2),
                             encoding="utf-8")
 
-    payload = {"run": str(run_path), "profile": profile_spec, "verdicts": verdicts}
+    payload = {
+        "run": str(run_path),
+        "profile": profile_spec,
+        "judge_model": profile["model"],
+        "answer_model": answer_model or None,
+        "same_model_bias_warning": same_model_bias_warning,
+        "verdicts": verdicts,
+    }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload
