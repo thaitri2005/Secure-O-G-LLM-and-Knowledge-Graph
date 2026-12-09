@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 410" width="1240" height="410" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-label="Evaluation as a first-class component: three-tier hybrid methodology">
+<title>Evaluation as a first-class component: three-tier hybrid methodology</title>
+<defs><marker id="head-5d6d85" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6d85"/></marker></defs>
+<rect width="1240" height="410" fill="#ffffff"/>
+<text x="620" y="30" font-size="15" font-weight="700" fill="#0f1e33" text-anchor="middle">Evaluation as a major component (D-70, D-72, D-73): code first, human gold anchor, calibrated judge</text>
+<rect x="20" y="56" width="370" height="236" rx="14" fill="#dcf5e8" stroke="#14734a" stroke-width="2"/>
+<path d="M20,96 v-26 a14,14 0 0 1 14,-14 h342 a14,14 0 0 1 14,14 v26 z" fill="#14734a"/>
+<circle cx="44" cy="76" r="12" fill="#fff"/>
+<text x="44" y="81" font-size="14" font-weight="800" fill="#14734a" text-anchor="middle">1</text>
+<text x="64" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Tier 1: Deterministic code</text>
+<text x="376" y="82" font-size="14" font-weight="600" fill="#fff" text-anchor="end">Free, exact</text>
+<rect x="38" y="110" width="334" height="72" rx="10" fill="#fff" stroke="#14734a" stroke-width="1.5"/>
+<text x="205.0" y="133.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Exact rules &amp; provenance</text>
+<text x="205.0" y="150.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">numbers (exact int / 0.5% dec), dates,</text>
+<text x="205.0" y="166.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">event totals, citation &amp; quote checks</text>
+<rect x="38" y="198" width="334" height="76" rx="10" fill="#fff" stroke="#14734a" stroke-width="1.5"/>
+<text x="205.0" y="223.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Automated gates &amp; error taxonomy</text>
+<text x="205.0" y="240.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">10 Track B gates (bench gate)</text>
+<text x="205.0" y="256.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">retrieval / routing / abstention / wrong value</text>
+<rect x="430" y="56" width="370" height="236" rx="14" fill="#e6effe" stroke="#1d5fd6" stroke-width="2"/>
+<path d="M430,96 v-26 a14,14 0 0 1 14,-14 h342 a14,14 0 0 1 14,14 v26 z" fill="#1d5fd6"/>
+<circle cx="454" cy="76" r="12" fill="#fff"/>
+<text x="454" y="81" font-size="14" font-weight="800" fill="#1d5fd6" text-anchor="middle">2</text>
+<text x="474" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Tier 2: Human / Expert gold</text>
+<text x="786" y="82" font-size="14" font-weight="600" fill="#fff" text-anchor="end">Quality anchor</text>
+<rect x="448" y="110" width="334" height="72" rx="10" fill="#fff" stroke="#1d5fd6" stroke-width="1.5"/>
+<text x="615.0" y="133.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Track A: 42 blind human-verified cases</text>
+<text x="615.0" y="150.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">source PDF renders checked blind;</text>
+<text x="615.0" y="166.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">demo-v2 vs demo-v3 &amp; local holdout</text>
+<rect x="448" y="198" width="334" height="76" rx="10" fill="#fff" stroke="#1d5fd6" stroke-width="1.5"/>
+<text x="615.0" y="223.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Track B: UI marks -&gt; frozen gold</text>
+<text x="615.0" y="240.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">EXPERT_PILOT.md + graphrag.expert;</text>
+<text x="615.0" y="256.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">simulated sets never called expert eval</text>
+<rect x="840" y="56" width="380" height="236" rx="14" fill="#eee9fb" stroke="#6b46c1" stroke-width="2"/>
+<path d="M840,96 v-26 a14,14 0 0 1 14,-14 h352 a14,14 0 0 1 14,14 v26 z" fill="#6b46c1"/>
+<circle cx="864" cy="76" r="12" fill="#fff"/>
+<text x="864" y="81" font-size="14" font-weight="800" fill="#6b46c1" text-anchor="middle">3</text>
+<text x="884" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Tier 3: Calibrated LLM judge</text>
+<text x="1206" y="82" font-size="14" font-weight="600" fill="#fff" text-anchor="end">Scale layer</text>
+<rect x="858" y="110" width="344" height="72" rx="10" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1030.0" y="133.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Structured rubric (free text &amp; causes)</text>
+<text x="1030.0" y="150.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">correctness, groundedness, completeness,</text>
+<text x="1030.0" y="166.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">unsupported claims; same-model bias guard</text>
+<rect x="858" y="198" width="344" height="76" rx="10" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1030.0" y="223.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Statistical calibration &amp; bounds</text>
+<text x="1030.0" y="240.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Cohen&#x27;s kappa, sensitivity, specificity,</text>
+<text x="1030.0" y="256.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Rogan-Gladen + 95% bootstrap CI</text>
+<path d="M390,174 L428,174" fill="none" stroke="#5d6d85" stroke-width="2.2" marker-end="url(#head-5d6d85)"/>
+<path d="M800,174 L838,174" fill="none" stroke="#5d6d85" stroke-width="2.2" marker-end="url(#head-5d6d85)"/>
+<rect x="20" y="314" width="1200" height="76" rx="12" fill="#fff1da" stroke="#a45a06" stroke-width="1.8"/>
+<text x="620" y="342" font-size="14" font-weight="700" fill="#0f1e33" text-anchor="middle">Plug-and-Play Benchmarking Platform (D-73): graphrag.bench + configs/graphrag/variants/</text>
+<text x="620" y="368" font-size="12.5" font-weight="400" fill="#33445c" text-anchor="middle">Swap fine-tuned LLMs or graph variants -&gt; run suite -&gt; paired McNemar&#x27;s test + 95% Wilson/bootstrap CIs + 1k-100k scale projection</text>
+</svg>

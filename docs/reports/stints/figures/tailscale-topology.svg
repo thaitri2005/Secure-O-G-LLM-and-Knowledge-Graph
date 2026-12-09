@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 360" width="1240" height="360" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-label="Current live shared store setup over Tailscale (9 December 2026)">
+<title>Current live shared store setup over Tailscale (9 December 2026)</title>
+<defs><marker id="head-6b46c1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b46c1"/></marker></defs>
+<rect width="1240" height="360" fill="#ffffff"/>
+<text x="620" y="30" font-size="15" font-weight="700" fill="#0f1e33" text-anchor="middle">Current live shared architecture (C-F12, C-D09, B-F88): demo-v3 served over private Tailscale mesh</text>
+<rect x="20" y="56" width="520" height="250" rx="14" fill="#dcf5e8" stroke="#14734a" stroke-width="2"/>
+<path d="M20,96 v-26 a14,14 0 0 1 14,-14 h492 a14,14 0 0 1 14,14 v26 z" fill="#14734a"/>
+<circle cx="44" cy="76" r="12" fill="#fff"/>
+<text x="44" y="81" font-size="14" font-weight="800" fill="#14734a" text-anchor="middle">1</text>
+<text x="64" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Hung&#x27;s Mac (M2, 16 GB) — Interim Host</text>
+<text x="526" y="82" font-size="14" font-weight="600" fill="#fff" text-anchor="end">Track C</text>
+<rect x="40" y="112" width="230" height="82" rx="10" fill="#fff" stroke="#14734a" stroke-width="1.5"/>
+<text x="155.0" y="132.625" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">PostgreSQL + pgvector</text>
+<text x="155.0" y="149.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">port 5434 (tailnet only)</text>
+<text x="155.0" y="165.625" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">demo-v3: 1,470 chunks &amp; vectors</text>
+<text x="155.0" y="182.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">302/302 pages rebuilt</text>
+<rect x="290" y="112" width="230" height="82" rx="10" fill="#fff" stroke="#14734a" stroke-width="1.5"/>
+<text x="405.0" y="132.625" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Neo4j 5.26 + APOC</text>
+<text x="405.0" y="149.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">ports 7687 / 7474 (tailnet)</text>
+<text x="405.0" y="165.625" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">161 events (58/58 plans)</text>
+<text x="405.0" y="182.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">206 facts (0 missing chunks)</text>
+<rect x="40" y="212" width="480" height="74" rx="10" fill="#fff" stroke="#5d6d85" stroke-width="1.5"/>
+<text x="280.0" y="236.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Security &amp; optional next step</text>
+<text x="280.0" y="253.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Random passwords outside Git; containers bind 127.0.0.1 only</text>
+<text x="280.0" y="269.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Optional: llama-server Qwen3-8B on Metal port 8080 over tailnet</text>
+<rect x="580" y="140" width="130" height="84" rx="10" fill="#eee9fb" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="645.0" y="161.05" font-size="13" font-weight="700" fill="#0f1e33" text-anchor="middle">Tailscale</text>
+<text x="645.0" y="178.05" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">private mesh</text>
+<text x="645.0" y="195.05" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">tailnet only</text>
+<text x="645.0" y="212.05" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">no public port</text>
+<rect x="750" y="56" width="470" height="250" rx="14" fill="#e6effe" stroke="#1d5fd6" stroke-width="2"/>
+<path d="M750,96 v-26 a14,14 0 0 1 14,-14 h442 a14,14 0 0 1 14,14 v26 z" fill="#1d5fd6"/>
+<circle cx="774" cy="76" r="12" fill="#fff"/>
+<text x="774" y="81" font-size="14" font-weight="800" fill="#1d5fd6" text-anchor="middle">2</text>
+<text x="794" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="start">Teammates&#x27; Windows Machines</text>
+<text x="1206" y="82" font-size="14" font-weight="600" fill="#fff" text-anchor="end">Track A &amp; B</text>
+<rect x="770" y="112" width="430" height="82" rx="10" fill="#fff" stroke="#1d5fd6" stroke-width="1.5"/>
+<text x="985.0" y="140.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Tri&#x27;s laptop (Track B + FastAPI + RBAC)</text>
+<text x="985.0" y="157.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">engine_from_stores -&gt; demo-v3 verified live (B-F88)</text>
+<text x="985.0" y="173.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">HTTP /v1/* routes + X-User-Role RBAC checked (0 leaks)</text>
+<rect x="770" y="212" width="430" height="74" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="1.5"/>
+<text x="985.0" y="236.875" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">Khai&#x27;s machine (Track A)</text>
+<text x="985.0" y="253.375" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">k1_store.py compare verified 100% identical over tailnet</text>
+<text x="985.0" y="269.875" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Publishes versioned K1 zips + security_metadata sidecars</text>
+<path d="M540,182 L578,182" fill="none" stroke="#6b46c1" stroke-width="2.2" marker-end="url(#head-6b46c1)"/>
+<path d="M710,182 L748,182" fill="none" stroke="#6b46c1" stroke-width="2.2" marker-end="url(#head-6b46c1)"/>
+<rect x="20" y="330" width="18" height="14" rx="4" fill="#dcf5e8" stroke="#14734a" stroke-width="1.5"/>
+<text x="46" y="342" font-size="12.5" font-weight="400" fill="#33445c" text-anchor="start">shared stores (on request)</text>
+<rect x="239.4" y="330" width="18" height="14" rx="4" fill="#eee9fb" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="265.4" y="342" font-size="12.5" font-weight="400" fill="#33445c" text-anchor="start">private tailnet</text>
+<rect x="382.9" y="330" width="18" height="14" rx="4" fill="#e6effe" stroke="#1d5fd6" stroke-width="1.5"/>
+<text x="408.9" y="342" font-size="12.5" font-weight="400" fill="#33445c" text-anchor="start">engine &amp; API</text>
+<rect x="505.7" y="330" width="18" height="14" rx="4" fill="#dff3f4" stroke="#0e7c86" stroke-width="1.5"/>
+<text x="531.7" y="342" font-size="12.5" font-weight="400" fill="#33445c" text-anchor="start">ingestion</text>
+</svg>

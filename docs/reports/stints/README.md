@@ -4,7 +4,8 @@ One report per stint of one to two weeks: what was asked, what was done and by w
 
 | Stint | Report | State | Language |
 |---|---|---|---|
-| 10 to 27 November 2026 | [STINT_REPORT_2026-11-27.md](STINT_REPORT_2026-11-27.md) · [PDF](STINT_REPORT_2026-11-27.pdf): the second build designed, built and run with the real model; the coordinator and the answers about causes measured; the path for an expert's input | **Draft**, updated until the stint ends on 27 November | English |
+| 25 November to 9 December 2026 | [STINT_REPORT_2026-12-09.md](STINT_REPORT_2026-12-09.md) · [PDF](STINT_REPORT_2026-12-09.pdf): response to the 25 November advisor meeting — evaluation rigor, acceptance gates, calibrated judge, RBAC security by design, `demo-v3` live on Tailscale stores | **Draft** | English |
+| 10 to 27 November 2026 | [STINT_REPORT_2026-11-27.md](STINT_REPORT_2026-11-27.md) · [PDF](STINT_REPORT_2026-11-27.pdf): the second build designed, built and run with the real model; the coordinator and the answers about causes measured; the path for an expert's input | Sent | English |
 | 30 October to 5 November 2026 | [STINT_UPDATE_2026-11-05.md](STINT_UPDATE_2026-11-05.md): Track B's status for the supervisor, E23 to E29 | Sent | Vietnamese |
 
 ## Updating a report and its PDF

@@ -306,9 +306,169 @@ def expert_path() -> None:
     s.save("expert-path.svg")
 
 
+def rbac_flow() -> None:
+    s = new(1240, 390, "Security by design: role-based access enforced before ranking and context assembly")
+    s.text(620, 30, "Security by design (D-71): fail-closed role filtering before BM25, vectors, graphs or LLM context", 15, 700, INK)
+    s.box(20, 62, 220, 124, "1. Track A sidecar", ["security_metadata.jsonl", "bound by SHA-256 manifest", "3 tiers: technical, operational,", "confidential_financial"], TEAL_SOFT, TEAL, size=13)
+    s.box(276, 62, 220, 124, "2. Fail-closed verify", ["AccessPolicy.from_sidecars", "hash + row count checked", "any mismatch -> deny all", "(0 records visible)"], GREEN_SOFT, GREEN, size=13)
+    s.box(532, 62, 230, 124, "3. Pre-ranking filter", ["Engine.for_role(role)", "filters chunks, facts & events", "BEFORE BM25, pgvector,", "Neo4j or LLM prompt"], BLUE_SOFT, BLUE, size=13)
+    s.box(798, 62, 210, 124, "4. FastAPI routes", ["X-User-Role header", "chunks/pages -> 404 denied", "admin routes -> 403 denied", "0% cross-role leakage"], VIOLET_SOFT, VIOLET, size=13)
+    s.box(1042, 62, 178, 124, "5. Live gate", ["b10-rbac-zero-leakage", "6 adversarial probes", "run inside bench gate", "measured: 0 leaks"], AMBER_SOFT, AMBER, size=13)
+    for x1, x2 in ((240, 274), (496, 530), (762, 796), (1008, 1040)):
+        s.arrow([(x1, 124), (x2, 124)], colour=MUTED)
+
+    # Bottom role matrix
+    s.rect(20, 222, 1200, 146, PAGE, LINE, 12, 1.5)
+    s.text(40, 248, "Verified role enforcement on AK-3 cost/AFE records (demo-v3 live & test_graphrag_rbac.py):", 13.5, 700, INK, "start")
+    roles = [
+        ("drilling_engineer", ["Ops & technical chunks: ALLOWED", "AFE/cost chunks & facts: HIDDEN (404)", "Admin routes: DENIED (403)"], BLUE_SOFT, BLUE),
+        ("finance_controller", ["AFE/cost chunks & facts: ALLOWED", "Cost answers cited: 200 OK", "Admin routes: DENIED (403)"], AMBER_SOFT, AMBER),
+        ("executive / ops_mgr", ["Technical + operational + financial", "All verified records: ALLOWED", "Admin question log: 200 OK"], GREEN_SOFT, GREEN),
+        ("unknown / tampered", ["Fail-closed deny_all()", "0 chunks, 0 facts, 0 events", "All protected routes: 404 / 403"], "#fdecec", "#b42318"),
+    ]
+    for i, (rname, rlines, fill, stroke) in enumerate(roles):
+        s.box(38 + i * 294, 264, 276, 88, rname, rlines, fill, stroke, size=12.5)
+    s.save("rbac-flow.svg")
+
+
+def eval_architecture() -> None:
+    s = new(1240, 410, "Evaluation as a first-class component: three-tier hybrid methodology")
+    s.text(620, 30, "Evaluation as a major component (D-70, D-72, D-73): code first, human gold anchor, calibrated judge", 15, 700, INK)
+    s.panel(20, 56, 370, 236, 1, "Tier 1: Deterministic code", "Free, exact", GREEN, GREEN_SOFT)
+    s.box(38, 110, 334, 72, "Exact rules & provenance", ["numbers (exact int / 0.5% dec), dates,", "event totals, citation & quote checks"], "#fff", GREEN, size=12.5)
+    s.box(38, 198, 334, 76, "Automated gates & error taxonomy", ["10 Track B gates (bench gate)", "retrieval / routing / abstention / wrong value"], "#fff", GREEN, size=12.5)
+
+    s.panel(430, 56, 370, 236, 2, "Tier 2: Human / Expert gold", "Quality anchor", BLUE, BLUE_SOFT)
+    s.box(448, 110, 334, 72, "Track A: 42 blind human-verified cases", ["source PDF renders checked blind;", "demo-v2 vs demo-v3 & local holdout"], "#fff", BLUE, size=12.5)
+    s.box(448, 198, 334, 76, "Track B: UI marks -> frozen gold", ["EXPERT_PILOT.md + graphrag.expert;", "simulated sets never called expert eval"], "#fff", BLUE, size=12.5)
+
+    s.panel(840, 56, 380, 236, 3, "Tier 3: Calibrated LLM judge", "Scale layer", VIOLET, VIOLET_SOFT)
+    s.box(858, 110, 344, 72, "Structured rubric (free text & causes)", ["correctness, groundedness, completeness,", "unsupported claims; same-model bias guard"], "#fff", VIOLET, size=12.5)
+    s.box(858, 198, 344, 76, "Statistical calibration & bounds", ["Cohen's kappa, sensitivity, specificity,", "Rogan-Gladen + 95% bootstrap CI"], "#fff", VIOLET, size=12.5)
+
+    s.arrow([(390, 174), (428, 174)], colour=MUTED)
+    s.arrow([(800, 174), (838, 174)], colour=MUTED)
+
+    # Bottom bar: Plug-and-play research platform
+    s.rect(20, 314, 1200, 76, AMBER_SOFT, AMBER, 12, 1.8)
+    s.text(620, 342, "Plug-and-Play Benchmarking Platform (D-73): graphrag.bench + configs/graphrag/variants/", 14, 700, INK)
+    s.text(620, 368, "Swap fine-tuned LLMs or graph variants -> run suite -> paired McNemar's test + 95% Wilson/bootstrap CIs + 1k-100k scale projection", 12.5, 400, TEXT)
+    s.save("eval-architecture.svg")
+
+
+def track_a_ablation() -> None:
+    s = new(1240, 420, "Track A progressive ablation on 42 blind human-verified cases (demo set)")
+    s.text(620, 30, "Track A progressive ablation (human-verified demo gold): exact numeric cells & multipage recovery", 15, 700, INK)
+    stages = [
+        ("C0 Raw Docling", 178, 401, "0/206 forms · 0/14 joins"),
+        ("C1 + Upright casing recovery", 196, 401, "0/206 forms · 0/14 joins"),
+        ("C2 + Multipage joining", 280, 401, "0/206 forms · 13/14 joins"),
+        ("C3 + Domain table repairs", 280, 401, "0/206 forms · 14/14 joins"),
+        ("C4 Frozen demo-v2 profile", 280, 401, "206/206 forms · 54/101 activity rows dropped"),
+        ("demo-v3 Candidate (active)", 401, 401, "206/206 forms · 12/12 AFE · 0/101 rows dropped"),
+    ]
+    left_label, bar_x, bar_max, row_h = 265, 280, 560, 50
+    for i, (label, num, den, note) in enumerate(stages):
+        y = 66 + i * row_h
+        pct = num / den
+        w = int(bar_max * pct)
+        colour = GREEN if i == len(stages) - 1 else (BLUE if i == 4 else TEAL)
+        soft = GREEN_SOFT if i == len(stages) - 1 else (BLUE_SOFT if i == 4 else TEAL_SOFT)
+        s.text(left_label, y + 22, label, 13, 700 if i >= 4 else 500, INK, "end")
+        s.rect(bar_x, y + 4, bar_max, 28, GREY_SOFT, LINE, 6, 1)
+        s.rect(bar_x, y + 4, w, 28, soft, colour, 6, 1.8)
+        s.text(bar_x + w - 8 if w > 110 else bar_x + w + 8, y + 23, f"{num}/{den} ({pct:.1%})",
+               12.5, 700, colour, "end" if w > 110 else "start")
+        s.text(bar_x + bar_max + 16, y + 23, note, 12, 400, TEXT, "start")
+
+    s.rect(20, 370, 1200, 36, PAGE, LINE, 8, 1)
+    s.text(620, 393, "Source: configs/benchmarks/track_a_evidence_summary_v1.json (blind human-verified demo gold; out-of-demo holdout: 3 pass, 2 partial, 3 fail).", 12, 400, MUTED)
+    s.save("track-a-ablation.svg")
+
+
+def track_b_ablation() -> None:
+    s = new(1240, 460, "Track B progressive ablation (B0 to B5) and E33 trust breakdown")
+    s.text(620, 30, "Track B progressive ablation (B0 -> B5, 95% Wilson CIs) & E33 selective accuracy vs. silent error", 15, 700, INK)
+
+    # Left panel: B0 -> B5 bar chart with 95% Wilson CI whiskers
+    s.rect(20, 52, 740, 354, "#fff", LINE, 12, 1.5)
+    s.text(390, 78, "Progressive ablation on recorded team question sets", 13.5, 700, INK)
+    stages = [
+        ("B0 Plain BM25 (4B)", 21, 31, 0.501, 0.814, MUTED, GREY_SOFT),
+        ("B1 + Code checks (4B)", 22, 31, 0.534, 0.839, MUTED, GREY_SOFT),
+        ("B2a + Qwen3-8B (AK-3)", 28, 31, 0.751, 0.967, TEAL, TEAL_SOFT),
+        ("B2b + Well routing (3 rep)", 28, 31, 0.751, 0.967, TEAL, TEAL_SOFT),
+        ("B3 + Fact sheet (8B)", 30, 31, 0.838, 0.994, BLUE, BLUE_SOFT),
+        ("B4 + Event graph (heldout)", 19, 23, 0.629, 0.930, AMBER, AMBER_SOFT),
+        ("B5 + 4-lane Coord (119q)", 102, 119, 0.783, 0.909, GREEN, GREEN_SOFT),
+    ]
+    bx, bw = 232, 420
+    for i, (lbl, k, n, lo, hi, col, soft) in enumerate(stages):
+        y = 98 + i * 42
+        p = k / n
+        s.text(bx - 12, y + 20, lbl, 12.5, 700 if i == 6 else 500, INK, "end")
+        s.rect(bx, y + 4, bw, 24, PAGE, LINE, 5, 1)
+        s.rect(bx, y + 4, int(bw * p), 24, soft, col, 5, 1.6)
+        # 95% Wilson CI whisker
+        x_lo, x_hi, yc = bx + int(bw * lo), bx + int(bw * hi), y + 16
+        s.add(f'<line x1="{x_lo}" y1="{yc}" x2="{x_hi}" y2="{yc}" stroke="{INK}" stroke-width="2"/>')
+        s.add(f'<line x1="{x_lo}" y1="{yc - 5}" x2="{x_lo}" y2="{yc + 5}" stroke="{INK}" stroke-width="2"/>')
+        s.add(f'<line x1="{x_hi}" y1="{yc - 5}" x2="{x_hi}" y2="{yc + 5}" stroke="{INK}" stroke-width="2"/>')
+        s.text(bx + bw + 10, y + 20, f"{k}/{n} ({p:.1%})", 12, 700, col, "start")
+
+    # Right panel: E33 Trust Breakdown (Selective accuracy vs Safe abstention vs Silent wrong value)
+    s.rect(780, 52, 440, 354, PAGE, LINE, 12, 1.5)
+    s.text(1000, 78, "E33 Coordinator trust breakdown (119q)", 13.5, 700, INK)
+    cards = [
+        ("Selective accuracy (when answering)", "86 / 89  (96.6%)", "100% of answered rows pass citation check", GREEN_SOFT, GREEN),
+        ("Safe abstention (not stated / not found)", "30 / 119  (25.2%)", "System refuses to guess instead of lying", BLUE_SOFT, BLUE),
+        ("Silent wrong-value rate (safety metric)", "3 / 119  (2.52%)", "95% CI: [0.86%, 7.15%] · 97.48% no-wrong-value", AMBER_SOFT, AMBER),
+        ("Track B machine-checked gates", "10 / 10  MET", "Includes live b10-rbac-zero-leakage (0 leaks)", VIOLET_SOFT, VIOLET),
+    ]
+    for i, (title, big, sub, fill, stroke) in enumerate(cards):
+        cy = 96 + i * 74
+        s.rect(800, cy, 400, 62, fill, stroke, 9, 1.6)
+        s.text(816, cy + 20, title, 12, 600, TEXT, "start")
+        s.text(1184, cy + 22, big, 14, 800, stroke, "end")
+        s.text(816, cy + 46, sub, 11.5, 400, MUTED, "start")
+
+    s.rect(20, 418, 1200, 30, PAGE, LINE, 8, 1)
+    s.text(620, 438, "Source: graphrag.bench report on committed E14-E33 JSONs (team-written sets; E33 rescored 101/119 under B-F85 exact integer rule).", 12, 400, MUTED)
+    s.save("track-b-ablation.svg")
+
+
+def tailscale_topology() -> None:
+    s = new(1240, 360, "Current live shared store setup over Tailscale (9 December 2026)")
+    s.text(620, 30, "Current live shared architecture (C-F12, C-D09, B-F88): demo-v3 served over private Tailscale mesh", 15, 700, INK)
+
+    # Hung's Mac
+    s.panel(20, 56, 520, 250, 1, "Hung's Mac (M2, 16 GB) — Interim Host", "Track C", GREEN, GREEN_SOFT)
+    s.box(40, 112, 230, 82, "PostgreSQL + pgvector", ["port 5434 (tailnet only)", "demo-v3: 1,470 chunks & vectors", "302/302 pages rebuilt"], "#fff", GREEN, size=12.5)
+    s.box(290, 112, 230, 82, "Neo4j 5.26 + APOC", ["ports 7687 / 7474 (tailnet)", "161 events (58/58 plans)", "206 facts (0 missing chunks)"], "#fff", GREEN, size=12.5)
+    s.box(40, 212, 480, 74, "Security & optional next step", ["Random passwords outside Git; containers bind 127.0.0.1 only", "Optional: llama-server Qwen3-8B on Metal port 8080 over tailnet"], "#fff", MUTED, size=12.5)
+
+    # Tailscale mesh pill
+    s.box(580, 140, 130, 84, "Tailscale", ["private mesh", "tailnet only", "no public port"], VIOLET_SOFT, VIOLET, size=13)
+
+    # Teammates' machines
+    s.panel(750, 56, 470, 250, 2, "Teammates' Windows Machines", "Track A & B", BLUE, BLUE_SOFT)
+    s.box(770, 112, 430, 82, "Tri's laptop (Track B + FastAPI + RBAC)", ["engine_from_stores -> demo-v3 verified live (B-F88)", "HTTP /v1/* routes + X-User-Role RBAC checked (0 leaks)"], "#fff", BLUE, size=12.5)
+    s.box(770, 212, 430, 74, "Khai's machine (Track A)", ["k1_store.py compare verified 100% identical over tailnet", "Publishes versioned K1 zips + security_metadata sidecars"], "#fff", TEAL, size=12.5)
+
+    s.arrow([(540, 182), (578, 182)], colour=VIOLET)
+    s.arrow([(710, 182), (748, 182)], colour=VIOLET)
+    legend(s, 20, 342, [(GREEN_SOFT, GREEN, "shared stores (on request)"), (VIOLET_SOFT, VIOLET, "private tailnet"), (BLUE_SOFT, BLUE, "engine & API"), (TEAL_SOFT, TEAL, "ingestion")])
+    s.save("tailscale-topology.svg")
+
+
 if __name__ == "__main__":
     architecture()
     question_flow()
     graph()
     deployment()
     expert_path()
+    rbac_flow()
+    eval_architecture()
+    track_a_ablation()
+    track_b_ablation()
+    tailscale_topology()

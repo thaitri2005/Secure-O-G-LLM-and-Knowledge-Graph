@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 390" width="1240" height="390" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-label="Security by design: role-based access enforced before ranking and context assembly">
+<title>Security by design: role-based access enforced before ranking and context assembly</title>
+<defs><marker id="head-5d6d85" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6d85"/></marker></defs>
+<rect width="1240" height="390" fill="#ffffff"/>
+<text x="620" y="30" font-size="15" font-weight="700" fill="#0f1e33" text-anchor="middle">Security by design (D-71): fail-closed role filtering before BM25, vectors, graphs or LLM context</text>
+<rect x="20" y="62" width="220" height="124" rx="10" fill="#dff3f4" stroke="#0e7c86" stroke-width="1.5"/>
+<text x="130.0" y="94.55" font-size="13" font-weight="700" fill="#0f1e33" text-anchor="middle">1. Track A sidecar</text>
+<text x="130.0" y="111.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">security_metadata.jsonl</text>
+<text x="130.0" y="128.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">bound by SHA-256 manifest</text>
+<text x="130.0" y="145.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">3 tiers: technical, operational,</text>
+<text x="130.0" y="162.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">confidential_financial</text>
+<rect x="276" y="62" width="220" height="124" rx="10" fill="#dcf5e8" stroke="#14734a" stroke-width="1.5"/>
+<text x="386.0" y="94.55" font-size="13" font-weight="700" fill="#0f1e33" text-anchor="middle">2. Fail-closed verify</text>
+<text x="386.0" y="111.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">AccessPolicy.from_sidecars</text>
+<text x="386.0" y="128.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">hash + row count checked</text>
+<text x="386.0" y="145.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">any mismatch -&gt; deny all</text>
+<text x="386.0" y="162.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">(0 records visible)</text>
+<rect x="532" y="62" width="230" height="124" rx="10" fill="#e6effe" stroke="#1d5fd6" stroke-width="1.5"/>
+<text x="647.0" y="94.55" font-size="13" font-weight="700" fill="#0f1e33" text-anchor="middle">3. Pre-ranking filter</text>
+<text x="647.0" y="111.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">Engine.for_role(role)</text>
+<text x="647.0" y="128.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">filters chunks, facts &amp; events</text>
+<text x="647.0" y="145.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">BEFORE BM25, pgvector,</text>
+<text x="647.0" y="162.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">Neo4j or LLM prompt</text>
+<rect x="798" y="62" width="210" height="124" rx="10" fill="#eee9fb" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="903.0" y="94.55" font-size="13" font-weight="700" fill="#0f1e33" text-anchor="middle">4. FastAPI routes</text>
+<text x="903.0" y="111.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">X-User-Role header</text>
+<text x="903.0" y="128.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">chunks/pages -&gt; 404 denied</text>
+<text x="903.0" y="145.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">admin routes -&gt; 403 denied</text>
+<text x="903.0" y="162.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">0% cross-role leakage</text>
+<rect x="1042" y="62" width="178" height="124" rx="10" fill="#fff1da" stroke="#a45a06" stroke-width="1.5"/>
+<text x="1131.0" y="94.55" font-size="13" font-weight="700" fill="#0f1e33" text-anchor="middle">5. Live gate</text>
+<text x="1131.0" y="111.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">b10-rbac-zero-leakage</text>
+<text x="1131.0" y="128.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">6 adversarial probes</text>
+<text x="1131.0" y="145.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">run inside bench gate</text>
+<text x="1131.0" y="162.55" font-size="11" font-weight="400" fill="#33445c" text-anchor="middle">measured: 0 leaks</text>
+<path d="M240,124 L274,124" fill="none" stroke="#5d6d85" stroke-width="2.2" marker-end="url(#head-5d6d85)"/>
+<path d="M496,124 L530,124" fill="none" stroke="#5d6d85" stroke-width="2.2" marker-end="url(#head-5d6d85)"/>
+<path d="M762,124 L796,124" fill="none" stroke="#5d6d85" stroke-width="2.2" marker-end="url(#head-5d6d85)"/>
+<path d="M1008,124 L1040,124" fill="none" stroke="#5d6d85" stroke-width="2.2" marker-end="url(#head-5d6d85)"/>
+<rect x="20" y="222" width="1200" height="146" rx="12" fill="#f5f8fc" stroke="#c9d4e3" stroke-width="1.5"/>
+<text x="40" y="248" font-size="13.5" font-weight="700" fill="#0f1e33" text-anchor="start">Verified role enforcement on AK-3 cost/AFE records (demo-v3 live &amp; test_graphrag_rbac.py):</text>
+<rect x="38" y="264" width="276" height="88" rx="10" fill="#e6effe" stroke="#1d5fd6" stroke-width="1.5"/>
+<text x="176.0" y="287.625" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">drilling_engineer</text>
+<text x="176.0" y="304.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Ops &amp; technical chunks: ALLOWED</text>
+<text x="176.0" y="320.625" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">AFE/cost chunks &amp; facts: HIDDEN (404)</text>
+<text x="176.0" y="337.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Admin routes: DENIED (403)</text>
+<rect x="332" y="264" width="276" height="88" rx="10" fill="#fff1da" stroke="#a45a06" stroke-width="1.5"/>
+<text x="470.0" y="287.625" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">finance_controller</text>
+<text x="470.0" y="304.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">AFE/cost chunks &amp; facts: ALLOWED</text>
+<text x="470.0" y="320.625" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Cost answers cited: 200 OK</text>
+<text x="470.0" y="337.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Admin routes: DENIED (403)</text>
+<rect x="626" y="264" width="276" height="88" rx="10" fill="#dcf5e8" stroke="#14734a" stroke-width="1.5"/>
+<text x="764.0" y="287.625" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">executive / ops_mgr</text>
+<text x="764.0" y="304.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Technical + operational + financial</text>
+<text x="764.0" y="320.625" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">All verified records: ALLOWED</text>
+<text x="764.0" y="337.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Admin question log: 200 OK</text>
+<rect x="920" y="264" width="276" height="88" rx="10" fill="#fdecec" stroke="#b42318" stroke-width="1.5"/>
+<text x="1058.0" y="287.625" font-size="12.5" font-weight="700" fill="#0f1e33" text-anchor="middle">unknown / tampered</text>
+<text x="1058.0" y="304.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">Fail-closed deny_all()</text>
+<text x="1058.0" y="320.625" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">0 chunks, 0 facts, 0 events</text>
+<text x="1058.0" y="337.125" font-size="10.5" font-weight="400" fill="#33445c" text-anchor="middle">All protected routes: 404 / 403</text>
+</svg>
