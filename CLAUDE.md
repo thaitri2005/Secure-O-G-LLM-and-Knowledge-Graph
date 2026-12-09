@@ -46,6 +46,7 @@ Each kind of fact has one home (the table in docs/README.md). Link to it; do not
 - **Simulated questions are never reported as expert validation.** Every question set so far is written by the team (B-D22). The sets in `graphrag/gold/` are frozen: a change goes into a new version.
 - **Run one request at a time for measurements** (B-F19), and record the server settings, or the provider and model ID on a hosted endpoint.
 - **Stint reports** say what each person built (the backend is Tri's and Hung's together) and do not comment on when the work happened. They are written in the third person ("the team", "anh Tuấn asked"; no "you", "I" or "we"), short, with diagrams of the current architecture. After changing one, run `python scripts/stint_figures.py` and `python scripts/render_stint_report.py <report.md>`.
+- **LaTeX reports:** Every new `.tex` report under `docs/reports/` must be built from [`docs/reports/templates/report_template.tex`](docs/reports/templates/report_template.tex) so margins, typography (`lmodern` + `T5`), headers/footers, `longtable` styling, and TikZ/PGFPlots vector figures stay consistent across all tracks.
 - Vietnamese reports keep technical terms in English.
 
 ## What comes next for Track B

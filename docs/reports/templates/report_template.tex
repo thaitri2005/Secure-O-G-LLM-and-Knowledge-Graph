@@ -1,0 +1,136 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage{microtype,ragged2e,enumitem}
+\usepackage{graphicx,tabularx,booktabs}
+\usepackage[top=20mm,left=15mm,right=15mm,bottom=24mm]{geometry}
+\usepackage{longtable,array,xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xurl}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+
+% ====================== THONG TIN BAO CAO ======================
+% Thay cac gia tri ben duoi theo bao cao moi.
+\newcommand{\ProjectName}{Secure-O-G-LLM-and-Knowledge-Graph}
+\newcommand{\ReportTitle}{TÊN BÁO CÁO}
+\newcommand{\ReportSubtitle}{Tiêu đề phụ (nếu có)}
+\newcommand{\ReportPeriod}{Kỳ báo cáo: ...}
+\newcommand{\ReportDate}{Ngày: ...}
+\newcommand{\ReportDescription}{Thông tin bổ sung: ...}
+\newcommand{\FooterLabel}{Tên báo cáo}
+
+\hypersetup{hidelinks,pdftitle={Report Template},pdfauthor={}}
+
+% ====================== DINH DANG GOC =========================
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{10pt}
+\fancyhead[L]{\footnotesize\textbf{\ProjectName}}
+\fancyhead[R]{\footnotesize \ReportDate}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize \FooterLabel}
+\fancyfoot[R]{\footnotesize \thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=16pt,topsep=3pt,itemsep=1pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\newcommand{\captionline}[1]{{\footnotesize\color{black!65}#1\par}}
+\setlength{\emergencystretch}{2em}
+\sloppy
+
+% --- Chuan mau & style TikZ/PGFPlots cho so do & bieu do ---
+\definecolor{repNavy}{HTML}{1B365D}
+\definecolor{repTeal}{HTML}{0F6E78}
+\definecolor{repGreen}{HTML}{1B6B46}
+\definecolor{repAmber}{HTML}{9A5B13}
+\definecolor{repSlate}{HTML}{4A5568}
+\definecolor{repBg}{HTML}{F7F9FC}
+\definecolor{repBorder}{HTML}{CBD5E1}
+\tikzset{
+  repbox/.style={draw=repBorder,rounded corners=2.5pt,fill=white,align=center,
+    font=\footnotesize,inner sep=5pt,line width=0.6pt},
+  repgrp/.style={draw=repSlate!45,rounded corners=3.5pt,fill=repBg,inner sep=7pt,line width=0.6pt},
+  reparrow/.style={-{Stealth[length=4.5pt,width=3.5pt]},line width=0.7pt,draw=repSlate},
+  repdash/.style={-{Stealth[length=4.5pt,width=3.5pt]},line width=0.7pt,dashed,draw=repSlate}
+}
+
+% ====================== BAT DAU TAI LIEU =======================
+\begin{document}
+
+% Tieu de bao cao: giu nguyen font, co chu va khoang cach.
+{\Large\bfseries \ReportTitle}\par
+\vspace{2pt}
+{\large \ReportSubtitle}\par
+\vspace{4pt}
+{\small \ReportPeriod \quad|\quad \ReportDate}\par
+{\small \ReportDescription}\par
+\vspace{5pt}
+\noindent\rule{\linewidth}{0.5pt}
+
+% ====================== NOI DUNG BAO CAO =======================
+% Copy cac khoi mau ben duoi vao day khi can su dung.
+
+% --- MUC VA TIEU MUC ---
+% \section{Tên mục}
+% Nội dung của mục.\par
+%
+% \subsection{Tên tiểu mục}
+% Nội dung của tiểu mục.\par
+
+% --- DANH SACH ---
+% \begin{itemize}
+%     \item Ý thứ nhất.
+%     \item Ý thứ hai.
+% \end{itemize}
+
+% --- BANG DAI TU DONG QUA TRANG (TONG DO RONG <= 180mm TREN A4 LE 15mm) ---
+% Dùng \code{ten_file_dai.md} trong ô bảng để tự ngắt dòng, tránh tràn lề phải.
+% {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+% \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{42mm}>{\RaggedRight\arraybackslash}p{130mm}@{}}
+% \toprule
+% \textbf{Cột 1} & \textbf{Cột 2} \\
+% \midrule
+% \endfirsthead
+% \toprule
+% \textbf{Cột 1} & \textbf{Cột 2} \\
+% \midrule
+% \endhead
+% Dữ liệu 1 & Dữ liệu 2 \\
+% \bottomrule
+% \end{longtable}
+% }
+
+% --- HINH ANH VA CAPTION ---
+% \begin{center}
+%     \includegraphics[width=0.85\linewidth]{ten-hinh.png}
+%     \captionline{Hình 1. Mô tả hình minh họa.}
+% \end{center}
+
+% --- SO DO TIKZ CHUAN PAPER ---
+% \begin{center}
+% \begin{tikzpicture}[node distance=10mm]
+%   \node[repbox,draw=repTeal,text width=32mm] (a) {\textbf{Bước 1}\\Mô tả ngắn};
+%   \node[repbox,draw=repNavy,text width=32mm,right=of a] (b) {\textbf{Bước 2}\\Mô tả ngắn};
+%   \draw[reparrow] (a) -- (b);
+% \end{tikzpicture}
+% \captionline{Hình 2. Sơ đồ khối vẽ trực tiếp bằng TikZ.}
+% \end{center}
+
+% --- PHU LUC (NEU CAN) ---
+% \appendix
+% \section{Tên phụ lục}
+% Nội dung phụ lục.\par
+
+\end{document}

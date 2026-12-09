@@ -1,5 +1,9 @@
 # Reports
 
+## Templates
+
+- **Standard LaTeX template:** [`templates/report_template.tex`](templates/report_template.tex) ([usage](templates/README.md)) — unified A4 layout, Vietnamese (`T5`) + `lmodern` typography, headers/footers, and `longtable` styling for all team reports.
+
 ## Stint reports
 
 One per stint, for the supervisor, in their own folder: [stints/](stints/README.md).
