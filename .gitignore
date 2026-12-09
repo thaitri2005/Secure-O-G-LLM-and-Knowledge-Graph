@@ -2,10 +2,7 @@
 .venv-graphrag/
 .venv-lightrag/
 data/raw/
-data/interim/*
-!data/interim/k1/
-data/interim/k1/*
-!data/interim/k1/demo-v2/
+data/interim/
 data/processed/local/
 __pycache__/
 *.pyc

@@ -68,7 +68,7 @@ Three documents explain the project, in this order: the [specification](docs/PRO
 ## Working on it
 
 - Run the tests before pushing. Text files use UTF-8 and LF line endings.
-- Never commit downloads, caches, credentials, raw PDFs (`data/raw/`), or private/NDA outputs under `data/interim/` (only the public `data/interim/k1/demo-v2/` package is tracked).
+- Never commit downloads, caches, credentials or anything under `data/raw/` and `data/interim/`.
 - A change in behaviour updates its guide in the same commit. A change in scope goes into the specification first ([conventions](docs/README.md#conventions)).
 - A new measurement is recorded as an [experiment](docs/experiments/README.md).
 - Some packages have licence terms to know before deploying (PyMuPDF is AGPL): see [dependencies](docs/components/dependencies.md).
