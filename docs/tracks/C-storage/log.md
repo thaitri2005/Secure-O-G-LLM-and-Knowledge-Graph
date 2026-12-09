@@ -26,9 +26,9 @@ Track C is storage, IDs and the end-to-end run (owner: Hung, from 5 November 202
 | Vectors | [`platform/embed_k1.py`](../../../platform/embed_k1.py): a Qwen3-Embedding-0.6B vector for each of `demo-v2`'s 1,432 chunks in pgvector, each with its well and report date; 67 / 67 searches give the same top 5 from SQL as in memory. The engine searches them inside the database | C-C10, C-F06, C-F09 |
 | Neo4j | [`platform/load_events_neo4j.py`](../../../platform/load_events_neo4j.py): the event region (161 events of AK-3); read back identical, and 58 / 58 recorded query plans give their recorded results. [`platform/load_facts_neo4j.py`](../../../platform/load_facts_neo4j.py): the fact region beside it (`E32_fact_graph_v2`: 206 facts, 5 wells, 11 casing strings), read back identical. Events cite the package's chunks; so do all 206 facts | C-C11, C-C12, C-F06, C-F09, C-F11 |
 | Viewer | The application's page view shows a report's page as printed, from images `platform/render_pages.py` writes | Track B log B-F73 |
-| Shared hosting | **Interim, not set up yet:** one team machine hosts the stores over Tailscale. **Not Tri's desktop** (C-D07): it is borrowed. Proposed instead: Hung's machine, or wait for a server; Hung to answer, because there is no budget for a server yet. Passwords come from `platform/.env` (never committed); server scripts and the [runbook](server-runbook.md) are ready for a cloud server when one is found | C-D06, C-C13 |
+| Shared hosting | **Interim: Hung's Mac (M2, 16 GB) over Tailscale, on request** (C-D08): it is on when someone asks in the group chat beforehand, not at any hour. Not set up yet. Passwords come from `platform/.env` (never committed); the [runbook](server-runbook.md) §0 for the Mac, its sections 1 to 8 and the [application runbook](../../../deploy/README.md) for a cloud server when one is found | C-D06, C-D07, C-D08, C-C13 |
 | Backend API | `backend/`, built by Track B with Hung: the read path with its contract and example responses; it reads files or the stores. What was designed and where each task stands: [backend-design.md](backend-design.md) | C-D05 |
-| Next | Hung's answer on hosting the stores and the application on his machine or waiting for a server (C-D07); then the interim setup ([runbook §0](server-runbook.md#0-for-now-a-team-machine-over-tailscale-no-budget-yet)) or a rented server ([application runbook](../../../deploy/README.md)); switch on the backup copy and the monitor (C-C20) | — |
+| Next | Set up the Mac as the interim host ([runbook §0](server-runbook.md#0-for-now-a-team-machine-over-tailscale-no-budget-yet)): Tailscale for the three of us, `demo-v2` loaded with `platform/run_release.py`, checked from a second machine. The group chat's webhook for the monitor (C-C20). Then plan §7.1: R6 (Track C gates), R1 (role labels in the stores), R7 (integration test) | — |
 
 ## 2026-11-05
 
@@ -263,3 +263,11 @@ Written by Track B with Hung's clearance, from a design review and a run of the 
 - **Not done here:** a server with a domain and HTTPS; the backup and the monitor running from cron.
 
 **C-F11 (finding; the fact region reloaded with the corrected facts, 25 November).** `platform/run_release.py data/interim/k1/demo-v2 --skip-vectors`, run `demo-v2-20261125T095543Z`: 206 facts from `E32_fact_graph_v2.graph.json`, all 206 on the package's chunk IDs, none missing in PostgreSQL; the event region unchanged (161 events). The loader now moves a fact whose passage has no pair in the old-to-new map to the one passage on the same page that holds it (Track B log B-F85). The 31 baseline questions were then asked through the application on these stores (B-F86).
+
+## 2026-12-09
+
+**C-D08 (decision, by Hung; answers C-D07).** Until there is a server, Hung's Mac hosts the stores, and the application when needed, over Tailscale, **on request**: whoever needs them asks in the group chat beforehand, and Hung switches them on when he can. It is not on at any hour.
+
+- **Why:** the Mac is strong enough (Apple M2, 8 cores, 16 GB, about 40 GB free; the stores and the application fit the 8 GB a server was sized for), but it is a laptop that is closed and runs on battery, so promising set hours would not hold. Tri's desktop is borrowed and cannot host (C-D07).
+- **What it does not give:** a demo that an expert can open at any hour. That still needs a server (plan §7.2 item 1, the resource request).
+- **Still open from plan §7.2 item 3:** the group chat's incoming webhook for the monitor.

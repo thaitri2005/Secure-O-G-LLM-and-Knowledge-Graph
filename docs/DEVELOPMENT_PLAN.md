@@ -155,7 +155,7 @@ Serve the chosen model ourselves (vLLM or llama.cpp) on a rented cloud GPU (D-68
 | Hosted open models (OpenRouter) | The demo's model and quick checks, public data only (D-68) | A cap on the account; cost per run reported (FR-30); never private data (spec §10.1); a hosted score is compared only with a baseline rerun on the same endpoint |
 | A cloud GPU rented by the hour | Every measurement, experiment and large run, with our own copy of the model (D-68) | Switched off after each session; hours and cost recorded with each run; model files kept on a rented disk; one request at a time; public data only |
 | School GPU slots | Not planned on (D-68) | — |
-| Shared host for the stores | A rented cloud server, from student credits or the requested budget; interim: Hung's machine over a private network, if he agrees (Track C log C-D06, C-D07) | Public data only; credentials outside the repository; one shared password in front of the application until login exists |
+| Shared host for the stores | A rented cloud server, from student credits or the requested budget; interim: Hung's Mac over a private network, on request (Track C log C-D06 to C-D08) | Public data only; credentials outside the repository; one shared password in front of the application until login exists |
 
 Every run reports calls, tokens, seconds and cost per page and per question next to quality. The coordinator adds one model call to lookups; that cost is measured before it is adopted (D-64).
 
@@ -238,7 +238,7 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 |---|---|---|---|
 | 1 | Tri | Send the [resource request](reports/RESOURCE_REQUEST_2026-11-24.md) to anh Trường | A server and a GPU |
 | 2 | Tri | Send the [stint report](reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn with three questions: who can try the application, what it is for, and whether a private document will come | Real questions; the purpose of use |
-| 3 | Hung | Say whether his machine hosts the stores and the application until there is a server; create the group chat's incoming webhook for the monitor | A place others reach |
+| 3 | Hung | ~~Say whether his machine hosts the stores and the application until there is a server~~: yes, on request in the group chat (Track C log C-D08). Set it up; create the group chat's incoming webhook for the monitor | A place others reach |
 | 4 | Anh Tuấn | Name one or two domain experts. Their marks in the application become the expert set ([how](EXPERT_PILOT.md)) | The first run that counts, and the judge's calibration |
 
 ### 7.3 Once there is a server (half a day, [runbook](../deploy/README.md))

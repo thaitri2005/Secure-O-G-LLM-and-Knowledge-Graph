@@ -17,7 +17,7 @@ The server hosts PostgreSQL with pgvector and Neo4j for the whole team. It runs 
 
 ## 0. For now: a team machine over Tailscale (no budget yet)
 
-There is no money for a server yet (Track C log C-D06). Until a free one is found (student credits, the school, a free tier), one team machine hosts the stores and the others reach it over **Tailscale**, a free private network between our computers. Nothing is opened to the internet. Proposed host: Hung's machine, **if he agrees** (Track C log C-D07: Tri's desktop is borrowed and cannot be it).
+There is no money for a server yet (Track C log C-D06). Until a free one is found (student credits, the school, a free tier), one team machine hosts the stores and the others reach it over **Tailscale**, a free private network between our computers. Nothing is opened to the internet. Host: **Hung's Mac, on request** (Track C log C-D08): ask in the group chat beforehand, and Hung switches it on when he can. Tri's desktop is borrowed and cannot be it (C-D07).
 
 | | Interim (Tailscale) | Later (cloud server, sections 1 to 8) |
 |---|---|---|
