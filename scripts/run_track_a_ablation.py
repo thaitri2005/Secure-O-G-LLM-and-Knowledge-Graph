@@ -72,8 +72,9 @@ def export_cached(spec: dict, config: dict, target: Path, sidecar_out: Path | No
         with tempfile.TemporaryDirectory(prefix=f".{target.name}-", dir=target.parent) as staging:
             corpus = Corpus(ROOT / spec["corpus"])
             corpus.exports = Path(staging)
+            legacy = ROOT / spec["legacy_chunks"] if spec.get("legacy_chunks") else None
             result = export_k1(corpus, target.name.lower(), ROOT / spec["models"], config,
-                               legacy_chunks=ROOT / spec["legacy_chunks"])
+                               legacy_chunks=legacy)
             release = Path(result["export"])
             if target.exists():
                 if not comparison.compare(target, release)["identical"]:
