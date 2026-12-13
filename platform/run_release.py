@@ -3,7 +3,7 @@
     python platform/run_release.py data/interim/k1/ak3-k1-v1-candidate
     python platform/run_release.py <release folder> --skip-vectors --skip-graphs
 
-Eight steps, called in order. A failed check stops the run, exits 1 and names the step; each loader rolls back its
+Nine steps, called in order. A failed check stops the run, exits 1 and names the step; each loader rolls back its
 own transaction, so a failed run leaves that store as it was.
 
 | Step | Uses | Stops the run when |
@@ -15,7 +15,8 @@ own transaction, so a failed run leaves that store as it was.
 | 5. Load the event region | platform/load_events_neo4j.py | its read-back, plan replay or Cypher totals differ |
 | 6. Build the fact graph | the recorded graph moved onto the release's chunk IDs, the recorded graph as it is, or graphrag.tables and graphrag.factgraph on the release | a relationship is dangling, or the file breaks the region's design |
 | 7. Load the fact region | platform/load_facts_neo4j.py | its counts, read-back or event region differ |
-| 8. Record the run | one row in `runs` (platform/sql/003_runs.sql, applied here) | — |
+| 8. Load the access labels | platform/load_security.py, from Track A's sidecars (`--labels`, default data/interim/qa/<release>) | the sidecars fail their checks, a record of the release has no label, or the role filter shows a record its labels hide |
+| 9. Record the run | one row in `runs` (platform/sql/003_runs.sql, applied here) | — |
 
 Step 6 starts from the fact graph the engine answers from, `graphrag/results/E32_fact_graph_v2.graph.json`: 206 facts
 of three end-of-well reports, read by Qwen3-4B (a model call, on the GPU) and by K2's table mappings, citing K1
@@ -30,7 +31,9 @@ version 0 chunk IDs. Three choices, by `--facts`:
 The non-productive report (appendix 23) is read from the release when it holds it, else from the corpus export
 named by `--appendices`.
 
-`--skip-vectors` skips step 3, and `--skip-graphs` steps 4 to 7. Step 2 keeps a release the store already holds
+`--skip-vectors` skips step 3, and `--skip-graphs` steps 4 to 7 and the graph half of step 8. With no sidecar folder,
+step 8 loads no label and says so: every record is then hidden from every role once the role filter is on (deny by
+default, Track A's RFC-K1-v1.1 §3). Step 2 keeps a release the store already holds
 with the same SHA256SUMS digest and only checks it, so a second run changes nothing and keeps the vectors.
 `--reload` replaces it anyway; its vectors then go with it (chunk_vectors cascades from chunks), so `--reload` with
 `--skip-vectors` leaves the release with no vectors. Connection settings: BACKEND_DSN, NEO4J_URI, NEO4J_USER,
@@ -63,6 +66,7 @@ from psycopg.types.json import Jsonb  # noqa: E402
 import embed_k1  # noqa: E402
 import load_events_neo4j  # noqa: E402
 import load_facts_neo4j  # noqa: E402
+import load_security  # noqa: E402
 import load_k1  # noqa: E402
 from graph_builder.corpus.k1_validate import GROUPS, SUMS, validate_k1  # noqa: E402
 
@@ -97,6 +101,8 @@ class Run:
     embedding_model: str = embed_k1.MODEL
     reload: bool = False
     replaces: str | None = None   # another release in the store that holds the same files and must go first
+    labels: Path | None = None    # Track A's sidecar folder; None means data/interim/qa/<release>
+    graph: bool = True            # False with --skip-graphs: step 8 leaves Neo4j alone
     written: dict[str, Path] = field(default_factory=dict)   # files the steps hand on to later steps
     notes: dict[str, str] = field(default_factory=dict)      # what a step decided, for the run record
 
@@ -278,9 +284,26 @@ def step_load_facts(run: Run) -> dict:
                               "k1_chunks_missing_in_postgres")}
 
 
+def step_load_labels(run: Run) -> dict:
+    folder = run.labels or load_security.SIDECARS / run.name
+    if not (folder / "sidecars-manifest.json").is_file():
+        run.note("load labels", f"no access labels at {folder}: none loaded, so every record is hidden from every "
+                 "role once the role filter is on")
+        return {"labels": 0}
+    try:
+        s = load_security.load(run.release, folder, run.dsn, *run.neo4j, graph=run.graph)
+    except load_security.CheckFailed as failure:
+        raise StepFailed(str(failure)) from None
+    shown = folder.resolve().relative_to(ROOT) if folder.resolve().is_relative_to(ROOT) else folder
+    run.note("load labels", f"labels from {shown}")
+    return {"labels": s["postgres"]["labels"], "chunks_by_tier": s["postgres"]["chunks_by_tier"],
+            "graph_nodes": (s["graph"] or {}).get("nodes"),
+            "visible_chunks": {role: r["chunks"] for role, r in s["roles"].items()}, "leaks": s["leaks"]}
+
+
 STEPS = [("validate", step_validate), ("load chunks", step_load_chunks), ("embed", step_embed),
          ("build events", step_build_events), ("load events", step_load_events), ("build facts", step_build_facts),
-         ("load facts", step_load_facts)]
+         ("load facts", step_load_facts), ("load labels", step_load_labels)]
 GRAPH_STEPS = {"build events", "load events", "build facts", "load facts"}
 
 
@@ -293,7 +316,7 @@ def git_commit() -> str | None:
 
 
 def record_run(dsn: str, record: dict) -> dict | None:
-    """Step 8: write the run's row, and compare its counts with the last successful run of the same release digest
+    """The last step: write the run's row, and compare its counts with the last successful run of the same release digest
     made with the same options. Returns that run's ID and whether the counts are the same, or None when there was
     none."""
     with psycopg.connect(dsn) as conn, conn.cursor() as cur:
@@ -353,6 +376,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--appendices", type=Path, default=event_graph.OLD_EXPORT,
                         help="corpus export holding appendix 23, when the release does not")
     parser.add_argument("--endpoint", default="local-embed", help="embedding endpoint in configs/graphrag/endpoints.json")
+    parser.add_argument("--labels", type=Path, metavar="DIR",
+                        help="step 8: Track A's sidecar folder for this release (default data/interim/qa/<release>)")
     parser.add_argument("--out", type=Path, default=OUT, help="the run writes its files under <out>/<run_id>/")
     args = parser.parse_args(argv)
 
@@ -361,7 +386,8 @@ def main(argv: list[str] | None = None) -> int:
     run_id = f"{name}-{started:%Y%m%dT%H%M%SZ}"
     facts = args.facts or default_facts(args.release)
     run = Run(args.release, name, args.out / run_id, appendices=args.appendices, facts=facts,
-              endpoint=args.endpoint, reload=args.reload, replaces=args.replaces)
+              endpoint=args.endpoint, reload=args.reload, replaces=args.replaces, labels=args.labels,
+              graph=not args.skip_graphs)
     run.out.mkdir(parents=True, exist_ok=True)
     skipped = (["embed"] if args.skip_vectors else []) + (sorted(GRAPH_STEPS) if args.skip_graphs else [])
     steps = [(n, s) for n, s in STEPS if n not in skipped]
@@ -380,9 +406,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         previous = record_run(run.dsn, record)
     except Exception as failure:   # the run's outcome stands; only its record is lost
-        print(f"step 8 record: failed, {type(failure).__name__}: {failure}")
+        print(f"step {len(STEPS) + 1} record: failed, {type(failure).__name__}: {failure}")
         return 1
-    print(f"step 8 record: run {run_id} written to runs ({record['status']})")
+    print(f"step {len(STEPS) + 1} record: run {run_id} written to runs ({record['status']})")
     if previous:
         print(f"counts {'equal' if previous['same_counts'] else 'DIFFER from'} those of the previous run of this "
               f"release, {previous['run_id']}")

@@ -28,7 +28,7 @@ This plan schedules the [specification](PROJECT_DESIGN.md). It adds no scope of 
 | No domain expert has used the application or reviewed a question | The supervisor naming one or two people |
 | The reasoning lane over-states: it finds the stated cause and also lists nearby events as causes ([E34](experiments/E34-reasoning-probe.md)) | An expert's reading of ten answers, and a third question set written by someone else. The smaller unit for "the problem" is built and scored on both probes |
 | Evaluation, access by role and acceptance criteria exist only in Track A. Track B has no gate file, no interval or paired test on its scores, no calibrated judge for free text, and no written selection record. Track C has no gate file, and `platform/validate_k1.py` still checks K1 version 0 only | [§7.1](#71-doable-now-on-a-laptop-no-gpu-no-spend) R2 to R7 |
-| Access by role is not built: Track A's [labels and RFC](tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) are proposed, and the stores, the engine and the backend do not read them; one shared password guards everything | Tracks B and C agreeing to the RFC (R1) |
+| Access by role is partly built: the stores hold Track A's [labels](tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) with no record shown beyond them (Track C log C-F14), and the engine and backend can filter by role, but the engine on the stores does not read the stores' labels yet; one shared password guards everything | Track B building the access policy from the stores (R1) |
 | Four benchmark files that Track A records point to are not in the repository | Khai (R8) |
 
 **Results so far** are in the [experiment register](experiments/README.md) and [specification §8.4](PROJECT_DESIGN.md#84-what-the-first-build-runs-today). Every question set is written by the team, and every method is tuned on one well and one report family.
@@ -222,7 +222,7 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 
 | # | Who | Do | Decision | Done when |
 |---|---|---|---|---|
-| R1 | Tri, Hung | Agree Track A's [labels and RFC](tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md). Hung loads the labels into PostgreSQL and the graph; Tri filters by role before ranking and before any model context; the backend takes a role | D-71 | The role test (§10.3 of the specification) leaks nothing |
+| R1 | Tri, Hung | Agree Track A's [labels and RFC](tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md). ~~Hung loads the labels into PostgreSQL and the graph~~: done, 0 records shown beyond their labels on `demo-v3` (Track C log C-C21, C-F14); Tri filters by role before ranking and before any model context; the backend takes a role | D-71 | The role test (§10.3 of the specification) leaks nothing |
 | R2 | Tri | Track B's acceptance criteria: a document, a gate file and a command that checks recorded runs against it, in the form of Track A's | D-72 | The gates run on E32 to E34 |
 | R3 | Tri | Statistics on recorded runs: intervals on every score, a paired test between two runs, the progressive ablation (plain retrieval, then checks, routing, facts, events, coordinator) and a count of wrong answers by cause | D-70, D-73 | One command prints them from `graphrag/results/` |
 | R4 | Tri | A model judge for free text and causes, calibrated on a person-checked subset (agreement, sensitivity, specificity, bias-adjusted rate, interval). Built and tested against the stand-in model server now; run when a model is free | D-70 | The calibration is reported with sample sizes |
