@@ -49,6 +49,10 @@ def verify_local(args, paths: list[Path]) -> dict:
         print(f"{name}: K1 validation {validated['status']}, {len(validated['errors'])} errors", flush=True)
         if validated["status"] != "pass":
             raise ValueError(f"{name} failed K1 validation")
+        side_dir = args.out_dir / f"sidecars_{name}"
+        if not args.report_only or not (side_dir / "qa-ledger.json").is_file():
+            command("-m", "graph_builder.corpus", "qa", str(args.corpus), "--release", str(path),
+                    "--out", str(side_dir), "--fidelity", "--annotations")
     destination = args.out_dir / "sidecars_v3"
     ok, reason, native = verify_sidecars(paths[1], destination)
     required = {"template_decisions.json", "security_metadata.jsonl"}
@@ -92,11 +96,15 @@ def evaluate(args, paths: list[Path]) -> dict:
     merge_judges(shards, combined)
     prefix = ["--gold", str(args.gold), "--raw", str(args.raw), "--quiet"]
     demo_qa = ROOT / "data/interim/qa/demo-v3"
+    side_v2 = args.out_dir / "sidecars_v2"
+    side_v3 = args.out_dir / "sidecars_v3"
     tasks = [
-        ("v2", ["--release", str(paths[0]), "--sidecars", str(args.out_dir / "sidecars_v2")]),
-        ("v3", ["--release", str(paths[1]), "--sidecars", str(args.out_dir / "sidecars_v3"), "--judge", str(shards[1])]),
+        ("v2", ["--release", str(paths[0]), "--qa-ledger", str(side_v2 / "qa-ledger.json"), "--sidecars", str(side_v2)]),
+        ("v3", ["--release", str(paths[1]), "--qa-ledger", str(side_v3 / "qa-ledger.json"), "--sidecars", str(side_v3),
+                "--judge", str(shards[1])]),
         ("combined_v3", ["--release", str(DEMO), "--release", str(paths[1]), "--judge", str(combined),
-                         "--qa-ledger", str(demo_qa / "qa-ledger.json"), "--sidecars", str(demo_qa),
+                         "--qa-ledger", str(demo_qa / "qa-ledger.json"), "--qa-ledger", str(side_v3 / "qa-ledger.json"),
+                         "--sidecars", str(demo_qa), "--sidecars", str(side_v3),
                          "--gates", str(ROOT / "configs/benchmarks/track_a_gates_v1.json"),
                          "--gates-out", str(args.out_dir / "gates_combined_v3.json")]),
     ]

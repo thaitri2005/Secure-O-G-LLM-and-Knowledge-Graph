@@ -16,7 +16,8 @@ from graph_builder.corpus.qa.cli import run as run_qa
 from graph_builder.corpus.store import atomic_write_json, file_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = ROOT / "configs/benchmarks/track_a_scale_holdout.json"
+_TRACKED_REFERENCE = ROOT / "configs/benchmarks/track_a_scale_holdout.json"
+REFERENCE = _TRACKED_REFERENCE if _TRACKED_REFERENCE.is_file() else ROOT / "data/interim/preserved-benchmarks/track_a_scale_holdout.json"
 COHORT = (
     "forge-16a-dailyreport-003", "forge-16a-dailyreport-017", "forge-16a-dailyreport-038", "forge-16a-dailyreport-070",
     "forge-78b-dailyreport", "new-crown-1-dailyreport", "armour-myrtle-basin-dailyreport", "eastern-palm-valley-dailyreport",

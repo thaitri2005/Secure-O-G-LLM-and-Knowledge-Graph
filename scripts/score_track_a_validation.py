@@ -14,7 +14,8 @@ from graph_builder.corpus.store import file_sha256, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "configs/benchmarks/track_a_validation_sources.json"
-REFERENCE = ROOT / "configs/benchmarks/track_a_validation_reference.json"
+_TRACKED_REFERENCE = ROOT / "configs/benchmarks/track_a_validation_reference.json"
+REFERENCE = _TRACKED_REFERENCE if _TRACKED_REFERENCE.is_file() else ROOT / "data/interim/preserved-benchmarks/track_a_validation_reference.json"
 UNIT = re.compile(r"\((m/hr|klbf|ppg|m|hr)\)|\b(mmd)\b", re.I)
 PRINTED_MARKS = str.maketrans({
     "–": "-", "—": "-", "−": "-", "‘": "'", "’": "'", "“": '"', "”": '"',

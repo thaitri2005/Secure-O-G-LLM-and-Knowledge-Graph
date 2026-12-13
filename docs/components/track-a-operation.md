@@ -72,6 +72,6 @@ python scripts/benchmark_track_a_validation.py \
   --models "$TRACK_A_OCR_DIR" --workers 2
 ```
 
-Add `--only forge-003` for the single-page completion report, or `--compare-scan-fallbacks` to add the optional scan profile. The latter reuses the same conversion cache. Output contains per-document conversion times, K1 and QA timings, and cell-level discrepancies. [Source manifest](../../configs/benchmarks/track_a_validation_sources.json) · [Frozen reference](../../configs/benchmarks/track_a_validation_reference.json) · [Validation report](../reports/track-a-validation.md)
+Add `--only forge-003` for the single-page completion report, or `--compare-scan-fallbacks` to add the optional scan profile. The latter reuses the same conversion cache. Output contains per-document conversion times, K1 and QA timings, and cell-level discrepancies. [Source manifest](../../configs/benchmarks/track_a_validation_sources.json) · Frozen reference: `data/interim/preserved-benchmarks/track_a_validation_reference.json` ([preserved benchmarks](../tracks/A-ingestion/ACCEPTANCE_CRITERIA.md#5-preserved-held-out-benchmarks-manual-step)) · [Validation report](../reports/track-a-validation.md)
 
 Run the repository test suite with `python -m unittest discover -s tests`. The suite reports skips when optional packages, PDF fixtures or previous releases are absent. Generated benchmark directories belong under `data/interim/`.

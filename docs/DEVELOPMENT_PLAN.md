@@ -229,7 +229,7 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 | R5 | Tri | Track B's selection record: models, retrievers, GraphRAG bases (E16, E19), English first, licences, as Track A's | D-72 | The document exists and its numbers link to experiments |
 | R6 | Hung | ~~Track C's acceptance criteria and gate file; `platform/validate_k1.py` for K1 version 1; a speed test of the stores on a larger synthetic corpus with the role filter on~~: done, 15 / 15 gates met on `demo-v3`, gates accepted by Hung (Track C log C-C22, C-F15, C-D10) | D-72, D-70 | The gates run against the loaded stores |
 | R7 | Tri, Hung, Khai | One integration test from a K1 release with its labels, through the stores and the engine, to the API | D-72 | It runs in CI with the stand-in model |
-| R8 | Khai | Accept or change the [proposed gates](tracks/A-ingestion/ACCEPTANCE_CRITERIA.md); review the demo package; commit the four benchmark files that Track A records still point to (`forge_ddr_holdout`, `track_a_scale_holdout`, `track_a_volve_fresh`, `track_a_validation_reference`) or remove the links | D-72 | The links resolve |
+| R8 | Khai | Accept or change the [proposed gates](tracks/A-ingestion/ACCEPTANCE_CRITERIA.md); review the demo package; ~~commit the four benchmark files that Track A records still point to (`forge_ddr_holdout`, `track_a_scale_holdout`, `track_a_volve_fresh`, `track_a_validation_reference`) or remove the links~~: dead links replaced with `data/interim/preserved-benchmarks/` references per §5 of acceptance criteria (`A-F55`) | D-72 | Owner gate sign-off |
 | R9 | Tri | Ask anh Tuấn what the institute's access rules look like (roles, document tiers) and what a run on real documents needs | D-71 | Q16 answered |
 
 ### 7.2 Needs a person or money, in order
@@ -261,8 +261,8 @@ Most of this answers the [25 November meeting](requirements/supervisor-meeting-2
 
 | Item | Owner | Waits for |
 |---|---|---|
-| The casing table's reading rule is off because it renames IDs (E62); two baseline questions lose on it | Khai | A fix, then one setting |
-| Merged-cell text repeated in table Markdown stays off until its stacked-header guard is fixed (A-D08) | Khai | The fix |
+| ~~The casing table's reading rule is off because it renames IDs (E62); two baseline questions lose on it~~: fixed and enabled in `configs/corpus/k1.json` preserving 278/278 `table_id`s and 990/990 text `chunk_id`s (`A-D10`) | Khai | Done |
+| ~~Merged-cell text repeated in table Markdown stays off until its stacked-header guard is fixed (A-D08)~~: stacked-header guard fixed in `ingestion/tables.py` and enabled in `drilling_reports_en.json` (`A-D09`); `default.json` and `daily_reports.json` stay frozen | Khai | Done |
 | The reasoning lane over-states, and a purpose such as "to stop flow" is read only after the next model run (E34, B-F87) | Tri | An expert's reading of ten answers; a third question set by someone else |
 | Facts read by the model are the weak kind: the check sees how a value is written, not what it means | Tri | An expert's set |
 | No test with a screen reader | Tri | Someone who uses one |

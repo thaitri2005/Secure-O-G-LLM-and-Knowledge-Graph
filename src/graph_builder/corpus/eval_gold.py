@@ -570,8 +570,8 @@ def score_keyed(case, truth, release, file_id, pages, ctx, result):
 
 
 def score_phrases(case, truth, release, file_id, pages, ctx, result):
-    found = total = 0
-    per_page, missing, chunks_all = [], [], []
+    found = found_with_sections = total = 0
+    per_page, missing, missing_with_sections, chunks_all = [], [], [], []
     for block in truth["phrases"]:
         page = block["page"]
         chunks = release.chunks_on.get((file_id, page), [])
@@ -580,11 +580,18 @@ def score_phrases(case, truth, release, file_id, pages, ctx, result):
         hay += [f"{fld.get('key') or ''} {fld.get('value') or ''}" for f in release.forms_on.get((file_id, page), [])
                 for fld in f.get("fields") or []]
         recall = em.phrase_recall(block["phrases"], "\n".join(hay))
+        sec_hay = list(hay) + [c.get("section") or "" for c in chunks] + [" ".join(c.get("section_path") or ()) for c in chunks]
+        recall_sec = em.phrase_recall(block["phrases"], "\n".join(sec_hay))
         found += recall["numerator"]
+        found_with_sections += recall_sec["numerator"]
         total += recall["denominator"]
         missing += [{"page": page, "phrase": p} for p in recall["missing"]]
-        per_page.append({"page": page, "found": recall["numerator"], "phrases": recall["denominator"]})
-    result["metrics"] = {"recall": em.rate(found, total, "no_phrases"), "pages": per_page, "missing": missing}
+        missing_with_sections += [{"page": page, "phrase": p} for p in recall_sec["missing"]]
+        per_page.append({"page": page, "found": recall["numerator"], "found_with_sections": recall_sec["numerator"],
+                         "phrases": recall["denominator"]})
+    result["metrics"] = {"recall": em.rate(found, total, "no_phrases"),
+                         "recall_with_sections": em.rate(found_with_sections, total, "no_phrases"),
+                         "pages": per_page, "missing": missing, "missing_with_sections": missing_with_sections}
     result["defective"] = found < total
     result["flagged_review"] = any_review(chunks_all)
     result["matched"] = {"chunk_count": len(chunks_all)}
@@ -684,7 +691,7 @@ def _empty_page_explanations(release: Release, empty: list[dict], ledger_pages: 
 _RAW_CACHE: dict[tuple[str, str], Path | None] = {}
 
 
-def raw_word_count(raw: Path, file_row: dict, page: int) -> int | None:
+def raw_pdf_path(raw: Path, file_row: dict) -> Path | None:
     name, sha = file_row.get("original_name"), file_row.get("sha256")
     if not name or not sha:
         return None
@@ -696,7 +703,11 @@ def raw_word_count(raw: Path, file_row: dict, page: int) -> int | None:
                 found = candidate
                 break
         _RAW_CACHE[key] = found
-    pdf = _RAW_CACHE[key]
+    return _RAW_CACHE[key]
+
+
+def raw_word_count(raw: Path, file_row: dict, page: int) -> int | None:
+    pdf = raw_pdf_path(raw, file_row)
     if pdf is None:
         return None
     from . import text_layer
@@ -767,7 +778,58 @@ def forms_fallback(release: Release) -> dict:
             "fallback_ok": em.rate(good, len(unverified), "no_unverified_forms"), "violations_first_20": bad}
 
 
-def uncertainty_routing(release: Release, cfg: dict, caveats: dict | None, caveat_status: str) -> dict:
+def _record_pages_for_e1(record: dict) -> list[int]:
+    pages = set(record.get("pages") or [])
+    pages.update(r["page"] for r in record.get("regions") or () if r.get("page") is not None)
+    pages.update(p["page"] for p in record.get("parts") or () if p.get("page") is not None)
+    if record.get("page") is not None:
+        pages.add(record["page"])
+    return sorted(pages)
+
+
+def _rotated_source_rate(release: Release, caveats: dict, raw: Path | None) -> dict:
+    pdf_signals = (caveats.get("inputs") or {}).get("pdf_signals")
+    if pdf_signals != "evaluated":
+        return {"status": "NOT MEASURED", "reason": f"inputs.pdf_signals={pdf_signals}"}
+    if raw is None:
+        return {"status": "NOT MEASURED", "reason": "no --raw directory provided"}
+    from . import text_layer
+
+    rotated_pages: set[tuple[str, int]] = set()
+    by_file: dict[str, list[dict]] = defaultdict(list)
+    for page_row in release.pages:
+        by_file[page_row["file_id"]].append(page_row)
+    for file_row in release.files:
+        pdf = raw_pdf_path(raw, file_row)
+        if pdf is None:
+            return {"status": "NOT MEASURED", "reason": f"source PDF absent for {file_row.get('file_id')}"}
+        fid = file_row["file_id"]
+        with text_layer.source_document_cache(pdf):
+            for page_row in by_file.get(fid, ()):
+                if page_row.get("mode") == "ocr":
+                    continue
+                turn = text_layer.source_page(pdf, page_row["page"], upright=True).get("upright_turn")
+                if turn not in (0, None):
+                    rotated_pages.add((fid, page_row["page"]))
+    record_tags: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for row in caveats.get("rows", ()):
+        rtype = row.get("record_type")
+        rid = row.get("record_id") or row.get("chunk_id") or row.get("table_id") or row.get("form_id")
+        if rtype and rid:
+            for item in row.get("caveats") or ():
+                record_tags[(rtype, rid)].add(item.get("tag"))
+    expected: list[tuple[str, str]] = []
+    for rtype, records, id_key in (("table", release.tables, "table_id"), ("form", release.forms, "form_id"),
+                                   ("chunk", release.chunks, "chunk_id")):
+        for rec in records:
+            if any((rec["file_id"], p) in rotated_pages for p in _record_pages_for_e1(rec)):
+                expected.append((rtype, rec[id_key]))
+    hit = sum("rotated_source" in record_tags.get(key, set()) for key in expected)
+    return em.rate(hit, len(expected), "no_rotated_records")
+
+
+def uncertainty_routing(release: Release, cfg: dict, caveats: dict | None, caveat_status: str,
+                        raw: Path | None = None) -> dict:
     """Gates (e1)-(e3) parts that the release alone (and verified caveat sidecars) can measure."""
     pattern = re.compile(cfg.get("truncation_line_pattern", r"(?i)^\s*\d+\s+records?\s+not\s+printed\s*$"))
     ocr_chunks = [c for c in release.chunks if c.get("ocr")
@@ -796,10 +858,7 @@ def uncertainty_routing(release: Release, cfg: dict, caveats: dict | None, cavea
     e1 = {}
     for tag, chunks in checks.items():
         e1[tag] = em.rate(sum(tag in tags.get(c["chunk_id"], set()) for c in chunks), len(chunks), "no_records")
-    pdf_signals = (caveats.get("inputs") or {}).get("pdf_signals")
-    e1["rotated_source"] = {"status": "NOT MEASURED",
-                            "reason": (f"inputs.pdf_signals={pdf_signals}" if pdf_signals != "evaluated" else
-                                       "per-record rotation check needs the PDF upright turn; not implemented in v1")}
+    e1["rotated_source"] = _rotated_source_rate(release, caveats, raw)
     result["e1"] = e1
     return result
 
@@ -866,7 +925,7 @@ def calibration_rows(name: str, labels: dict[str, bool | None], results: list[di
 # --------------------------------------------------------------------------------------------------------- gates
 def gate_metrics(report: dict) -> dict:
     metrics: dict[str, Any] = {}
-    first = report["releases"][0]["identity"][:12] if report["releases"] else None
+    first = report["releases"][0]["report_key"] if report["releases"] else None
     comp = report["completeness"].get(first, {}) if first else {}
     metrics["completeness.page_count_gap"] = comp.get("page_count_gap")
     metrics["completeness.held_back"] = comp.get("held_back")
@@ -879,18 +938,32 @@ def gate_metrics(report: dict) -> dict:
     unc = report["uncertainty"].get(first, {}) if first else {}
     metrics["uncertainty.e3_ocr_origin_review"] = (unc.get("e3_ocr_origin_review") or {}).get("value")
     metrics["uncertainty.e2_review_on_flagged_pages"] = (unc.get("e2_review_on_flagged_pages") or {}).get("value")
+    e1 = unc.get("e1") if isinstance(unc.get("e1"), dict) else {}
+    for tag in ("ocr_unverified", "truncated_source_print", "quality_review", "rotated_source"):
+        item = e1.get(tag)
+        if isinstance(item, dict) and item.get("value") is not None:
+            metrics[f"uncertainty.e1.{tag}"] = item["value"]
     metrics["triage.all.recall"] = report["triage"]["all"]["recall"]["value"]
     metrics["triage.all.precision"] = report["triage"]["all"]["precision"]["value"]
     metrics["triage.human_verified.recall"] = report["triage"]["human_verified"]["recall"]["value"]
     combined: dict[tuple[str, str, str], list[int]] = {}
+    f1_combined: dict[tuple[str, str, str], list[int]] = {}
     for row in report["aggregates"]:
         for name, value in row["metrics"].items():
+            if not isinstance(value, dict):
+                continue
             if "numerator" in value and value.get("denominator") is not None:
                 slot = combined.setdefault((row["group"], row["stratum"], name), [0, 0])
                 slot[0] += value["numerator"]
                 slot[1] += value["denominator"]
+            elif "matched" in value and value.get("gold") is not None and value.get("pred") is not None:
+                slot = f1_combined.setdefault((row["group"], row["stratum"], name), [0, 0])
+                slot[0] += 2 * value["matched"]
+                slot[1] += value["gold"] + value["pred"]
     for (group, stratum, name), (k, n) in sorted(combined.items()):
         metrics[f"agg.{group}.{stratum}.{name}"] = Fraction(k, n) if n else None
+    for (group, stratum, name), (num, den) in sorted(f1_combined.items()):
+        metrics[f"agg.{group}.{stratum}.{name}"] = Fraction(num, den) if den else None
     return metrics
 
 
@@ -939,10 +1012,18 @@ def environment() -> dict:
     return {"python": platform.python_version(), **versions}
 
 
+def _normalize_paths(value: Path | list[Path] | tuple[Path, ...] | None) -> list[Path]:
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        return [Path(p) for p in value if p is not None]
+    return [Path(value)]
+
+
 def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path: Path | None = None,
-             qa_ledger: Path | None = None, sidecars: Path | None = None, judges: list[Path] = (),
-             raw: Path | None = None, overlays: list[Path] = (), gates: Path | None = None,
-             command: str = "") -> tuple[dict, str, bool]:
+             qa_ledger: Path | list[Path] | None = None, sidecars: Path | list[Path] | None = None,
+             judges: list[Path] = (), raw: Path | None = None, overlays: list[Path] = (),
+             gates: Path | None = None, command: str = "") -> tuple[dict, str, bool]:
     """Run the whole evaluation. Returns (report, markdown, gates_failed)."""
     cfg = load_config(cfg_path)
     gold = load_gold(gold_path)
@@ -959,25 +1040,66 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
             release.report_key = f"{release.report_key}-{index}"
         seen_keys.add(release.report_key)
     judge_files = load_judges(list(judges), gold, {c["case_id"] for c in cases})
-    ledger, ledger_status, ledger_pages, ledger_tables = None, "not given", None, None
-    ledger_page_signals: dict = {}
-    if qa_ledger is not None:
-        ledger, ledger_status = load_ledger(qa_ledger, releases[0])
-        if ledger is not None:
-            pages_idx, ledger_tables = ledger_index(ledger)
-            ledger_pages = {k: {s.get("code") for s in v} for k, v in pages_idx.items()}
-            ledger_page_signals = pages_idx
-    caveats, caveat_status = load_caveats(sidecars if sidecars is not None else
-                                          (qa_ledger.parent if qa_ledger is not None else None), releases[0])
+
+    ledger_paths = _normalize_paths(qa_ledger)
+    sidecar_paths = _normalize_paths(sidecars)
+    if not sidecar_paths and ledger_paths:
+        sidecar_paths = [p.parent for p in ledger_paths]
+
+    ledgers_by_key: dict[str, tuple[dict | None, str, dict | None, dict | None, dict]] = {}
+    for index, rel in enumerate(releases):
+        matched_ledger, status = None, "not given"
+        for lpath in ledger_paths:
+            cand, cstatus = load_ledger(lpath, rel)
+            if cand is not None:
+                matched_ledger, status = cand, cstatus
+                break
+            if index == 0 and status == "not given":
+                status = cstatus
+        if matched_ledger is not None:
+            p_idx, t_idx = ledger_index(matched_ledger)
+            ledgers_by_key[rel.report_key] = (matched_ledger, status, {k: {s.get("code") for s in v} for k, v in p_idx.items()},
+                                              t_idx, p_idx)
+        else:
+            ledgers_by_key[rel.report_key] = (None, status, None, None, {})
+
+    caveats_by_key: dict[str, tuple[dict | None, str]] = {}
+    used_sidecars: set[int] = set()
+    for index, rel in enumerate(releases):
+        if not sidecar_paths:
+            caveats_by_key[rel.report_key] = (load_caveats(None, rel) if index == 0
+                                              else (None, "NOT_EVALUATED: sidecars not requested"))
+            continue
+        matched_cav, cstatus = None, "UNUSED: sidecar consumer check failed"
+        for s_idx, spath in enumerate(sidecar_paths):
+            if s_idx in used_sidecars:
+                continue
+            cand, cand_status = load_caveats(spath, rel)
+            if cand is not None:
+                matched_cav, cstatus = cand, cand_status
+                used_sidecars.add(s_idx)
+                break
+            cstatus = cand_status
+        if matched_cav is None and index > 0 and len(sidecar_paths) == 1 and 0 in used_sidecars:
+            cstatus = "sidecars apply to the first release only"
+        caveats_by_key[rel.report_key] = (matched_cav, cstatus)
+
+    first_key = releases[0].report_key
+    ledger, ledger_status, _, _, _ = ledgers_by_key[first_key]
+    _, caveat_status = caveats_by_key[first_key]
+
     refs = References({c["case_id"]: c for c in cases})
     ctx = Context(gold, releases, cfg, refs, ledger)
     results = [evaluate_case(case, ctx) for case in sorted(cases, key=lambda c: c["case_id"])]
-    if caveats:
-        mark_source_grid_reviews(results, cases, gold, releases[0], caveats["rows"])
+    for rel in releases:
+        rel_cav, _ = caveats_by_key[rel.report_key]
+        if rel_cav:
+            mark_source_grid_reviews(results, cases, gold, rel, rel_cav["rows"])
 
-    # Judges: the QA sidecar (when its ledger link matches) and offline judge files.
+    # Judges: the QA sidecar (when at least one ledger link matches) and offline judge files.
     judge_rows, judge_labels = [], {}
-    if ledger is not None:
+    rel_by_key = {rel.report_key: rel for rel in releases}
+    if any(ledgers_by_key[rel.report_key][0] is not None for rel in releases):
         severities = set(cfg["flag_severities"])
         labels = {}
         by_id = {c["case_id"]: c for c in cases}
@@ -985,15 +1107,17 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
             if r["status"] != "EVALUATED":
                 continue
             case = by_id[r["case_id"]]
-            file_id = releases[0].by_sha.get(gold["sources"][case["source_key"]]["sha256"], {}).get("file_id")
-            if r["release"] != releases[0].report_key or file_id is None:
+            rel = rel_by_key.get(r["release"])
+            rel_ledger, _, _, rel_tables, rel_page_signals = ledgers_by_key.get(r["release"], (None, "", None, None, {}))
+            file_id = rel.by_sha.get(gold["sources"][case["source_key"]]["sha256"], {}).get("file_id") if rel else None
+            if rel_ledger is None or file_id is None:
                 labels[r["case_id"]] = None
                 continue
             if r["kind"] in ("table_grid", "keyed_cells", "table_join"):
                 ids = r["matched"].get("table_ids") or ([r["matched"].get("table_id")] if r["matched"].get("table_id") else [])
-                signals = [s for t in ids for s in ledger_tables.get(t, [])]
+                signals = [s for t in ids for s in (rel_tables or {}).get(t, [])]
             else:
-                signals = [s for p in case["page_numbers"] for s in ledger_page_signals.get((file_id, p), [])]
+                signals = [s for p in case["page_numbers"] for s in rel_page_signals.get((file_id, p), [])]
             labels[r["case_id"]] = any(s.get("severity") in severities for s in signals)
         judge_labels["qa_sidecar"] = labels
         judge_rows += calibration_rows("qa_sidecar", labels, results, None)
@@ -1017,13 +1141,14 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
     triage["silver_reference"]["label"] = "vs silver reference"
 
     completeness, provenance, fallback, uncertainty, validators = {}, {}, {}, {}, {}
-    for index, release in enumerate(releases):
+    for release in releases:
         key = release.report_key
-        release_caveats = caveats if index == 0 else None
+        release_caveats, rel_caveat_status = caveats_by_key[key]
+        _, _, rel_ledger_pages, _, _ = ledgers_by_key[key]
         validators[key] = release.validator()
         base = em.completeness(release.files, release.pages, release.chunks, {})
         explanations, basis = _empty_page_explanations(release, base["empty_page_list"],
-                                                       ledger_pages if index == 0 else None, raw, cfg)
+                                                       rel_ledger_pages, raw, cfg)
         comp = em.completeness(release.files, release.pages, release.chunks, explanations)
         comp["explanation_basis"] = basis
         comp["held_back"] = len(release.manifest.get("held_back") or [])
@@ -1036,8 +1161,7 @@ def evaluate(gold_path: Path, release_paths: list[tuple[Path, str]], *, cfg_path
         completeness[key] = comp
         provenance[key] = provenance_checks(release)
         fallback[key] = forms_fallback(release)
-        uncertainty[key] = uncertainty_routing(release, cfg, release_caveats,
-                                               caveat_status if index == 0 else "sidecars apply to the first release only")
+        uncertainty[key] = uncertainty_routing(release, cfg, release_caveats, rel_caveat_status, raw=raw)
 
     coverage: dict[str, Any] = {"total": len(results), "evaluated": sum(r["status"] == "EVALUATED" for r in results),
                                 "not_in_release": sum(r["status"] == "NOT_IN_RELEASE" for r in results),

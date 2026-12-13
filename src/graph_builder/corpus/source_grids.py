@@ -159,7 +159,7 @@ def replacement_for(region, candidate, table, get_native, children, page):
     return template_for_repair(children, native, page)
 
 
-def _cluster_positions(values: list[float], tolerance: float = 2.0) -> list[float]:
+def _cluster_positions(values: list[float], tolerance: float = 3.5) -> list[float]:
     groups: list[list[float]] = []
     for value in sorted(values):
         if not groups or value - groups[-1][-1] > tolerance:
@@ -167,6 +167,152 @@ def _cluster_positions(values: list[float], tolerance: float = 2.0) -> list[floa
         else:
             groups[-1].append(value)
     return [round(sum(group) / len(group), 2) for group in groups]
+
+
+def _covered_clusters(items: list[tuple[float, float, float]], min_coverage: float,
+                      tolerance: float = 3.5) -> list[tuple[float, list[tuple[float, float]]]]:
+    """Cluster parallel ruling strokes (including double-line borders) and keep axes with enough covered span."""
+    groups: list[list[tuple[float, tuple[float, float]]]] = []
+    for pos, start, end in sorted(items, key=lambda item: item[0]):
+        if not groups or pos - groups[-1][-1][0] > tolerance:
+            groups.append([(pos, (start, end))])
+        else:
+            groups[-1].append((pos, (start, end)))
+    axes: list[tuple[float, list[tuple[float, float]]]] = []
+    for group in groups:
+        intervals = sorted(span for _, span in group)
+        covered, cur_start, cur_end = 0.0, intervals[0][0], intervals[0][1]
+        for nxt_start, nxt_end in intervals[1:]:
+            if nxt_start <= cur_end + 2.0:
+                cur_end = max(cur_end, nxt_end)
+            else:
+                covered += cur_end - cur_start
+                cur_start, cur_end = nxt_start, nxt_end
+        covered += cur_end - cur_start
+        if covered >= min_coverage:
+            axes.append((round(sum(pos for pos, _ in group) / len(group), 2), intervals))
+    return axes
+
+
+def _pdfium_ruled_components(rulings: list[list[float]], tolerance: float = 3.5) -> list[tuple[list[float], list[tuple[float, float, float, float]]]]:
+    """Split page rulings into connected table components and reconstruct merged physical cell rectangles."""
+    thin_h: list[tuple[str, float, float, float, float]] = []
+    thin_v: list[tuple[str, float, float, float, float]] = []
+    rects: list[tuple[float, float, float, float]] = []
+    for l, t, r, b in rulings:
+        w, h = r - l, b - t
+        if w > 10.0 and h <= 2.5:
+            y = (t + b) / 2
+            thin_h.append(("h", l, y, r, y))
+        elif h > 6.0 and w <= 2.5:
+            x = (l + r) / 2
+            thin_v.append(("v", x, t, x, b))
+        elif w > 12.0 and h > 6.0:
+            rects.append((l, t, r, b))
+    segs = list(thin_h) + list(thin_v)
+    if segs:
+        # Group thin stroke segments first so inner cell-shading rectangles inside an already-stroked table are ignored.
+        t_boxes = [(min(s[1], s[3]) - tolerance, min(s[2], s[4]) - tolerance,
+                    max(s[1], s[3]) + tolerance, max(s[2], s[4]) + tolerance) for s in segs]
+        t_parent = list(range(len(segs)))
+
+        def t_find(i: int) -> int:
+            while t_parent[i] != i:
+                t_parent[i] = t_parent[t_parent[i]]
+                i = t_parent[i]
+            return i
+
+        for i, bi in enumerate(t_boxes):
+            for j in range(i + 1, len(t_boxes)):
+                bj = t_boxes[j]
+                if bi[0] <= bj[2] and bj[0] <= bi[2] and bi[1] <= bj[3] and bj[1] <= bi[3]:
+                    ri, rj = t_find(i), t_find(j)
+                    if ri != rj:
+                        t_parent[ri] = rj
+        stroked_regions: list[tuple[float, float, float, float]] = []
+        by_root: dict[int, list[tuple[str, float, float, float, float]]] = defaultdict(list)
+        for idx, seg in enumerate(segs):
+            by_root[t_find(idx)].append(seg)
+        for group in by_root.values():
+            if sum(s[0] == "h" for s in group) >= 2 and sum(s[0] == "v" for s in group) >= 2:
+                stroked_regions.append((min(min(s[1], s[3]) for s in group) - tolerance,
+                                        min(min(s[2], s[4]) for s in group) - tolerance,
+                                        max(max(s[1], s[3]) for s in group) + tolerance,
+                                        max(max(s[2], s[4]) for s in group) + tolerance))
+    else:
+        stroked_regions = []
+    for l, t, r, b in rects:
+        if not any(rx0 <= r and l <= rx1 and ry0 <= b and t <= ry1 for rx0, ry0, rx1, ry1 in stroked_regions):
+            segs.extend([("h", l, t, r, t), ("h", l, b, r, b), ("v", l, t, l, b), ("v", r, t, r, b)])
+    if len(segs) < 4:
+        return []
+    boxes = [(min(s[1], s[3]) - tolerance, min(s[2], s[4]) - tolerance,
+              max(s[1], s[3]) + tolerance, max(s[2], s[4]) + tolerance) for s in segs]
+    parent = list(range(len(segs)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, bi in enumerate(boxes):
+        for j in range(i + 1, len(boxes)):
+            bj = boxes[j]
+            if bi[0] <= bj[2] and bj[0] <= bi[2] and bi[1] <= bj[3] and bj[1] <= bi[3]:
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[ri] = rj
+    grouped: dict[int, list[tuple[str, float, float, float, float]]] = defaultdict(list)
+    for idx, seg in enumerate(segs):
+        grouped[find(idx)].append(seg)
+
+    components: list[tuple[list[float], list[tuple[float, float, float, float]]]] = []
+    for comp in grouped.values():
+        hs = [(s[2], s[1], s[3]) for s in comp if s[0] == "h"]
+        vs = [(s[1], s[2], s[4]) for s in comp if s[0] == "v"]
+        if len(hs) < 2 or len(vs) < 2:
+            continue
+        x0 = min(min(s[1] for s in hs), min(s[0] for s in vs))
+        x1 = max(max(s[2] for s in hs), max(s[0] for s in vs))
+        y0 = min(min(s[0] for s in hs), min(s[1] for s in vs))
+        y1 = max(max(s[0] for s in hs), max(s[2] for s in vs))
+        width, height = max(x1 - x0, 1.0), max(y1 - y0, 1.0)
+        xc = _covered_clusters(vs, min(height * 0.5, max(8.0, 0.2 * height)), tolerance)
+        yc = _covered_clusters(hs, min(width * 0.5, max(15.0, 0.08 * width)), tolerance)
+        if not (3 <= len(xc) <= 41 and 3 <= len(yc) <= 201):
+            continue
+        xs, ys = [pos for pos, _ in xc], [pos for pos, _ in yc]
+        rows, cols = len(ys) - 1, len(xs) - 1
+
+        def has_v(edge_idx: int, ya: float, yb: float) -> bool:
+            need = 0.5 * (yb - ya)
+            return sum(max(0.0, min(b, yb) - max(a, ya)) for a, b in xc[edge_idx][1]) >= need
+
+        def has_h(edge_idx: int, xa: float, xb: float) -> bool:
+            need = 0.5 * (xb - xa)
+            return sum(max(0.0, min(b, xb) - max(a, xa)) for a, b in yc[edge_idx][1]) >= need
+
+        used = [[False] * cols for _ in range(rows)]
+        cell_rects: list[tuple[float, float, float, float]] = []
+        for r in range(rows):
+            for c in range(cols):
+                if used[r][c]:
+                    continue
+                ce = c + 1
+                while ce < cols and not used[r][ce] and not has_v(ce, ys[r], ys[r + 1]):
+                    ce += 1
+                re_ = r + 1
+                while re_ < rows and all(not used[re_][k] and not has_h(re_, xs[k], xs[k + 1]) for k in range(c, ce)):
+                    if (c > 0 and not has_v(c, ys[re_], ys[re_ + 1])) or (ce < cols and not has_v(ce, ys[re_], ys[re_ + 1])):
+                        break
+                    re_ += 1
+                for rr in range(r, re_):
+                    for cc in range(c, ce):
+                        used[rr][cc] = True
+                cell_rects.append((xs[c], ys[r], xs[ce], ys[re_]))
+        components.append(([xs[0], ys[0], xs[-1], ys[-1]], cell_rects))
+    return sorted(components, key=lambda item: (item[0][1], item[0][0]))
 
 
 def pdfium_panels(pdf, number: int, allow_complex: bool, geometry_gate=None, *, allow_borderless: bool = False):
@@ -183,36 +329,36 @@ def pdfium_panels(pdf, number: int, allow_complex: bool, geometry_gate=None, *, 
     rulings = layer.get("rulings", ())
     found_ruled = False
     if rulings and words:
-        horiz = [r for r in rulings if r[2] - r[0] > 20 and r[3] - r[1] <= 2.5]
-        vert = [r for r in rulings if r[3] - r[1] > 12 and r[2] - r[0] <= 2.5]
-        rects = [r for r in rulings if r[2] - r[0] > 20 and r[3] - r[1] > 12]
-        xs = _cluster_positions([x for r in vert for x in ((r[0] + r[2]) / 2,)] + [x for r in rects for x in (r[0], r[2])])
-        ys = _cluster_positions([y for r in horiz for y in ((r[1] + r[3]) / 2,)] + [y for r in rects for y in (r[1], r[3])])
-        if 3 <= len(xs) <= 41 and 3 <= len(ys) <= 201:
-            bbox_u = [xs[0], ys[0], xs[-1], ys[-1]]
+        for bbox_u, cell_rects in _pdfium_ruled_components(rulings):
             bbox_d = physical_box(bbox_u, layer)
-            if geometry_gate is None or geometry_gate(bbox_d):
-                slots = [(xs[c], ys[r], xs[c + 1], ys[r + 1])
-                         for r in range(len(ys) - 1) for c in range(len(xs) - 1)]
-                shape = cell_slots(slots)
-                if shape is not None:
-                    panel = materialize_panel(shape, bbox_u, lambda box: compact(read_words(words, box)))
-                    if panel is not None:
-                        headers = panel["header_rows"]
-                        grid = panel["grid"]
-                        labels = [" ".join(row[c] for row in grid[:headers] if row[c]) for c in range(len(grid[0]))]
-                        if (all(len(label.split()) <= 12 for label in labels)
-                                and any(MEASUREMENT.fullmatch(v) for row in grid[headers:] for v in row)
-                                and plausible_grid([labels, *grid[headers:]])):
-                            panel["bbox"] = bbox_d
-                            panel["cell_boxes"] = [[physical_box(b, layer) if b else None for b in row]
-                                                   for row in panel["cell_boxes"]]
-                            found_ruled = True
-                            if allow_complex and layer.get("upright_for_pairing"):
-                                yield dict(panel, rule=complex_grids.RULE,
-                                           rotation=(layer.get("upright_turn", 0), layer["rotation"]))
-                            else:
-                                yield panel
+            if geometry_gate is not None and not geometry_gate(bbox_d):
+                continue
+            shape = cell_slots(cell_rects)
+            if shape is None:
+                continue
+            panel = materialize_panel(shape, bbox_u, lambda box: compact(read_words(words, box)))
+            if panel is None:
+                continue
+            headers = panel["header_rows"]
+            grid = panel["grid"]
+            has_spans = headers > 1 or any(cell["row_span"] > 1 or cell["col_span"] > 1 for cell in panel["cells"])
+            if has_spans and not allow_complex:
+                continue
+            if headers > 1 and any(NUMERIC.fullmatch(v) for row in grid[:headers] for v in row):
+                continue
+            labels = [" ".join(row[c] for row in grid[:headers] if row[c]) for c in range(len(grid[0]))]
+            if (all(len(label.split()) <= 12 for label in labels)
+                    and any(MEASUREMENT.fullmatch(v) for row in grid[headers:] for v in row)
+                    and plausible_grid([labels, *grid[headers:]])):
+                panel["bbox"] = bbox_d
+                panel["cell_boxes"] = [[physical_box(b, layer) if b else None for b in row]
+                                       for row in panel["cell_boxes"]]
+                found_ruled = True
+                if allow_complex and (layer.get("upright_for_pairing") or has_spans):
+                    yield dict(panel, rule=complex_grids.RULE,
+                               rotation=(layer.get("upright_turn", 0), layer["rotation"]))
+                else:
+                    yield panel
     if allow_borderless and not found_ruled and (layer.get("upright_for_pairing") or layer.get("rotation")):
         for panel in read_aligned_panels(words, words):
             bbox_d = physical_box(panel["bbox"], layer)

@@ -41,8 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--gold", required=True)
     parser.add_argument("--release", action="append", required=True)
-    parser.add_argument("--qa-ledger")
-    parser.add_argument("--sidecars")
+    parser.add_argument("--qa-ledger", action="append", default=[])
+    parser.add_argument("--sidecars", action="append", default=[])
     parser.add_argument("--judge", action="append", default=[])
     parser.add_argument("--raw")
     parser.add_argument("--overlay", action="append", default=[])
@@ -54,6 +54,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quiet", action="store_true", help="do not print the Markdown")
     args = parser.parse_args(argv)
     releases = [(resolve(p), p) for p in args.release]
+    ledgers = [resolve(p) for p in args.qa_ledger]
+    sidecar_dirs = [resolve(p) for p in args.sidecars]
     try:
         if args.gates_out and not args.gates:
             raise eval_gold.InputError("--gates-out requires --gates")
@@ -62,8 +64,10 @@ def main(argv: list[str] | None = None) -> int:
             if value and any(inside(resolve(value), path) for path, _ in releases):
                 raise eval_gold.InputError(f"--{name.replace('_', '-')} {value}: output must be outside every --release")
         report, markdown, failed = eval_gold.evaluate(
-            resolve(args.gold), releases, cfg_path=resolve(args.config), qa_ledger=resolve(args.qa_ledger),
-            sidecars=resolve(args.sidecars), judges=[resolve(p) for p in args.judge], raw=resolve(args.raw),
+            resolve(args.gold), releases, cfg_path=resolve(args.config),
+            qa_ledger=(ledgers[0] if len(ledgers) == 1 else (ledgers or None)),
+            sidecars=(sidecar_dirs[0] if len(sidecar_dirs) == 1 else (sidecar_dirs or None)),
+            judges=[resolve(p) for p in args.judge], raw=resolve(args.raw),
             overlays=[resolve(p) for p in args.overlay], gates=resolve(args.gates),
             command="python scripts/evaluate_track_a_ingestion.py " + " ".join(argv))
     except eval_gold.InputError as error:

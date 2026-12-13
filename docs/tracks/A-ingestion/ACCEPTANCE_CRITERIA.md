@@ -41,8 +41,10 @@ python scripts/evaluate_track_a_ingestion.py --gold configs/benchmarks/track_a_g
 
 (exit 0). "No regression" thresholds equal the WS1 baseline report on the baseline copy
 (`data/interim/eval/ws1-baseline-f2d7097/report.json`), rounded down for `>=` and up for `<=` at the fourth decimal.
-"Runner" = what the `--gates` table prints; gates whose metric `eval_gold.gate_metrics` does not export print
-`NOT MEASURED` there, and their value is read from the named block of `report.json`.
+"Runner" = what the `--gates` table printed on the historical WS2 run; since Chặng 2 (`A-F55`), `eval_gold.gate_metrics`
+also exports `a4-gold-silent-record-drop`, `c2-forms-kv-exact` and all four `e1-*` gates (including per-record
+`e1-rotated-source`), and `scripts/evaluate_track_a_ingestion.py` accepts repeated `--qa-ledger` and `--sidecars` flags
+matched per release by digest and manifest identity.
 
 | Gate | Metric (report.json) | Threshold | Kind | Measured on demo-v2 | Status |
 |---|---|---|---|---|---|
@@ -81,9 +83,16 @@ python scripts/evaluate_track_a_ingestion.py --gold configs/benchmarks/track_a_g
 Coverage of this run: 34 of 406 gold cases evaluated (all in the `demo_release` group); 13 `local_not_in_demo` cases and
 359 `preserved_holdout` references are `NOT_IN_RELEASE`. The `ocr_scan` stratum is NOT EVALUATED (no case PDF is local).
 
-The refreshed `demo-v2` and `demo-v3` scores are **VERIFIED · HUMAN_VERIFIED**. Both scored 97/107 on phrase recall
-(0.9065), below the existing blocking threshold of 0.9072. The candidate met `a4-gold-silent-record-drop` on the demo
-set. The separate local non-demo comparison also uses human-verified gold. [Candidate and local holdout measurements](EXTRACTION_AND_EVALUATION_EVIDENCE.md)
+The refreshed `demo-v2` and `demo-v3` scores are **VERIFIED · HUMAN_VERIFIED**. Both scored 97/107 on official phrase
+recall (0.9065), below the existing blocking threshold of 0.9072 (diagnostic `recall_with_sections` reaches 102/107,
+0.9533, showing five of the ten missing phrases live in `chunk["section"]`). On `demo-v3` with verified sidecars and
+`--raw data/raw`, the `--gates` runner measures **27 MET / 3 NOT MET / 1 NOT MEASURED** (only vacuous
+`e2-review-on-flagged-pages` has no flagged pages), and a clean-room `pypdfium2`-only export (`fitz` and `pymupdf`
+blocked) matches dual-reader `demo-v3` across all gold metrics (401/401 numeric cells, 12/12 AFE keyed cells, 206/206
+forms, 0/101 row drops, 14/14 joins including `jn-eowr-56-32-p25-26`, 286 tables). The separate local non-demo
+comparison (`local-v3`, 8 PDFs, 253 pages) also uses human-verified gold (`268/393` exact numeric cells after physical
+empty-column continuation alignment on `an-akutan-liner-components` at `210/210`, `0` silent empty pages with its paired
+QA ledger). [Candidate and local holdout measurements](EXTRACTION_AND_EVALUATION_EVIDENCE.md)
 
 ## 3. Gate definitions
 
@@ -132,7 +141,9 @@ printed sideways on a displayed page is not re-framed in K1 v1. The gate checks 
   `rotated_source` (a page with `/Rotate` whose content is already upright gets no rotation caveat, R3-12). The gate
   applies only to a verified sidecar set (`sidecars.verify_sidecars`) with `inputs.pdf_signals: evaluated`; otherwise
   the rotation part is NOT MEASURED, never MET. The caveats are generated from the same signals, so a MET here proves
-  the sidecar is complete, not that the routing is right. Evaluator v1 does not compute the rotation part (NOT MEASURED).
+  the sidecar is complete, not that the routing is right. Since `A-F55`, `eval_gold.uncertainty_routing` computes
+  per-record `rotated_source` across `table`, `form` and `chunk` records when `--raw` resolves the source PDFs (and
+  reports NOT MEASURED otherwise).
 - **(e2) Existing low-confidence OCR signal reaches K1 `quality` (consistency check).** Every chunk on a page with
   `status != ok` (the text-plausibility signal of `process.py`) has `quality = review`. demo-v2 has no such page, so
   the gate is `MET (vacuous)`, never plain MET.
@@ -199,8 +210,10 @@ Until then the `preserved_holdout` group is NOT_IN_RELEASE and no generalisation
 - All evaluated documents are development data seen while building the pipeline; the gates show consistency and
   non-regression on that data, not accuracy on new documents.
 - The local-not-in-demo evaluation release (AK-3 appendices 01, 32, 33, 36, 37, 44, the 78-32 EOWR and the 16A78-32
-  drilling summary) did not finish converting within the cap on 2 December (0 of 8 documents after 91 minutes, the 96-page
-  78-32 EOWR in progress): NOT EVALUATED.
+  drilling summary; 8 PDFs, 253 pages) initially timed out on 2 December (`A-F46`), was completed incrementally in
+  `A-F50`, and reaches 4 PASS / 2 PARTIAL / 2 FAIL (`268/393` exact numeric cells, `16/111` dropped rows, `0` silent
+  empty pages with paired `--qa-ledger`) after `A-F55`. Five external permit-scan cases remain NOT EVALUATED (`not_in_raw`).
 - Gates (e1) and (e2) are consistency checks. The threshold for (e3) has no empirical basis. Gate (e4) measures recall against human gold.
-- `eval_gold.gate_metrics` v1 does not export nested form F1, record-drop counts or e1 rates, so `--gates` prints
-  NOT MEASURED for `a4`, `c2` and `e1-*`; their values above were read from `report.json`.
+- Historical WS2 notes in section 2 record what evaluator v1 printed on 2 December (`NOT MEASURED` in `--gates` for
+  `a4`, `c2` and `e1-*`); since `A-F55`, `eval_gold.gate_metrics` exports all of them directly, leaving only vacuous
+  `e2-review-on-flagged-pages` unmeasured when a release has zero `status != ok` pages.

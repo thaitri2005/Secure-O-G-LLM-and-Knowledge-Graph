@@ -2,7 +2,7 @@
 
 ## Dataset and scoring
 
-The inputs are **12 original one-page daily drilling PDFs** from Utah FORGE well 16A(78)-32, printed in the WellEz template between 21 October 2020 and 3 January 2021. They were downloaded from the public `djimrastephane/ddr-rag-book` mirror at commit `4c94867c3cf1fa0c779e2fb2bdbe2204cf6711f2`. The selection takes 12 evenly spaced dates from the 66 drilling reports outside the mirror's `sample_ddrs` directory. Source filenames, SHA-256 digests, page counts and reference phrases were fixed before running Track A. [Frozen manifest](../../configs/benchmarks/forge_ddr_holdout.json)
+The inputs are **12 original one-page daily drilling PDFs** from Utah FORGE well 16A(78)-32, printed in the WellEz template between 21 October 2020 and 3 January 2021. They were downloaded from the public `djimrastephane/ddr-rag-book` mirror at commit `4c94867c3cf1fa0c779e2fb2bdbe2204cf6711f2`. The selection takes 12 evenly spaced dates from the 66 drilling reports outside the mirror's `sample_ddrs` directory. Source filenames, SHA-256 digests, page counts and reference phrases were fixed before running Track A. Frozen manifest: `data/interim/preserved-benchmarks/forge_ddr_holdout.json` ([preserved benchmarks](../tracks/A-ingestion/ACCEPTANCE_CRITERIA.md#5-preserved-held-out-benchmarks-manual-step)).
 
 These files provide a file-level holdout for the experiment. Track A has seen a separate drilling summary for the same well. All 12 reports use one template, one well and a usable text layer. This experiment does not measure cross-well generalization, scanned pages or OCR accuracy.
 

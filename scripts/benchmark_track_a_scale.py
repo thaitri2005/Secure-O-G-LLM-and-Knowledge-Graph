@@ -164,7 +164,10 @@ def convert_corpus(corpus, workers: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=ROOT / "configs/benchmarks/track_a_scale_holdout.json")
+    default_manifest = ROOT / "configs/benchmarks/track_a_scale_holdout.json"
+    if not default_manifest.is_file():
+        default_manifest = ROOT / "data/interim/preserved-benchmarks/track_a_scale_holdout.json"
+    parser.add_argument("--manifest", type=Path, default=default_manifest)
     parser.add_argument("--pdf-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--fetch", action="store_true")

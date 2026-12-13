@@ -276,6 +276,66 @@ def ruled_grid_corroborated(layer_a: dict | None, box_a: list[float], layer_b: d
     return len(shared) >= minimum
 
 
+def align_empty_ruled_columns(a: dict, b: dict, layer_a: dict | None, layer_b: dict | None,
+                              options: dict) -> tuple[dict, list[int]] | None:
+    """Pad physical ruled columns that have zero glyphs on a headerless continuation page.
+
+    Applies only when both pages print matching vertical dividers for all ``a['num_cols']`` columns,
+    every text-layer word inside ``b`` lies within one ruled column without crossing a divider, and
+    the populated physical columns match ``b['grid']`` token-for-token per column.
+    """
+    from bisect import bisect_right
+
+    if (layer_a is None or layer_b is None or not a.get("regions") or not b.get("regions")
+            or not 2 <= b["num_cols"] < a["num_cols"] or not b.get("grid")
+            or (b["header_rows"] and (b["header_rows"] != 1 or header_like(b["grid"][0])))
+            or any(cell.get("col_span", 1) != 1 for cell in b.get("cells", ()))):
+        return None
+    box_a, box_b = a["regions"][-1]["bbox"], b["regions"][0]["bbox"]
+    edges_a, edges_b = ruled_vertical_edges(layer_a, box_a), ruled_vertical_edges(layer_b, box_b)
+    target_cols = a["num_cols"]
+    if (len(edges_a) != target_cols + 1 or len(edges_b) != target_cols + 1
+            or abs(edges_a[0] - edges_b[0]) > 5.0 or abs(edges_a[-1] - edges_b[-1]) > 5.0
+            or any(abs(la - lb) > 3.5 for la, lb in zip(edges_a, edges_b))):
+        return None
+    inside_b = words_inside(box_b, layer_b["words"], options["boundary"]["word_slack_pt"])
+    if not inside_b:
+        return None
+    col_tokens: list[Counter] = [Counter() for _ in range(target_cols)]
+    for word in inside_b:
+        text = str(word["text"]).strip()
+        if not text:
+            continue
+        wx0, _, wx1, _ = word["bbox"]
+        col = bisect_right(edges_b, (wx0 + wx1) / 2) - 1
+        if not 0 <= col < target_cols or wx0 < edges_b[col] - 2.5 or wx1 > edges_b[col + 1] + 2.5:
+            return None
+        col_tokens[col].update(norm_text(text).split())
+    populated = [c for c in range(target_cols) if col_tokens[c]]
+    if len(populated) != b["num_cols"]:
+        return None
+    for src_col, dst_col in enumerate(populated):
+        grid_tokens = Counter(tok for row in b["grid"] if src_col < len(row)
+                              for tok in norm_text(row[src_col]).split())
+        if grid_tokens != col_tokens[dst_col]:
+            return None
+    new_grid = []
+    for row in b["grid"]:
+        padded = [""] * target_cols
+        for src_col, value in enumerate(row):
+            padded[populated[src_col]] = value
+        new_grid.append(padded)
+    new_cells = [dict(cell, c=populated[cell["c"]]) for cell in copy.deepcopy(b["cells"])]
+    new_parts = copy.deepcopy(b["parts"])
+    for part in new_parts:
+        if "cell_sources" in part:
+            part["cell_sources"] = [dict(src, c=populated[src["c"]]) for src in part["cell_sources"]]
+    aligned = dict(b, num_cols=target_cols, grid=new_grid, cells=new_cells, parts=new_parts,
+                   rows_text=[row_text([""] * target_cols, row) for row in new_grid])
+    missing = [c for c in range(target_cols) if c not in set(populated)]
+    return aligned, missing
+
+
 def body_schema_continues(anchor: dict, a: dict, b: dict) -> bool:
     """True when a headerless second part continues either a numeric-column data table or a disjoint key-value card."""
     header_count = anchor["header_rows"] or (1 if anchor["grid"] and header_like(anchor["grid"][0]) else 0)
@@ -534,8 +594,10 @@ def plan_joins(tables: list[dict], read_page: Callable[[int], dict], page_count:
     contexts = report_contexts or {}
     identities: dict[int, dict[str, tuple[str, ...]]] = {}
     anchors: dict[str, dict] = {}
+    aligned_by_id: dict[str, dict] = {}
     for a, b in candidate_pairs(tables, frames):
-        first, second = a["regions"][-1]["page"], b["regions"][0]["page"]
+        a_eff = aligned_by_id.get(a["table_id"], a)
+        first, second = a_eff["regions"][-1]["page"], b["regions"][0]["page"]
         context_a, context_b = contexts.get(first, {}), contexts.get(second, {})
         changed = [key for key in ("report_date", "well") if context_a.get(key) and context_b.get(key)
                    and norm_text(context_a[key]) != norm_text(context_b[key])]
@@ -543,9 +605,11 @@ def plan_joins(tables: list[dict], read_page: Callable[[int], dict], page_count:
             result = {"decision": "separate", "reasons": ["report_context_differs"], "dropped_header_rows": 0,
                       "evidence": {"pages": [first, second], "different_fields": changed}}
         else:
-            anchor = anchors.get(a["table_id"], a)
+            anchor = anchors.get(a["table_id"], a_eff)
             anchor_page = anchor["regions"][0]["page"] if anchor["regions"] else first
-            result = assess_pair(a, b, layers.get(first), layers.get(second), limits, options,
+            padded = align_empty_ruled_columns(a_eff, b, layers.get(first), layers.get(second), options)
+            b_eff = padded[0] if padded is not None else b
+            result = assess_pair(a_eff, b_eff, layers.get(first), layers.get(second), limits, options,
                                  anchor=anchor, anchor_layer=layers.get(anchor_page))
             same_report = bool(context_a.get("well") and context_a.get("report_date") and context_a == context_b)
             same_well = bool(context_a.get("well") and context_a == context_b)
@@ -565,28 +629,28 @@ def plan_joins(tables: list[dict], read_page: Callable[[int], dict], page_count:
                         shared & {"printed_report_date", "report_for", "period", "report_number", "report_reference_date"})
                     same_well = same_well or "well" in shared
             rendered_body_header = (
-                b["header_rows"] == 1 and bool(b["grid"]) and bool(b["grid"][0])
-                and (all(number_of(value) is not None for value in b["grid"][0])
-                     or (not header_like(b["grid"][0]) and body_schema_continues(anchor, a, b))
-                     or (a["num_cols"] == 2 and body_schema_continues(anchor, a, b)))
+                b_eff["header_rows"] == 1 and bool(b_eff["grid"]) and bool(b_eff["grid"][0])
+                and (all(number_of(value) is not None for value in b_eff["grid"][0])
+                     or (not header_like(b_eff["grid"][0]) and body_schema_continues(anchor, a_eff, b_eff))
+                     or (a_eff["num_cols"] == 2 and body_schema_continues(anchor, a_eff, b_eff)))
             )
             if options["continuity"].get("require_source_proof") and result["decision"] != "separate":
                 proof = result["evidence"]
-                box_a, box_b = a["regions"][-1]["bbox"], b["regions"][0]["bbox"]
+                box_a, box_b = a_eff["regions"][-1]["bbox"], b_eff["regions"][0]["bbox"]
                 repeated = "header_repeated" in result["reasons"] or "orphan_header" in result["reasons"]
-                headerless = not b["header_rows"] or rendered_body_header
+                headerless = not b_eff["header_rows"] or rendered_body_header
                 marker = proof.get("continuation_caption") and (repeated or headerless and (same_report or same_well))
                 sequential = same_report and (repeated or headerless) and regular_seam(
-                    a, b, anchor, result["dropped_header_rows"], options)
+                    a_eff, b_eff, anchor, result["dropped_header_rows"], options)
                 ruled_repeated = repeated and (
-                    ruled_grid_corroborated(layers.get(first), box_a, layers.get(second), box_b, a["num_cols"])
+                    ruled_grid_corroborated(layers.get(first), box_a, layers.get(second), box_b, a_eff["num_cols"])
                     or same_well
                 )
                 ruled_headerless = (
                     not repeated and headerless and result["reasons"][0] == "no_continuation_signal"
-                    and ruled_grid_corroborated(layers.get(first), box_a, layers.get(second), box_b, a["num_cols"],
+                    and ruled_grid_corroborated(layers.get(first), box_a, layers.get(second), box_b, a_eff["num_cols"],
                                                 require_all_columns=True)
-                    and body_schema_continues(anchor, a, b)
+                    and body_schema_continues(anchor, a_eff, b_eff)
                 )
                 if marker or sequential:
                     if result["decision"] == "joined" or "no_continuation_signal" in result["reasons"]:
@@ -603,15 +667,18 @@ def plan_joins(tables: list[dict], read_page: Callable[[int], dict], page_count:
                 elif result["decision"] == "joined":
                     result.update(decision="uncertain", reasons=["no_independent_continuation_proof"], dropped_header_rows=0)
             elif (result["decision"] == "uncertain" and result["reasons"][0] == "no_continuation_signal"
-                    and (same_report or same_well) and (not b["header_rows"] or rendered_body_header)
+                    and (same_report or same_well) and (not b_eff["header_rows"] or rendered_body_header)
                     and sequential_columns(anchor).intersection(result["evidence"]["series"]["continues"])):
                 result.update(decision="joined", reasons=["headerless_monotonic_series_within_report"], dropped_header_rows=0)
                 if rendered_body_header:
                     result["evidence"]["rendered_body_header_rows"] = 1
+            if padded is not None and result["decision"] == "joined":
+                result["evidence"]["empty_ruled_columns"] = padded[1]
+                aligned_by_id[b["table_id"]] = b_eff
         if result["decision"] == "joined":
-            anchors[b["table_id"]] = anchors.get(a["table_id"], a)
+            anchors[b["table_id"]] = anchors.get(a["table_id"], a_eff)
         decisions.append({"a": a["table_id"], "b": b["table_id"], "pages": [first, second], **result})
-    by_id = {t["table_id"]: t for t in tables}
+    by_id = {t["table_id"]: aligned_by_id.get(t["table_id"], t) for t in tables}
     groups: list[list[dict]] = []
     for decision in decisions:
         if decision["decision"] != "joined":

@@ -14,7 +14,8 @@ from graph_builder.corpus.store import file_sha256
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "configs/benchmarks/forge_ddr_holdout.json"
+_TRACKED_MANIFEST = ROOT / "configs/benchmarks/forge_ddr_holdout.json"
+MANIFEST = _TRACKED_MANIFEST if _TRACKED_MANIFEST.is_file() else ROOT / "data/interim/preserved-benchmarks/forge_ddr_holdout.json"
 IMAGE_REPOSITORY = "docling-project/docling-serve-cpu"
 MODEL_LAYER = "24728d962da1f52fb27d18e703707f5811893ba0b4c4538186b8652dafa15451"
 LAYOUT = "docling-project--docling-layout-heron"
