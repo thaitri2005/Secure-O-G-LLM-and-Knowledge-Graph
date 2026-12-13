@@ -1,7 +1,7 @@
 # Track C acceptance criteria (the stores)
 
-Status: **PROPOSED, 13 December 2026.** The thresholds are proposals for the Track C owner (Hung) to accept or change;
-no tool or agent accepts them. Machine thresholds: [`configs/benchmarks/track_c_gates_v1.json`](../../../configs/benchmarks/track_c_gates_v1.json)
+Status: **ACCEPTED by the Track C owner (Hung), 13 December 2026** (Track C log C-D10). A change to a threshold goes
+into a new version of the gate file. Machine thresholds: [`configs/benchmarks/track_c_gates_v1.json`](../../../configs/benchmarks/track_c_gates_v1.json)
 (format `track_c_gates/1`), evaluated against the live stores by `platform/gates.py`. `tests/test_platform_gates.py`
 checks that this page and the JSON name the same gates.
 
