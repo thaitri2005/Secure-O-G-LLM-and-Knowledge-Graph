@@ -53,6 +53,7 @@ Each kind of fact has one home (the table in docs/README.md). Link to it; do not
 Updated 9 December 2026 ([plan §7](docs/DEVELOPMENT_PLAN.md#7-what-to-do-now)).
 
 1. **Doable now on a laptop (no GPU, no spend):**
+   - **Wire K1 `context.report_date` into `DateRouter` ([note from Track A, 13 Dec](docs/tracks/B-graphrag/note-from-track-A-2026-12-13.md)):** `graphrag/data.py` drops `context.report_date` and `retrieval.page_dates()` misses `Report For:` on 48/145 daily pages when `section_context` is on (`18/27` → `26/27` daily `hit@5` on `demo-v3` once `context.report_date` is read).
    - **RBAC consumer filter (`D-71`):** adopt Track A's [RFC-K1-v1.1-RBAC-and-Provenance.md](docs/tracks/A-ingestion/RFC-K1-v1.1-RBAC-and-Provenance.md) in `graphrag` and `backend/` (with Hung's Track C store support) and verify zero cross-role leakage.
    - **Evaluation & acceptance (`D-70`, `D-72`, `D-73`):** Track B acceptance gates (`configs/benchmarks/track_b_gates_v1.json`), statistical intervals / paired McNemar / `B0→B5` ablation / error taxonomy (`graphrag.bench report`, `compare --stats`), calibrated LLM-as-a-Judge (`graphrag.judge`), selection rationale (`docs/tracks/B-graphrag/SELECTION_RATIONALE.md`), and plug-and-play variants (`configs/graphrag/variants/`).
 2. **Needs people or money:** send the [resource request](docs/reports/RESOURCE_REQUEST_2026-11-24.md) to anh Trường and the [stint report](docs/reports/stints/STINT_REPORT_2026-11-27.md) to anh Tuấn; get a hosted server and VPI domain expert names.

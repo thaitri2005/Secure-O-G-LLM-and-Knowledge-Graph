@@ -6,6 +6,7 @@ This track turns chunks with IDs into a graph and vectors that answer questions 
 
 | File | What it holds |
 |---|---|
+| **[Note from Track A, 13 December](note-from-track-A-2026-12-13.md)** | **`DateRouter` drops K1 `context.report_date` on `demo-v3` (`18/27 → 26/27` daily hit@5 when wired); exact lines in `graphrag/data.py` & `retrieval.py`** |
 | [log.md](log.md) | **Every finding, decision, design choice and experiment**, dated and numbered (B-F, B-D, B-C, and E links) |
 | [survey.md](survey.md) | Ready-made GraphRAG repositories: what each does, whether to run it, learn from it or skip it, and what to copy |
 | [next-runs.md](next-runs.md) | Commands to reproduce the runs, and what Track B is waiting on |
