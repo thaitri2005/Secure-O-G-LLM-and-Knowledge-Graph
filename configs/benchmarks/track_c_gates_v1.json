@@ -1,0 +1,21 @@
+{
+  "schema_version": "track_c_gates/1",
+  "description": "Track C acceptance gates for a K1 release loaded into the stores (plan R6, D-72). Human source: docs/tracks/C-storage/ACCEPTANCE_CRITERIA.md. Evaluated by platform/gates.py against the live stores.",
+  "gates": [
+    {"id": "c1-release-valid", "kind": "blocking", "metric": "release.validator_problems", "op": "==", "threshold": 0},
+    {"id": "c2-store-readback", "kind": "blocking", "metric": "store.readback_problems", "op": "==", "threshold": 0},
+    {"id": "c3-store-equals-package", "kind": "blocking", "metric": "store.chunks_differing", "op": "==", "threshold": 0},
+    {"id": "c4-vectors-complete", "kind": "blocking", "metric": "vectors.chunks_without_vector", "op": "==", "threshold": 0},
+    {"id": "c5-vector-search-parity", "kind": "blocking", "metric": "vectors.search_parity_runs_failed", "op": "==", "threshold": 0},
+    {"id": "c6-event-chunks-present", "kind": "blocking", "metric": "graph.event_chunks_missing", "op": "==", "threshold": 0},
+    {"id": "c7-plan-replay", "kind": "blocking", "metric": "graph.plans_not_replayed", "op": "==", "threshold": 0},
+    {"id": "c8-fact-chunks-present", "kind": "blocking", "metric": "graph.fact_chunks_missing", "op": "==", "threshold": 0},
+    {"id": "c9-labels-cover-store", "kind": "blocking", "metric": "labels.records_without_label", "op": "==", "threshold": 0},
+    {"id": "c10-graph-labels", "kind": "blocking", "metric": "labels.graph_nodes_without_roles", "op": "==", "threshold": 0},
+    {"id": "c11-no-role-leak", "kind": "blocking", "metric": "labels.records_beyond_labels", "op": "==", "threshold": 0},
+    {"id": "c12-rerun-same-counts", "kind": "advisory", "metric": "runs.rerun_counts_differ", "op": "==", "threshold": 0},
+    {"id": "c13-search-p95-at-scale", "kind": "advisory", "metric": "scale.vector_role_ids.p95_ms", "op": "<=", "threshold": 1000, "min_scale": 50, "report": "docs/tracks/C-storage/results/R6_scale_demo-v3.json"},
+    {"id": "c14-engine-read-at-scale", "kind": "advisory", "metric": "scale.read_chunks_s", "op": "<=", "threshold": 30, "min_scale": 50, "report": "docs/tracks/C-storage/results/R6_scale_demo-v3.json"},
+    {"id": "c15-backup-restores", "kind": "advisory", "metric": "backup.restore_differences", "op": "==", "threshold": 0}
+  ]
+}

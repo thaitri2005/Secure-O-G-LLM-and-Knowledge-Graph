@@ -70,7 +70,9 @@ MATCH (w:Well {name: $well})-[:HAS_FACT]->(f:Fact) WHERE $role IN f.allowed_role
 | `load_events_neo4j.py [--events F] [--runs F ...] [--well W]` | Loads an event graph under one well in one transaction: read back, recorded plans replayed, Cypher totals against Python; rolls back on a difference (C-C11). Default: `graphrag/results/E28_events.json` with E28's plans; a bare `--runs` replays none |
 | `load_facts_neo4j.py [--graph F]` | Loads the fact region in one transaction: counts, every relationship and property read back, one `HAS_FACT` in and one `FROM` out per fact, the event region of its wells unchanged; rolls back on a difference. Loading twice changes nothing |
 | `run_release.py <release>` | The runner above |
-| `validate_k1.py [chunks.jsonl]` | Checks a K1 version 0 chunk file (C-C02); not part of the runner |
+| `validate_k1.py <release folder or chunks.jsonl>` | A K1 version 1 release: Track A's validator, then the rules the store enforces (C-C22). A K1 version 0 chunk file: its schema and cross-field rules (C-C02) |
+| `gates.py <release> [--restore-check]` | Track C's acceptance gates on the live stores ([criteria](../docs/tracks/C-storage/ACCEPTANCE_CRITERIA.md)); exit 1 when a blocking gate is not met |
+| `scale_test.py <release> [--scales 1,10,50]` | Search and read times on copies of a loaded release, with the role filter on, in a schema of its own that it drops (C-F15) |
 | `checks/k1_constraints.sql` | Checks the K1 tables' constraints in a transaction that is rolled back (C-C06) |
 
 Both Neo4j loaders also look up the chunks whose IDs follow K1 version 1 in PostgreSQL's `chunks`, and report how many are missing without failing (backend design §4.2); they skip that quietly when PostgreSQL cannot be reached.

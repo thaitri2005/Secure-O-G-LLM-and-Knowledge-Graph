@@ -1,0 +1,124 @@
+{
+ "release": "demo-v3",
+ "role": "drilling_engineer",
+ "model": "qwen3-embedding-0.6b",
+ "queries": 30,
+ "scales": [
+  {
+   "scale": 1,
+   "build_s": 0.3,
+   "chunks": 1470,
+   "allowed_for_role": 1404,
+   "allowed_ids": {
+    "p50_ms": 0.9,
+    "p95_ms": 1.6,
+    "max_ms": 2.1,
+    "n": 30
+   },
+   "vector_role_ids": {
+    "p50_ms": 6.3,
+    "p95_ms": 7.5,
+    "max_ms": 9.0,
+    "n": 30
+   },
+   "vector_role_join": {
+    "p50_ms": 3.3,
+    "p95_ms": 4.1,
+    "max_ms": 4.7,
+    "n": 30
+   },
+   "vector_no_filter": {
+    "p50_ms": 6.4,
+    "p95_ms": 7.6,
+    "max_ms": 8.7,
+    "n": 30
+   },
+   "vector_role_ids_well": {
+    "p50_ms": 4.7,
+    "p95_ms": 5.9,
+    "max_ms": 6.1,
+    "n": 30
+   },
+   "read_chunks_s": 0.08
+  },
+  {
+   "scale": 10,
+   "build_s": 2.5,
+   "chunks": 14700,
+   "allowed_for_role": 14040,
+   "allowed_ids": {
+    "p50_ms": 10.6,
+    "p95_ms": 11.6,
+    "max_ms": 11.7,
+    "n": 30
+   },
+   "vector_role_ids": {
+    "p50_ms": 86.0,
+    "p95_ms": 89.6,
+    "max_ms": 121.6,
+    "n": 30
+   },
+   "vector_role_join": {
+    "p50_ms": 35.8,
+    "p95_ms": 36.6,
+    "max_ms": 37.6,
+    "n": 30
+   },
+   "vector_no_filter": {
+    "p50_ms": 93.3,
+    "p95_ms": 96.6,
+    "max_ms": 103.8,
+    "n": 30
+   },
+   "vector_role_ids_well": {
+    "p50_ms": 79.3,
+    "p95_ms": 81.8,
+    "max_ms": 84.8,
+    "n": 30
+   },
+   "read_chunks_s": 0.76
+  },
+  {
+   "scale": 50,
+   "build_s": 19.9,
+   "chunks": 73500,
+   "allowed_for_role": 70200,
+   "allowed_ids": {
+    "p50_ms": 53.9,
+    "p95_ms": 73.3,
+    "max_ms": 90.7,
+    "n": 30
+   },
+   "vector_role_ids": {
+    "p50_ms": 546.6,
+    "p95_ms": 576.0,
+    "max_ms": 1701.5,
+    "n": 30
+   },
+   "vector_role_join": {
+    "p50_ms": 156.6,
+    "p95_ms": 164.7,
+    "max_ms": 270.7,
+    "n": 30
+   },
+   "vector_no_filter": {
+    "p50_ms": 580.5,
+    "p95_ms": 596.9,
+    "max_ms": 617.9,
+    "n": 30
+   },
+   "vector_role_ids_well": {
+    "p50_ms": 489.1,
+    "p95_ms": 501.4,
+    "max_ms": 560.8,
+    "n": 30
+   },
+   "read_chunks_s": 4.45
+  }
+ ],
+ "started_at": "2026-12-13T10:00:07.406830+00:00",
+ "machine": "Darwin arm64, 8 CPUs",
+ "postgres": "16.15 (Debian 16.15-1.pgdg12+2)",
+ "pgvector": "0.8.7",
+ "finished_at": "2026-12-13T10:01:42.122509+00:00"
+}
